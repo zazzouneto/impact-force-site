@@ -1,666 +1,773 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <title>Impact Force – Consultoria Salesforce</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Consultoria Salesforce para empresas B2B em Portugal. Implementação, optimização e suporte contínuo para tirar mais partido do teu Salesforce.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impact Force | Consultoria de Evolução Tecnológica</title>
+  <meta name="description" content="A Impact Force ajuda empresas a evoluir com tecnologia: CRM e Salesforce, software à medida, integrações e automação, sites e lojas online, e marca. Do diagnóstico ao sistema a funcionar.">
+  <meta name="theme-color" content="#05264A">
+  <meta property="og:title" content="Impact Force | Consultoria de Evolução Tecnológica">
+  <meta property="og:description" content="Do diagnóstico ao sistema a funcionar: CRM, software à medida, integrações, sites e marca — num só parceiro.">
+  <meta property="og:image" content="https://zazzouneto.github.io/impact-force-site/8a298b49-b91f-4588-800a-27e4b58e208c.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cor-primaria: #1F4FFF;
-      --cor-primaria-escura: #1638B8;
-      --cor-secundaria: #00C7A5;
-      --cor-fundo: #0b1020;
-      --cor-texto: #f9fafb;
-      --cor-texto-sec: #cbd5f5;
-      --cor-card: #12172a;
-      --cor-borda: #1f2937;
-      --fonte: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      --navy: #05264a;
+      --navy-2: #0b3563;
+      --ink: #0b1620;
+      --text: #24313f;
+      --muted: #5b6878;
+      --paper: #f6f5f1;
+      --card: #ffffff;
+      --line: rgba(5, 38, 74, 0.12);
+      --accent: #00c7a5;
+      --accent-dark: #00a589;
+      --accent-soft: rgba(0, 199, 165, 0.12);
+      --warn: #ff8a5b;
+      --radius: 18px;
+      --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font-family: var(--body); color: var(--text); background: var(--paper); line-height: 1.65; font-size: 1rem; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.1; letter-spacing: -0.02em; }
+    .wrap { width: min(1160px, 90%); margin: 0 auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-    body {
-      font-family: var(--fonte);
-      background: radial-gradient(circle at top, #141b3a 0, #050816 50%, #020617 100%);
-      color: var(--cor-texto);
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
+    /* ---------- Header ---------- */
     header {
-      border-bottom: 1px solid var(--cor-borda);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(5, 8, 22, 0.88);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 245, 241, 0.88);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.4rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .brand img { width: 26px; height: auto; }
+    .brand span { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--navy); letter-spacing: -0.01em; }
+    .menu { display: flex; align-items: center; gap: 1.8rem; }
+    .menu a { text-decoration: none; font-size: 0.93rem; color: var(--text); font-weight: 500; }
+    .menu a:hover { color: var(--navy); }
+    .menu a.btn, .menu a.btn:hover { color: #fff; }
+    .menu-toggle { display: none; background: none; border: 0; width: 2.6rem; height: 2.6rem; border-radius: 10px; cursor: pointer; }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 5px auto; transition: transform 0.25s ease, opacity 0.25s ease; }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: conic-gradient(from 140deg, #00C7A5, #1F4FFF, #7C3AED, #00C7A5);
-      box-shadow: 0 0 24px rgba(31, 79, 255, 0.6);
-    }
-
-    .brand-name {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.9rem;
-      color: var(--cor-texto-sec);
-    }
-
-    .nav-links a:hover {
-      color: var(--cor-texto);
-    }
-
+    /* ---------- Buttons ---------- */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      padding: 0.75rem 1.4rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.35rem; border-radius: 999px; border: 1.5px solid transparent;
+      font: 600 0.95rem/1 var(--body); text-decoration: none; cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); box-shadow: 0 12px 28px rgba(5, 38, 74, 0.22); }
+    .btn-accent { background: var(--accent); color: var(--ink); }
+    .btn-accent:hover { background: #12dbb8; box-shadow: 0 12px 28px rgba(0, 199, 165, 0.3); }
+    .btn-ghost { border-color: var(--line); color: var(--navy); background: transparent; }
+    .btn-ghost:hover { border-color: var(--navy); }
+    .btn-sm { padding: 0.6rem 1rem; font-size: 0.88rem; }
+    .arrow { transition: transform 0.2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
-      color: #0b1020;
-      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.6);
+    /* ---------- Hero ---------- */
+    .hero { padding: 4.5rem 0 4rem; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
+      opacity: 0.6; pointer-events: none;
     }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy);
+      background: var(--accent-soft); padding: 0.4rem 0.8rem; border-radius: 999px; margin-bottom: 1.3rem;
+    }
+    .kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(0, 199, 165, 0.25); }
+    .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.2rem); margin-bottom: 1.3rem; }
+    .hero h1 em { font-style: normal; color: var(--navy); background: linear-gradient(transparent 62%, rgba(0, 199, 165, 0.35) 62%); }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-bottom: 2rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 2.2rem; font-size: 0.88rem; color: var(--muted); }
+    .hero-proof strong { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--ink); }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-secundaria));
+    /* Before / after card */
+    .evo-card {
+      background: var(--card); border-radius: 22px; border: 1px solid var(--line);
+      box-shadow: 0 30px 70px rgba(5, 38, 74, 0.12); padding: 1.4rem; position: relative;
     }
+    .evo-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border-radius: 999px; padding: 4px; margin-bottom: 1.2rem; }
+    .evo-tabs button {
+      border: 0; background: transparent; border-radius: 999px; padding: 0.6rem; cursor: pointer;
+      font: 600 0.9rem var(--body); color: var(--muted); transition: background 0.25s ease, color 0.25s ease;
+    }
+    .evo-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+    .evo-list { list-style: none; display: grid; gap: 0.6rem; }
+    .evo-list li {
+      display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border-radius: 14px;
+      background: var(--paper); font-size: 0.95rem; color: var(--ink);
+      animation: rise 0.45s ease both;
+    }
+    .evo-list li:nth-child(2) { animation-delay: 0.05s; }
+    .evo-list li:nth-child(3) { animation-delay: 0.1s; }
+    .evo-list li:nth-child(4) { animation-delay: 0.15s; }
+    .evo-list li:nth-child(5) { animation-delay: 0.2s; }
+    .evo-ico { flex-shrink: 0; width: 2.1rem; height: 2.1rem; border-radius: 10px; display: grid; place-items: center; font-size: 1rem; }
+    .before .evo-ico { background: rgba(255, 138, 91, 0.16); }
+    .after .evo-ico { background: var(--accent-soft); }
+    .evo-list small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .evo-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.1rem; font-size: 0.82rem; color: var(--muted); }
+    .meter { flex: 1; height: 6px; background: var(--paper); border-radius: 99px; margin: 0 0.8rem; overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 99px; transition: width 0.6s ease, background 0.6s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    .btn-outline {
-      border: 1px solid var(--cor-borda);
-      background: transparent;
-      color: var(--cor-texto-sec);
-    }
+    /* ---------- Trust strip ---------- */
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.4rem 0; flex-wrap: wrap; }
+    .trust-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .trust-logos { display: flex; align-items: center; gap: 2.2rem; flex-wrap: wrap; }
+    .trust-logos img { height: 46px; width: auto; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s ease, opacity 0.2s ease; mix-blend-mode: multiply; }
+    .trust-logos img:hover { filter: none; opacity: 1; }
+    .trust-logos .cert { height: 54px; }
 
-    .btn-outline:hover {
-      border-color: var(--cor-secundaria);
-      color: var(--cor-texto);
-    }
+    /* ---------- Sections ---------- */
+    section { padding: 5.5rem 0; }
+    .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.8rem; }
+    .section-head { max-width: 44rem; margin-bottom: 3rem; }
+    .section-head h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1rem; }
+    .section-head p { color: var(--muted); font-size: 1.07rem; }
+    .dark { background: var(--navy); color: #c9d6e6; }
+    .dark h2, .dark h3 { color: #fff; }
+    .dark .eyebrow { color: var(--accent); }
+    .dark .section-head p { color: #9fb3cc; }
 
-    main {
-      padding-bottom: 4rem;
-    }
+    /* Signals */
+    .signals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .signal { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: 1.5rem; }
+    .signal b { display: block; font-family: var(--display); font-size: 1.12rem; color: #fff; margin: 0.9rem 0 0.4rem; line-height: 1.25; }
+    .signal p { font-size: 0.92rem; color: #9fb3cc; }
+    .signal .num { font-family: var(--display); font-size: 0.85rem; color: var(--accent); }
 
-    /* Hero */
-    .hero {
-      padding: 4rem 0 3rem;
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .service {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 0.8rem; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
+    .service:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(5, 38, 74, 0.1); border-color: rgba(0, 199, 165, 0.5); }
+    .service .ico { width: 3rem; height: 3rem; border-radius: 14px; background: var(--navy); color: var(--accent); display: grid; place-items: center; }
+    .service .ico svg { width: 1.5rem; height: 1.5rem; }
+    .service h3 { font-size: 1.3rem; }
+    .service p { color: var(--muted); font-size: 0.95rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.4rem; }
+    .tag { font-size: 0.76rem; padding: 0.28rem 0.65rem; border-radius: 999px; background: var(--paper); color: var(--navy); font-weight: 500; }
+    .service.featured { background: var(--navy); border-color: var(--navy); }
+    .service.featured h3 { color: #fff; }
+    .service.featured p { color: #b7c7da; }
+    .service.featured .ico { background: var(--accent); color: var(--navy); }
+    .service.featured .tag { background: rgba(255, 255, 255, 0.1); color: #dfe8f2; }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 3rem;
-      align-items: center;
+    /* Method */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: step; position: relative; }
+    .steps::before { content: ""; position: absolute; top: 1.35rem; left: 1.35rem; right: 1.35rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--navy)); opacity: 0.35; }
+    .step { position: relative; }
+    .step-dot {
+      width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--card); border: 2px solid var(--accent);
+      display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: var(--navy); margin-bottom: 1.2rem; position: relative;
     }
+    .step h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.93rem; color: var(--muted); }
+    .step .when { display: inline-block; font-size: 0.76rem; font-weight: 600; color: var(--accent-dark); margin-bottom: 0.4rem; }
 
-    .eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--cor-secundaria);
-      margin-bottom: 1.2rem;
+    /* Case */
+    .case { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; }
+    .case-list { list-style: none; display: grid; gap: 0.75rem; margin: 1.6rem 0 2rem; }
+    .case-list li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.97rem; }
+    .case-list li::before { content: "✓"; flex-shrink: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; margin-top: 0.1rem; }
+    .case-visual { position: relative; padding-bottom: 2.5rem; }
+    .browser { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(5, 38, 74, 0.15); }
+    .browser-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.8rem; background: #eef0f3; }
+    .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cdd3da; }
+    .browser-bar span { margin-left: 0.6rem; font-size: 0.75rem; color: var(--muted); background: #fff; padding: 0.15rem 0.7rem; border-radius: 6px; }
+    .phone {
+      position: absolute; right: -1rem; bottom: 0; width: 30%; border-radius: 22px; overflow: hidden;
+      border: 6px solid var(--ink); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25); background: #fff;
     }
+    .phone img { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; width: 100%; }
+    .quote { margin-top: 3rem; background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); padding: 2rem; display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: start; }
+    .quote-mark { font-family: var(--display); font-size: 4rem; line-height: 0.8; color: var(--accent); }
+    .quote p { font-size: 1.08rem; color: var(--ink); }
+    .quote cite { display: block; margin-top: 0.8rem; font-style: normal; font-size: 0.9rem; color: var(--muted); }
+    .quote cite strong { color: var(--ink); }
 
-    .hero h1 {
-      font-size: clamp(2.3rem, 4vw, 3.1rem);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
+    /* Salesforce */
+    .sf { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .sf-video { display: flex; justify-content: center; }
+    .sf video { width: auto; max-width: 100%; max-height: 620px; aspect-ratio: 9 / 16; border-radius: var(--radius); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); background: #000; object-fit: cover; }
+    .certs { display: flex; gap: 1rem; margin: 1.6rem 0; flex-wrap: wrap; }
+    .certs img { width: 92px; height: auto; }
+    .sf-points { list-style: none; display: grid; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .sf-points li::before { content: "→ "; color: var(--accent); font-weight: 700; }
 
-    .hero p {
-      color: var(--cor-texto-sec);
-      font-size: 1rem;
-      max-width: 34rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      align-items: center;
-      margin-bottom: 1.6rem;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.85rem;
-      color: var(--cor-texto-sec);
-    }
-
-    .hero-meta strong {
-      color: var(--cor-texto);
-    }
-
-    .hero-card {
-      background: radial-gradient(circle at top left, #1d243f 0, #080c1c 50%);
-      border-radius: 18px;
-      padding: 1.8rem 1.7rem;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: 0 18px 60px rgba(15, 23, 42, 0.85);
-    }
-
-    .hero-card h2 {
-      font-size: 1rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .hero-card ul {
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      font-size: 0.85rem;
-      color: var(--cor-texto-sec);
-    }
-
-    .hero-card li::before {
-      content: "•";
-      color: var(--cor-secundaria);
-      margin-right: 0.4rem;
-    }
-
-    /* Secções genéricas */
-    section {
-      padding: 3rem 0 0;
-    }
-
-    h2.section-title {
-      font-size: 1.4rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .muted {
-      color: var(--cor-texto-sec);
-      font-size: 0.95rem;
-    }
-
-    /* Logos / prova social */
-    .logos-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.4rem;
-      align-items: center;
-    }
-
-    .logo-pill {
-      border-radius: 999px;
-      border: 1px dashed var(--cor-borda);
-      padding: 0.7rem 1.2rem;
-      font-size: 0.8rem;
-      color: var(--cor-texto-sec);
-    }
-
-    /* Grades */
-    .grid-3 {
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .card {
-      background: var(--cor-card);
-      border-radius: 14px;
-      padding: 1.5rem;
-      border: 1px solid rgba(15, 23, 42, 0.9);
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--cor-texto-sec);
-    }
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .value { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; }
+    .value h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .value p { font-size: 0.92rem; color: var(--muted); }
 
     /* FAQ */
-    details {
-      background: var(--cor-card);
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      border: 1px solid var(--cor-borda);
+    .faq { max-width: 820px; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 1.3rem 0; display: flex; justify-content: space-between; gap: 1rem;
+      font-family: var(--display); font-weight: 600; font-size: 1.12rem; color: var(--ink);
     }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent-dark); transition: transform 0.25s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding: 0 0 1.4rem; color: var(--muted); max-width: 680px; }
 
-    details + details {
-      margin-top: 0.6rem;
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: start; }
+    .contact-perks { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
+    .contact-perks li { display: flex; gap: 0.9rem; align-items: flex-start; }
+    .contact-perks b { display: block; color: #fff; font-family: var(--display); }
+    .contact-perks .ico { width: 2.4rem; height: 2.4rem; border-radius: 12px; background: rgba(0, 199, 165, 0.15); display: grid; place-items: center; flex-shrink: 0; }
+    .form { background: var(--card); border-radius: 22px; padding: 2rem; color: var(--text); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25); }
+    .form h3 { font-size: 1.4rem; margin-bottom: 1.3rem; color: var(--ink); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.95rem; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+    .field label .opt { font-weight: 400; color: var(--muted); }
+    .field input, .field textarea {
+      font: inherit; font-size: 0.97rem; padding: 0.78rem 0.9rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); width: 100%; transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    summary {
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      list-style: none;
+    .field textarea { resize: vertical; min-height: 6rem; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(5, 38, 74, 0.12); }
+    .choice { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .choice label { cursor: pointer; position: relative; }
+    .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; pointer-events: none; }
+    .choice span {
+      display: inline-block; padding: 0.5rem 0.85rem; border-radius: 999px; border: 1px solid var(--line);
+      font-size: 0.86rem; font-weight: 500; color: var(--text); background: var(--paper); transition: all 0.15s ease;
     }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "+";
-      float: right;
-      opacity: 0.7;
-    }
-
-    details[open] summary::after {
-      content: "–";
-    }
-
-    details p {
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--cor-texto-sec);
-    }
+    .choice input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .form .btn { width: 100%; margin-top: 0.4rem; }
+    .form-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.8rem; }
 
     /* Footer */
-    footer {
-      margin-top: 4rem;
-      border-top: 1px solid var(--cor-borda);
-      padding: 1.5rem 0 2rem;
-      font-size: 0.8rem;
-      color: var(--cor-texto-sec);
+    footer { background: var(--ink); color: #8fa1b5; padding: 3rem 0 2rem; font-size: 0.9rem; }
+    .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
+    .foot .brand span { color: #fff; }
+    .foot p { max-width: 22rem; margin-top: 0.8rem; }
+    .foot-links { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .foot-links div { display: grid; gap: 0.45rem; align-content: start; }
+    .foot-links b { color: #fff; font-family: var(--display); font-weight: 600; margin-bottom: 0.2rem; }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: var(--accent); }
+    .copy { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 2.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .evo-list li { animation: none; }
     }
 
-    footer .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .hero-grid, .case, .sf, .about, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services { grid-template-columns: 1fr 1fr; }
+      .signals { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+      .steps::before { display: none; }
+      .case-visual { max-width: 640px; }
     }
-
-    /* Responsivo */
-    @media (max-width: 880px) {
-      .hero-grid {
-        grid-template-columns: minmax(0, 1fr);
+    @media (max-width: 820px) {
+      .menu-toggle { display: block; }
+      .menu {
+        position: absolute; top: 4.4rem; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line); padding: 0.5rem 5% 1.2rem;
+        transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
       }
-
-      .hero {
-        padding-top: 3rem;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .grid-3 {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .menu a { padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+      .menu .btn { margin-top: 1rem; border-bottom: 0; }
+      header.open .menu { opacity: 1; transform: none; pointer-events: auto; }
+      header.open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      header.open .menu-toggle span:nth-child(2) { opacity: 0; }
+      header.open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @media (max-width: 640px) {
+      section { padding: 4rem 0; }
+      .hero { padding: 2.5rem 0 3rem; }
+      .services, .signals, .steps, .values, .row { grid-template-columns: 1fr; }
+      .cta-row .btn { width: 100%; }
+      .kicker { font-size: 0.68rem; letter-spacing: 0.08em; }
+      .evo-tabs button { font-size: 0.8rem; padding: 0.55rem 0.3rem; }
+      .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; font-size: 0.76rem; line-height: 1.35; }
+      .hero-proof strong { font-size: 1.15rem; margin-bottom: 0.2rem; }
+      .trust-inner { justify-content: center; text-align: center; }
+      .trust-logos { justify-content: center; gap: 1.4rem; }
+      .trust-logos img { height: 36px; }
+      .trust-logos .cert { height: 44px; }
+      .quote { grid-template-columns: 1fr; padding: 1.5rem; }
+      .quote-mark { font-size: 3rem; }
+      .form { padding: 1.4rem; }
+      .phone { width: 34%; right: -0.4rem; border-width: 4px; border-radius: 16px; }
     }
   </style>
 </head>
 <body>
-<header>
-  <div class="container nav">
-    <div class="brand">
-  <img src="8a298b49-b91f-4588-800a-27e4b58e208c.jpg"
-       alt=""
-       class="brand-logo">
-         <div class="brand-name"></div>
-</div>
-    <nav class="nav-links" aria-label="Navegação principal">
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Impact Force — início">
+      <img src="assets/if-mark.png" alt="" width="26" height="37">
+      <span>Impact Force</span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#servicos">Serviços</a>
-      <a href="#processo">Como trabalhamos</a>
-      <a href="#sobre">Sobre</a>
+      <a href="#metodo">Método</a>
+      <a href="#casos">Casos</a>
+      <a href="#salesforce">Salesforce</a>
       <a href="#faq">FAQ</a>
+      <a href="#contacto" class="btn btn-primary btn-sm">Falar connosco</a>
     </nav>
-    <a href="#contacto" class="btn btn-outline">Marcar sessão</a>
   </div>
 </header>
 
 <main>
-  <!-- Hero -->
-  <section class="hero" id="topo">
-    <div class="container hero-grid">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Consultoria Salesforce em Portugal</p>
-        <h1>Mais retorno do teu Salesforce, menos complicação diária.</h1>
-        <p>
-         Na Impact Force, oferecemos consultoria Salesforce de excelência para otimizar CRM, vendas e operações em empresas B2B. Complementamos com criação de sites modernos e responsivos, branding estratégico completo — incluindo identidade visual, logotipos e manuais de marca — e desenvolvimento de programas personalizados sob medida. Desenvolvemos soluções como sistemas de controle de produção, calculadoras orçamentárias avançadas, gestão de stock inteligente, dashboards analíticos e integrações API, tudo para impulsionar a eficiência e o crescimento do seu negócio.
+        <span class="kicker">Consultoria de evolução tecnológica</span>
+        <h1>Tecnologia que faz a tua empresa <em>evoluir</em>.</h1>
+        <p class="lead">
+          Do diagnóstico ao sistema a funcionar: CRM, software à medida, integrações, sites e marca — num só parceiro que fala a língua do teu negócio.
         </p>
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary">Marcar sessão estratégica gratuita</a>
-          <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+        <div class="cta-row">
+          <a href="#contacto" class="btn btn-primary">Marcar conversa gratuita <span class="arrow">→</span></a>
+          <a href="#servicos" class="btn btn-ghost">Ver o que fazemos</a>
         </div>
-        <div class="hero-meta">
-          <span><strong>30 min</strong> de sessão sem compromisso</span>
-          <span><strong>Plano de acção</strong> com prioridades claras</span>
+        <div class="hero-proof">
+          <div><strong>30 min</strong>conversa sem compromisso</div>
+          <div><strong>4–8 sem.</strong>primeiras melhorias no ar</div>
+          <div><strong>3×</strong>certificações Salesforce</div>
         </div>
       </div>
-      <aside class="hero-card" aria-label="Benefícios rápidos">
-        <h2>Em que é que te ajudamos já este trimestre</h2>
-        <ul>
-          <li>Diagnóstico rápido ao Salesforce actual.</li>
-          <li>Mapeamento de processos comerciais e de serviço.</li>
-          <li>Automatização de tarefas manuais críticas.</li>
-          <li>Dashboards que a equipa comercial quer mesmo usar.</li>
+
+      <div class="evo-card" aria-label="Exemplo de evolução tecnológica">
+        <div class="evo-tabs" role="tablist">
+          <button role="tab" aria-selected="false" data-tab="before">Hoje</button>
+          <button role="tab" aria-selected="true" data-tab="after">Com a Impact Force</button>
+        </div>
+        <ul class="evo-list after" id="evoList"></ul>
+        <div class="evo-foot">
+          <span id="evoLabel">Eficiência</span>
+          <div class="meter"><i id="evoMeter"></i></div>
+          <span id="evoValue">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <span class="trust-label">Confiam em nós · Certificados</span>
+      <div class="trust-logos">
+        <img src="Segurgal.JPG" alt="Segurgal — Sociedade de Mediação de Seguros" loading="lazy">
+        <img src="1000007280-removebg-preview.png" alt="Aroma Lume" loading="lazy" style="height:64px">
+        <img class="cert" src="Administrator.png" alt="Salesforce Certified Administrator" loading="lazy">
+        <img class="cert" src="Platform-App-Builder.png" alt="Salesforce Certified Platform App Builder" loading="lazy">
+        <img class="cert" src="platformdeveloper.png" alt="Salesforce Certified Platform Developer" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Signals ===== -->
+  <section class="dark" id="sinais">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Sinais de que está na hora</div>
+        <h2>A tua empresa cresceu. As ferramentas ficaram para trás.</h2>
+        <p>Se te revês em algum destes pontos, há margem para ganhar tempo, dinheiro e clareza — sem trocar tudo de uma vez.</p>
+      </div>
+      <div class="signals reveal">
+        <div class="signal"><span class="num">01</span><b>Folhas de Excel por todo o lado</b><p>Dados duplicados, versões diferentes e ninguém sabe qual é a certa.</p></div>
+        <div class="signal"><span class="num">02</span><b>Tarefas manuais que se repetem</b><p>Orçamentos, encomendas e relatórios feitos à mão, todas as semanas.</p></div>
+        <div class="signal"><span class="num">03</span><b>Sistemas que não falam entre si</b><p>CRM, faturação, stock e site isolados — informação a passar por copy-paste.</p></div>
+        <div class="signal"><span class="num">04</span><b>Decisões tomadas “a olho”</b><p>Sem dashboards fiáveis, é difícil saber o que vende, o que custa e onde investir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Serviços</div>
+        <h2>Tudo o que precisas para evoluir, sem gerir dez fornecedores.</h2>
+        <p>Começamos pelo que traz mais impacto e construímos a partir daí. Cada projeto é desenhado à medida do teu negócio e da tua equipa.</p>
+      </div>
+      <div class="services">
+        <article class="service featured reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+          <h3>Diagnóstico & Roadmap</h3>
+          <p>Analisamos processos, ferramentas e dados e entregamos um plano de evolução priorizado por impacto e esforço.</p>
+          <div class="tags"><span class="tag">Auditoria</span><span class="tag">Mapa de processos</span><span class="tag">Roadmap</span></div>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13a3 3 0 0 0 .5 6Z"/></svg></div>
+          <h3>CRM & Salesforce</h3>
+          <p>Implementação, otimização e formação. Um CRM que a equipa comercial e de serviço quer mesmo usar.</p>
+          <div class="tags"><span class="tag">Implementação</span><span class="tag">Automação</span><span class="tag">Dashboards</span></div>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2M13 9l-2 6"/></svg></div>
+          <h3>Software à medida</h3>
+          <p>Ferramentas feitas para o teu negócio quando as soluções de prateleira não chegam.</p>
+          <div class="tags"><span class="tag">Controlo de produção</span><span class="tag">Gestão de stock</span><span class="tag">Calculadoras de orçamento</span></div>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6M18 15v-3a3 3 0 0 0-3-3H9"/></svg></div>
+          <h3>Integrações & Automação</h3>
+          <p>Ligamos CRM, ERP, faturação, marketing e site para que a informação flua sozinha.</p>
+          <div class="tags"><span class="tag">APIs</span><span class="tag">Fluxos automáticos</span><span class="tag">Qualidade de dados</span></div>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M8 21h8"/></svg></div>
+          <h3>Sites & Lojas online</h3>
+          <p>Sites rápidos e responsivos, lojas com encomenda simples e ferramentas interativas que convertem.</p>
+          <div class="tags"><span class="tag">Sites</span><span class="tag">E-commerce</span><span class="tag">WhatsApp</span></div>
+        </article>
+        <article class="service reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.8-.4-1.1.4-2.2 1.6-2.2H17a4 4 0 0 0 4-4 9 9 0 0 0-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="8" r="1"/></svg></div>
+          <h3>Marca & Identidade</h3>
+          <p>Identidade visual, logótipo, mascote e manual de marca, aplicados de forma consistente em tudo o que é digital.</p>
+          <div class="tags"><span class="tag">Logótipo</span><span class="tag">Manual de marca</span><span class="tag">Mascote</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Method ===== -->
+  <section id="metodo" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Método</div>
+        <h2>Evolução em ciclos curtos, com resultados visíveis.</h2>
+        <p>Nada de projetos intermináveis. Trabalhamos por etapas, medimos o impacto e ajustamos o rumo contigo.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><div class="step-dot">1</div><span class="when">30 minutos · grátis</span><h3>Conversa</h3><p>Entendemos objetivos, desafios e o contexto da tua empresa.</p></div>
+        <div class="step"><div class="step-dot">2</div><span class="when">1–2 semanas</span><h3>Diagnóstico & roadmap</h3><p>Mapeamos processos e ferramentas e definimos prioridades claras.</p></div>
+        <div class="step"><div class="step-dot">3</div><span class="when">Sprints de 2 semanas</span><h3>Construção</h3><p>Implementamos, testamos com a equipa e pomos no ar, passo a passo.</p></div>
+        <div class="step"><div class="step-dot">4</div><span class="when">Contínuo</span><h3>Evolução</h3><p>Formação, acompanhamento e melhorias mensais ou trimestrais.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Case ===== -->
+  <section id="casos">
+    <div class="wrap">
+      <div class="case">
+        <div class="reveal">
+          <div class="eyebrow">Caso · Aroma Lume</div>
+          <h2 style="font-size: clamp(2rem, 3.6vw, 2.7rem); margin-bottom: 1rem;">De encomendas por mensagem a uma loja online completa.</h2>
+          <p style="color: var(--muted);">Velas artesanais de Viseu. O negócio cresceu e precisava de uma presença digital à altura — sem complicar a operação do dia a dia.</p>
+          <ul class="case-list">
+            <li>Site redesenhado, rápido e pensado para telemóvel</li>
+            <li>Loja online com carrinho e encomenda direta pelo WhatsApp</li>
+            <li>Preços por quantidade calculados automaticamente</li>
+            <li>Editor de etiquetas personalizadas com pré-visualização em tempo real</li>
+            <li>Mascote “Luminho” integrada na identidade visual</li>
+          </ul>
+          <a href="https://www.aromalume.pt" target="_blank" rel="noopener" class="btn btn-ghost">Visitar aromalume.pt <span class="arrow">↗</span></a>
+        </div>
+        <div class="case-visual reveal">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>www.aromalume.pt</span></div>
+            <img src="assets/caso-aromalume-site.jpg" alt="Página inicial do site Aroma Lume" loading="lazy" width="1200" height="720">
+          </div>
+          <div class="phone"><img src="assets/caso-aromalume-loja.jpg" alt="Loja online Aroma Lume no telemóvel" loading="lazy" width="420" height="909"></div>
+        </div>
+      </div>
+      <figure class="quote reveal">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <div>
+          <p>Em poucas semanas passámos de dashboards confusos para uma visão clara do pipeline. A equipa comercial finalmente sente que o Salesforce trabalha a seu favor. Tenho todo controle na minha mão e me sinto pronta para crescer com qualidade.</p>
+          <cite><strong>Nathali Pazzotti</strong> · Proprietária, Aroma Lume</cite>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Salesforce ===== -->
+  <section class="dark" id="salesforce">
+    <div class="wrap sf">
+      <div class="reveal">
+        <div class="eyebrow">Especialidade</div>
+        <h2 style="font-size: clamp(2rem, 3.6vw, 2.6rem); margin-bottom: 1rem;">Salesforce, com quem tem certificação.</h2>
+        <p>O CRM continua a ser o coração de muitas empresas B2B. Ajudamos-te a tirar mais retorno do teu Salesforce — e a ligá-lo ao resto do teu stack.</p>
+        <div class="certs">
+          <img src="Administrator.png" alt="Salesforce Certified Administrator" loading="lazy">
+          <img src="Platform-App-Builder.png" alt="Salesforce Certified Platform App Builder" loading="lazy">
+          <img src="platformdeveloper.png" alt="Salesforce Certified Platform Developer" loading="lazy">
+        </div>
+        <ul class="sf-points">
+          <li>Diagnóstico rápido ao Salesforce atual</li>
+          <li>Automatização de tarefas manuais críticas</li>
+          <li>Dashboards que a equipa comercial quer mesmo usar</li>
+          <li>Integrações com marketing, ERP e suporte</li>
         </ul>
-      </aside>
-    </div>
-  </section>
-  
-<!-- Vídeo Explicativo -->
-<section id="video" aria-labelledby="video-titulo">
-  <div class="container">
-    <h2 class="section-title" id="video-titulo">Como podemos transformar o teu Salesforce</h2>
-   Salesforce</h2>
-    <p class="muted" style="margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">
-      Assiste a esta visão rápida de como ajudamos empresas B2B como a tua a obter mais resultados com menos esforço diário.
-    </p>
-    <div class="video-container" style="position: relative; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 25px 80px rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2);">
-      <video 
-        poster="image.jpg" 
-        controls 
-        preload="metadata"
-        style="width: 100%; height: auto; display: block;"
-        aria-label="Vídeo explicativo sobre consultoria Salesforce">
-        <source src="Impact Force_ Salesforce Portugal.mp4" type="video/mp4">
-          O teu browser não suporta vídeo HTML5. 
-        <a href="Impact Force_ Salesforce Portugal.mp4" download>Descarrega o vídeo</a>.
-      </video>
-    </div>
-    <div style="text-align: center; margin-top: 1.5rem;">
-      <a href="#contacto" class="btn btn-primary">Quero resultados como estes</a>
-    </div>
-  </div>
-</section>
-  <!-- Prova social -->
-<section aria-labelledby="prova-social">
-  <div class="container">
-    <h2 class="section-title" id="prova-social">Empresas que já confiam na Impact Force</h2>
-    <p class="muted" style="margin-bottom: 1.4rem;">
-      Consultoria e projectos entregues em Portugal e noutros mercados europeus, com foco em equipas comerciais e de customer service.
-    </p>
-    <div class="logos-row">
-      <img src="image-removebg-preview (32) (1).png" alt="Cliente 1" class="logo-pill" style="width: 200px; height: 100px; object-fit: contain;">
-      <img src="Segurgal.JPG" alt="Cliente 1" class="logo-pill" style="width: 200px; height: 100px; object-fit: contain;">
-       </div>
-  </div>
-</section>
-
-  <!-- Problema -->
-  <section aria-labelledby="problema">
-    <div class="container grid-3">
-      <div>
-        <h2 class="section-title" id="problema">Salesforce não está a entregar o retorno que esperavas?</h2>
-        <p class="muted">
-          Muitas equipas investem em Salesforce mas continuam com baixa adopção, dados espalhados e decisões tomadas “a olho”.
-        </p>
+        <a href="#contacto" class="btn btn-accent">Falar sobre o meu Salesforce <span class="arrow">→</span></a>
       </div>
-      <div class="card">
-        <h3>Dor 1</h3>
-        <p>Pouca adopção da equipa comercial e registos incompletos no CRM.</p>
-      </div>
-      <div class="card">
-        <h3>Dor 2</h3>
-        <p>Relatórios complexos que ninguém abre e falta de previsibilidade nas vendas.</p>
-      </div>
-      <div class="card">
-        <h3>Dor 3</h3>
-        <p>Processos manuais que podiam estar automatizados com fluxos e integrações.</p>
-      </div>
-      <div class="card">
-        <h3>Dor 4</h3>
-        <p>Dificuldade em ligar Salesforce ao resto do stack digital (marketing, ERP, suporte).</p>
+      <div class="reveal sf-video">
+        <video controls preload="none" poster="assets/if-video-poster.jpg" playsinline>
+          <source src="Impact Force_ Salesforce Portugal.mp4" type="video/mp4">
+          O teu browser não suporta vídeo HTML5. <a href="Impact Force_ Salesforce Portugal.mp4">Descarrega o vídeo</a>.
+        </video>
       </div>
     </div>
   </section>
 
-  <!-- Solução / Processo -->
-  <section id="processo" aria-labelledby="solucao">
-    <div class="container">
-      <h2 class="section-title" id="solucao">A abordagem Impact Force</h2>
-      <p class="muted" style="margin-bottom: 1.4rem;">
-        Um processo simples, em sprints curtos, focado em resultados tangíveis para as tuas equipas.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>1. Sessão estratégica</h3>
-          <p>Reunião online de 30 minutos para entender objectivos, desafios e contexto da tua empresa.</p>
-        </div>
-        <div class="card">
-          <h3>2. Diagnóstico & plano</h3>
-          <p>Análise ao teu Salesforce actual e desenho de um plano de acção com prioridades claras.</p>
-        </div>
-        <div class="card">
-          <h3>3. Implementação em sprints</h3>
-          <p>Execução técnica e funcional, formação da equipa e métricas de sucesso muito bem definidas.</p>
-        </div>
+  <!-- ===== About ===== -->
+  <section id="sobre">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="eyebrow">Quem somos</div>
+        <h2 style="font-size: clamp(2rem, 3.6vw, 2.6rem); margin-bottom: 1rem;">Tecnologia com os pés no negócio.</h2>
+        <p style="color: var(--muted); margin-bottom: 1rem;">A Impact Force nasceu como consultoria Salesforce em Portugal e evoluiu para acompanhar empresas em toda a jornada tecnológica — do CRM ao site, do software à medida à marca.</p>
+        <p style="color: var(--muted);">Juntamos experiência técnica certificada com conhecimento de negócio, para que cada investimento em tecnologia se traduza em tempo ganho, vendas e clareza.</p>
+      </div>
+      <div class="values reveal">
+        <div class="value"><h3>Impacto primeiro</h3><p>Começamos pelo que mais pesa no dia a dia e mostra resultados depressa.</p></div>
+        <div class="value"><h3>Sem jargão</h3><p>Explicamos tudo em linguagem simples. Tu decides com informação clara.</p></div>
+        <div class="value"><h3>Um só parceiro</h3><p>Estratégia, CRM, software, site e marca a remar no mesmo sentido.</p></div>
+        <div class="value"><h3>Autonomia</h3><p>Formamos a tua equipa para usar — e evoluir — o que construímos.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Serviços -->
-  <section id="servicos" aria-labelledby="servicos-titulo">
-    <div class="container">
-      <h2 class="section-title" id="servicos-titulo">Serviços Salesforce da Impact Force</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Implementação Salesforce</h3>
-          <p>Configuração inicial, desenho de objectos, campos e processos alinhados ao teu negócio B2B.</p>
-        </div>
-        <div class="card">
-          <h3>Optimização & Automação</h3>
-          <p>Revisão de fluxos, regras de atribuição, notificações e automatismos para reduzir tarefas manuais.</p>
-        </div>
-        <div class="card">
-          <h3>Integrações & Dados</h3>
-          <p>Conexão com marketing, ERP, suporte e melhorias de qualidade de dados para decisões com confiança.</p>
-        </div>
-        <div class="card">
-          <h3>Formação & Acompanhamento</h3>
-          <p>Formação prática para utilizadores finais e acompanhamento contínuo em ciclos mensais ou trimestrais.</p>
-        </div>
+  <!-- ===== FAQ ===== -->
+  <section id="faq" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>Com que tipo de empresas trabalham?</summary>
+          <p>Desde pequenos negócios em crescimento a equipas B2B com dezenas de utilizadores. O ponto em comum é a vontade de evoluir e processos que já pedem melhores ferramentas.</p>
+        </details>
+        <details>
+          <summary>Trabalham só em Portugal?</summary>
+          <p>O foco principal são empresas com operação em Portugal, mas também apoiamos equipas europeias em modelo remoto.</p>
+        </details>
+        <details>
+          <summary>Precisamos de trocar tudo o que já temos?</summary>
+          <p>Não. Muitos projetos começam com um diagnóstico ao que já existe e um plano faseado. Aproveitamos o que funciona e melhoramos o resto, sem parar a operação.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora um projeto?</summary>
+          <p>Depende do âmbito, mas as primeiras melhorias costumam estar no ar em 4 a 8 semanas, com impacto visível na equipa.</p>
+        </details>
+        <details>
+          <summary>Continuam a trabalhar Salesforce?</summary>
+          <p>Sim — continua a ser uma especialidade, com certificações Administrator, Platform App Builder e Platform Developer. Agora integrado numa visão tecnológica mais ampla.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Cada proposta é feita à medida após a conversa inicial e o diagnóstico. Trabalhamos por projeto ou em acompanhamento mensal, sempre com âmbito e valores claros antes de começar.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- Testemunho simples -->
-  <section aria-labelledby="testemunhos">
-    <div class="container">
-      <h2 class="section-title" id="testemunhos">Resultados em equipas reais</h2>
-      <div class="card">
-        <p class="muted">
-          “Em poucas semanas passámos de dashboards confusos para uma visão clara do pipeline. A equipa comercial finalmente sente que o Salesforce
-          trabalha a seu favor. Tenho todo controle na minha mão e me sinto pronta para crescer com qualidade”
-        </p>
-        <p style="margin-top: 0.8rem; font-size: 0.85rem;">
-          <strong>Nathali Pazzotti</strong> – Proprietária, Aroma Lume
-        </p>
+  <!-- ===== Contact ===== -->
+  <section class="dark" id="contacto">
+    <div class="wrap contact">
+      <div class="reveal">
+        <div class="eyebrow">Contacto</div>
+        <h2 style="font-size: clamp(2rem, 3.8vw, 2.8rem); margin-bottom: 1rem;">Vamos ver o que a tua empresa pode ganhar?</h2>
+        <p style="color:#9fb3cc;">Marca uma conversa gratuita de 30 minutos. Sais com uma visão clara dos próximos passos — mesmo que não trabalhemos juntos.</p>
+        <ul class="contact-perks">
+          <li><span class="ico">⏱</span><div><b>Resposta em 24h</b>Respondemos a todos os pedidos num dia útil.</div></li>
+          <li><span class="ico">🎯</span><div><b>Sem compromisso</b>A primeira conversa é gratuita e sem obrigação.</div></li>
+          <li><span class="ico">🔒</span><div><b>Confidencial</b>Os teus dados servem apenas para te contactarmos.</div></li>
+        </ul>
       </div>
+
+      <form class="form reveal" action="https://formspree.io/f/xaqborlg" method="POST">
+        <h3>Pedir conversa gratuita</h3>
+        <input type="hidden" name="_subject" value="Novo pedido de conversa — site Impact Force">
+        <div class="row">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="João Silva">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="joao@empresa.pt">
+          </div>
+        </div>
+        <div class="field">
+          <label for="empresa">Empresa <span class="opt">(opcional)</span></label>
+          <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa">
+        </div>
+        <fieldset class="field" style="border:0;">
+          <legend style="font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:0.45rem;">O que queres evoluir?</legend>
+          <div class="choice">
+            <label><input type="checkbox" name="interesse" value="Processos e diagnóstico"><span>Processos</span></label>
+            <label><input type="checkbox" name="interesse" value="CRM / Salesforce"><span>CRM / Salesforce</span></label>
+            <label><input type="checkbox" name="interesse" value="Software à medida"><span>Software à medida</span></label>
+            <label><input type="checkbox" name="interesse" value="Integrações e automação"><span>Integrações</span></label>
+            <label><input type="checkbox" name="interesse" value="Site ou loja online"><span>Site / Loja</span></label>
+            <label><input type="checkbox" name="interesse" value="Marca e identidade"><span>Marca</span></label>
+            <label><input type="checkbox" name="interesse" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="mensagem">Conta-nos um pouco <span class="opt">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" rows="3" placeholder="Ex.: fazemos orçamentos em Excel e perdemos muito tempo…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Quero marcar a conversa <span class="arrow">→</span></button>
+        <p class="form-note">Envio seguro · Resposta em 24h</p>
+      </form>
     </div>
   </section>
 
-  <!-- Sobre -->
-  <section id="sobre" aria-labelledby="sobre-titulo">
-    <div class="container">
-      <h2 class="section-title" id="sobre-titulo">Quem é a Impact Force</h2>
-      <p class="muted">
-        A Impact Force é uma consultoria focada em Salesforce para empresas B2B em Portugal, combinando experiência técnica com conhecimento de negócio.
-        O objectivo é simples: transformar o teu Salesforce num verdadeiro motor de crescimento.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" aria-labelledby="faq-titulo">
-    <div class="container">
-      <h2 class="section-title" id="faq-titulo">Perguntas frequentes</h2>
-
-      <details>
-        <summary>Trabalham apenas com empresas em Portugal?</summary>
-        <p>
-          O foco principal são empresas com operação em Portugal, mas também é possível apoiar equipas europeias em modelo remoto.
-        </p>
-      </details>
-
-      <details>
-        <summary>Qual é o tamanho mínimo de empresa com que trabalham?</summary>
-        <p>
-          Tipicamente trabalhamos com equipas comerciais a partir de 5–10 utilizadores de Salesforce e necessidades claras de crescimento.
-        </p>
-      </details>
-
-      <details>
-        <summary>Já temos Salesforce implementado, precisam de recomeçar do zero?</summary>
-        <p>
-          Não. Muitos projectos começam com uma auditoria ao que já existe e um plano de optimização faseado, sem intervir em tudo ao mesmo tempo.
-        </p>
-      </details>
-
-      <details>
-        <summary>Quanto tempo demora um projecto típico?</summary>
-        <p>
-          Depende do escopo, mas muitas melhorias iniciais são entregues em ciclos de 4 a 8 semanas, com impacto visível nas equipas.
-        </p>
-      </details>
-    </div>
-  </section>
-
- <!-- Contacto / CTA final -->
-<section id="contacto" aria-labelledby="contacto-titulo">
-  <div class="container">
-    <h2 class="section-title" id="contacto-titulo">Pronto para tirar mais partido do teu Salesforce?</h2>
-    <p class="muted" style="margin-bottom: 1.2rem;">
-      Deixa os teus contactos e agenda uma sessão estratégica gratuita de 30 minutos.
-    </p>
-    
-    <form 
-      action="https://formspree.io/f/xaqborlg" 
-      method="POST" 
-      class="card" 
-      style="max-width: 520px;"
-    >
-      <div style="display: grid; gap: 0.9rem;">
-        <div>
-          <label for="nome" style="font-size: 0.85rem; display: block; margin-bottom: 0.3rem;">Nome completo</label>
-          <input 
-            id="nome" 
-            name="nome" 
-            type="text" 
-            required
-            placeholder="João Silva"
-            style="width: 100%; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--cor-borda); background: #020617; color: var(--cor-texto); font-size: 0.9rem;"
-          >
-        </div>
-        
-        <div>
-          <label for="email" style="font-size: 0.85rem; display: block; margin-bottom: 0.3rem;">Email profissional</label>
-          <input 
-            id="email" 
-            name="email" 
-            type="email" 
-            required
-            placeholder="joao@empresa.pt"
-            style="width: 100%; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--cor-borda); background: #020617; color: var(--cor-texto); font-size: 0.9rem;"
-          >
-        </div>
-        
-        <div>
-          <label for="empresa" style="font-size: 0.85rem; display: block; margin-bottom: 0.3rem;">Empresa</label>
-          <input 
-            id="empresa" 
-            name="empresa" 
-            type="text"
-            placeholder="Nome da empresa"
-            style="width: 100%; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--cor-borda); background: #020617; color: var(--cor-texto); font-size: 0.9rem;"
-          >
-        </div>
-        
-        <div>
-          <label for="mensagem" style="font-size: 0.85rem; display: block; margin-bottom: 0.3rem;">Contexto (opcional)</label>
-          <textarea 
-            id="mensagem" 
-            name="mensagem" 
-            rows="3"
-            placeholder="Conta-nos o que precisas no Salesforce..."
-            style="width: 100%; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--cor-borda); background: #020617; color: var(--cor-texto); font-size: 0.9rem; resize: vertical;"
-          ></textarea>
-        </div>
-        
-        <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">
-          📅 Quero marcar a sessão gratuita
-        </button>
-        
-        <p style="font-size: 0.75rem; color: var(--cor-texto-sec); margin: 0.5rem 0 0 0; text-align: center;">
-          ✅ Envio seguro • Resposta em 24h
-        </p>
-      </div>
-    </form>
-  </div>
-</section>
-
-
-  <section aria-labelledby="certificações">
-  <div class="container">
-    <h2 class="section-title" id="prova-social">Profissionais certificados no mercado</h2>
-    <p class="muted" style="margin-bottom: 1.4rem;">
-      Trabalhamos continuamente para manter nossas certificações em dia, garantindo que nossa equipe e nossos parceiros estejam sempre atualizados e devidamente certificados.
-    </p>
-    <div class="logos-row">
-      <img src="Platform-App-Builder.png" alt="Cliente 1" class="logo-pill" style="width: 200px; height: 100px; object-fit: contain;">
-      <img src="Administrator.png" class="logo-pill" style="width: 200px; height: 100px; object-fit: contain;">
-       <img src="platformdeveloper.png" class="logo-pill" style="width: 200px; height: 100px; object-fit: contain;">
-       </div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="container footer-row">
-    <span>© <span id="ano"></span> Impact Force. Todos os direitos reservados.</span>
-    <span>Consultoria Salesforce · Portugal</span>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="assets/if-mark-white.png" alt="" width="26" height="37"><span>Impact Force</span></a>
+        <p>Consultoria de evolução tecnológica. CRM, software à medida, integrações, sites e marca.</p>
+      </div>
+      <div class="foot-links">
+        <div><b>Serviços</b><a href="#servicos">O que fazemos</a><a href="#salesforce">Salesforce</a><a href="#metodo">Método</a></div>
+        <div><b>Empresa</b><a href="#casos">Casos</a><a href="#sobre">Quem somos</a><a href="#faq">FAQ</a></div>
+        <div><b>Contacto</b><a href="#contacto">Marcar conversa</a></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="ano"></span> Impact Force. Todos os direitos reservados.</span>
+      <span>Evolução tecnológica · Portugal</span>
+    </div>
   </div>
 </footer>
 
 <script>
-  document.getElementById("ano").textContent = new Date().getFullYear();
+  (function () {
+    document.getElementById("ano").textContent = new Date().getFullYear();
+
+    // Menu mobile
+    var header = document.querySelector("header");
+    var toggle = document.querySelector(".menu-toggle");
+    toggle.addEventListener("click", function () {
+      var open = header.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    document.querySelectorAll(".menu a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        header.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Cartão Hoje / Com a Impact Force
+    var DATA = {
+      before: {
+        items: [
+          ["📄", "Orçamentos em Excel", "Copiados à mão, cada um diferente"],
+          ["💬", "Encomendas por mensagem", "Perdidas entre WhatsApp e email"],
+          ["📦", "Stock contado no papel", "Ruturas descobertas tarde demais"],
+          ["🔌", "Sistemas isolados", "CRM, faturação e site sem ligação"],
+          ["❓", "Decisões “a olho”", "Sem números fiáveis"]
+        ],
+        meter: 28, color: "#ff8a5b"
+      },
+      after: {
+        items: [
+          ["⚡", "Orçamentos automáticos", "Calculadora com as regras do negócio"],
+          ["🛒", "Loja e encomendas organizadas", "Tudo num só fluxo, com histórico"],
+          ["📊", "Stock em tempo real", "Alertas antes de faltar"],
+          ["🔗", "Tudo integrado", "CRM, faturação e site a falar entre si"],
+          ["🎯", "Dashboards claros", "Decisões com dados, não palpites"]
+        ],
+        meter: 92, color: "#00c7a5"
+      }
+    };
+    var list = document.getElementById("evoList");
+    var meter = document.getElementById("evoMeter");
+    var value = document.getElementById("evoValue");
+    var tabs = document.querySelectorAll(".evo-tabs button");
+    var current = "after";
+    var auto;
+
+    function render(key) {
+      current = key;
+      var d = DATA[key];
+      list.className = "evo-list " + key;
+      list.innerHTML = d.items.map(function (it) {
+        return '<li><span class="evo-ico">' + it[0] + '</span><div>' + it[1] + '<small>' + it[2] + '</small></div></li>';
+      }).join("");
+      meter.style.width = d.meter + "%";
+      meter.style.background = d.color;
+      value.textContent = d.meter + "%";
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.tab === key)); });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { clearInterval(auto); render(t.dataset.tab); });
+    });
+    render("before");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      setTimeout(function () { render("after"); }, 1800);
+      auto = setInterval(function () { render(current === "after" ? "before" : "after"); }, 6000);
+    } else {
+      render("after");
+    }
+
+    // Animação ao rolar
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add("in"); });
+    }
+  })();
 </script>
 </body>
 </html>
-
