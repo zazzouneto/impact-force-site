@@ -281,6 +281,56 @@
     .foot-links a:hover { color: var(--accent); }
     .copy { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 2.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; }
 
+    /* ---------- Natal ---------- */
+    .xmas-bar { background: var(--ink); color: #dfe8f2; font-size: 0.88rem; position: relative; z-index: 55; }
+    .xmas-bar-inner { display: flex; align-items: center; justify-content: center; gap: 0.4rem 0.9rem; flex-wrap: wrap; padding: 0.6rem 2.8rem; text-align: center; }
+    .xmas-bar strong { color: #fff; }
+    .xmas-bar .star { color: #ffd27a; }
+    .xmas-bar a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .xmas-bar a:hover { text-decoration: underline; }
+    .xmas-bar-close { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: rgba(255,255,255,0.7); font-size: 1.3rem; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
+    .xmas-bar-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .xmas-hidden { display: none !important; }
+
+    .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .snow i {
+      position: absolute; top: -12px; width: 6px; height: 6px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(5, 38, 74, 0.5), rgba(5, 38, 74, 0) 70%);
+      animation: fall linear infinite;
+    }
+    .snow i:nth-child(3n) { width: 4px; height: 4px; background: radial-gradient(circle, rgba(0, 199, 165, 0.55), rgba(0, 199, 165, 0) 70%); }
+    .snow i:nth-child(4n) { width: 8px; height: 8px; }
+    @keyframes fall { to { transform: translate3d(var(--drift, 20px), 110vh, 0); } }
+    .hero .wrap { position: relative; z-index: 1; }
+
+    .evo-card .xmas-ribbon {
+      position: absolute; top: -14px; right: 22px; background: var(--accent); color: var(--ink);
+      font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 199, 165, 0.35);
+    }
+
+    .xmas-music {
+      position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 60;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: var(--navy); color: #fff; border: 2px solid var(--accent); border-radius: 999px;
+      padding: 0.6rem 1rem 0.6rem 0.75rem; font: 600 0.85rem/1 var(--body); cursor: pointer;
+      box-shadow: 0 10px 26px rgba(5, 38, 74, 0.3); transition: transform 0.2s ease;
+    }
+    .xmas-music:hover { transform: translateY(-2px); }
+    .xmas-music .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; width: 16px; }
+    .xmas-music .eq i { width: 3px; background: var(--accent); border-radius: 2px; height: 30%; }
+    .xmas-music.playing .eq i { animation: eq 0.9s ease-in-out infinite; }
+    .xmas-music.playing .eq i:nth-child(2) { animation-delay: 0.2s; }
+    .xmas-music.playing .eq i:nth-child(3) { animation-delay: 0.4s; }
+    .xmas-music.playing .eq i:nth-child(4) { animation-delay: 0.1s; }
+    @keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } .xmas-music.playing .eq i { animation: none; height: 70%; } }
+    @media (max-width: 640px) {
+      .xmas-bar { font-size: 0.8rem; }
+      .xmas-bar-inner { padding: 0.55rem 2.5rem 0.55rem 0.9rem; }
+      .xmas-music { padding: 0.6rem 0.75rem; }
+      .xmas-music .label { display: none; }
+    }
+
     /* Reveal */
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.in { opacity: 1; transform: none; }
@@ -335,6 +385,14 @@
 </head>
 <body>
 
+<div class="xmas-bar" data-xmas data-until="2026-12-31" role="region" aria-label="Mensagem de fim de ano">
+  <div class="xmas-bar-inner">
+    <span><span class="star">✦</span> <strong>Boas Festas da Impact Force</strong> · Dezembro é o mês ideal para planear a evolução de 2027.</span>
+    <a href="#contacto">Marcar conversa de planeamento →</a>
+  </div>
+  <button class="xmas-bar-close" type="button" aria-label="Fechar mensagem">&times;</button>
+</div>
+
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Impact Force — início">
@@ -359,6 +417,7 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero">
+    <div class="snow" data-xmas data-until="2026-12-31" aria-hidden="true"><i style="left:0%;animation-duration:9s;animation-delay:-0s;--drift:-30px"></i><i style="left:37%;animation-duration:16s;animation-delay:-13s;--drift:-1px"></i><i style="left:74%;animation-duration:14s;animation-delay:-9s;--drift:28px"></i><i style="left:11%;animation-duration:12s;animation-delay:-5s;--drift:-3px"></i><i style="left:48%;animation-duration:10s;animation-delay:-1s;--drift:26px"></i><i style="left:85%;animation-duration:17s;animation-delay:-14s;--drift:-5px"></i><i style="left:22%;animation-duration:15s;animation-delay:-10s;--drift:24px"></i><i style="left:59%;animation-duration:13s;animation-delay:-6s;--drift:-7px"></i><i style="left:96%;animation-duration:11s;animation-delay:-2s;--drift:22px"></i><i style="left:33%;animation-duration:9s;animation-delay:-15s;--drift:-9px"></i><i style="left:70%;animation-duration:16s;animation-delay:-11s;--drift:20px"></i><i style="left:7%;animation-duration:14s;animation-delay:-7s;--drift:-11px"></i><i style="left:44%;animation-duration:12s;animation-delay:-3s;--drift:18px"></i><i style="left:81%;animation-duration:10s;animation-delay:-16s;--drift:-13px"></i><i style="left:18%;animation-duration:17s;animation-delay:-12s;--drift:16px"></i><i style="left:55%;animation-duration:15s;animation-delay:-8s;--drift:-15px"></i><i style="left:92%;animation-duration:13s;animation-delay:-4s;--drift:14px"></i><i style="left:29%;animation-duration:11s;animation-delay:-0s;--drift:-17px"></i><i style="left:66%;animation-duration:9s;animation-delay:-13s;--drift:12px"></i><i style="left:3%;animation-duration:16s;animation-delay:-9s;--drift:-19px"></i><i style="left:40%;animation-duration:14s;animation-delay:-5s;--drift:10px"></i><i style="left:77%;animation-duration:12s;animation-delay:-1s;--drift:-21px"></i><i style="left:14%;animation-duration:10s;animation-delay:-14s;--drift:8px"></i><i style="left:51%;animation-duration:17s;animation-delay:-10s;--drift:-23px"></i><i style="left:88%;animation-duration:15s;animation-delay:-6s;--drift:6px"></i><i style="left:25%;animation-duration:13s;animation-delay:-2s;--drift:-25px"></i></div>
     <div class="wrap hero-grid">
       <div>
         <span class="kicker">Consultoria de evolução tecnológica</span>
@@ -378,6 +437,7 @@
       </div>
 
       <div class="evo-card" aria-label="Exemplo de evolução tecnológica">
+        <span class="xmas-ribbon" data-xmas data-until="2026-12-31">🎁 Objetivo 2027</span>
         <div class="evo-tabs" role="tablist">
           <button role="tab" aria-selected="false" data-tab="before">Hoje</button>
           <button role="tab" aria-selected="true" data-tab="after">Com a Impact Force</button>
@@ -682,6 +742,12 @@
   </div>
 </footer>
 
+<button type="button" class="xmas-music" id="xmasMusic" data-xmas data-until="2026-12-31" aria-pressed="false" aria-label="Tocar música de Natal (Jingle Bells em jazz)">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="label">Jingle Bells (jazz)</span>
+</button>
+<audio id="xmasAudio" src="audio/jingle-bells-jazz.mp3" preload="none" loop></audio>
+
 <script>
   (function () {
     document.getElementById("ano").textContent = new Date().getFullYear();
@@ -753,6 +819,36 @@
       auto = setInterval(function () { render(current === "after" ? "before" : "after"); }, 6000);
     } else {
       render("after");
+    }
+
+    // Natal: esconder depois da data, fechar barra, música
+    var hoje = new Date();
+    document.querySelectorAll("[data-xmas]").forEach(function (el) {
+      if (hoje > new Date(el.getAttribute("data-until") + "T23:59:59")) el.classList.add("xmas-hidden");
+    });
+    var xbar = document.querySelector(".xmas-bar");
+    if (xbar) {
+      try { if (sessionStorage.getItem("if-xmas-closed") === "1") xbar.classList.add("xmas-hidden"); } catch (e) {}
+      xbar.querySelector(".xmas-bar-close").addEventListener("click", function () {
+        xbar.classList.add("xmas-hidden");
+        try { sessionStorage.setItem("if-xmas-closed", "1"); } catch (e) {}
+      });
+    }
+    var mBtn = document.getElementById("xmasMusic");
+    var mAudio = document.getElementById("xmasAudio");
+    if (mBtn && mAudio) {
+      mAudio.volume = 0.4;
+      var setM = function (on) {
+        mBtn.classList.toggle("playing", on);
+        mBtn.setAttribute("aria-pressed", String(on));
+        mBtn.querySelector(".label").textContent = on ? "A tocar · pausar" : "Jingle Bells (jazz)";
+      };
+      mBtn.addEventListener("click", function () {
+        if (mAudio.paused) { var p = mAudio.play(); if (p && p.catch) p.catch(function () { setM(false); }); setM(true); }
+        else { mAudio.pause(); setM(false); }
+      });
+      mAudio.addEventListener("pause", function () { setM(false); });
+      mAudio.addEventListener("play", function () { setM(true); });
     }
 
     // Animação ao rolar
