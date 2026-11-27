@@ -428,6 +428,24 @@
       .form { padding: 1.4rem; }
       .phone { width: 34%; right: -0.4rem; border-width: 4px; border-radius: 16px; }
     }
+    /* ===== Produtos (Zazzou's Finance) ===== */
+    .produto { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: clamp(1.8rem, 4vw, 3.2rem); }
+    .produto-marca { display: flex; align-items: center; gap: .75rem; font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--navy); margin-bottom: 1rem; }
+    .produto-marca img { width: 46px; height: 46px; }
+    .produto-marca span { color: #6a12c4; }
+    .produto h3 { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; color: var(--navy); margin: 0 0 .8rem; }
+    .produto > div > p { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.4rem; }
+    .produto-lista { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1.4rem; }
+    .produto-lista li { position: relative; padding-left: 1.6rem; color: var(--text); font-size: .98rem; }
+    .produto-lista li::before { content: ""; position: absolute; left: 0; top: .35em; width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .produto .tags { margin: 0 0 1.6rem; padding: 0; }
+    .produto-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .produto-preco { font-family: var(--display); font-size: 2.2rem; font-weight: 700; color: var(--navy); line-height: 1; margin-right: .4rem; }
+    .produto-preco small { display: block; font-family: var(--body); font-size: .78rem; font-weight: 500; color: var(--muted); margin-top: .3rem; }
+    .produto-tel { position: relative; width: 270px; margin: 0 auto; padding: 11px; border-radius: 44px; background: #15101c; box-shadow: 0 36px 70px -24px rgba(5, 38, 74, .5); }
+    .produto-tel::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; border-radius: 20px; background: #15101c; }
+    .produto-tel img { display: block; box-sizing: content-box; width: 100%; border-top: 30px solid #f5f3f8; border-radius: 33px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; background: #f5f3f8; }
+    @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
   </style>
 </head>
 <body>
@@ -453,6 +471,7 @@
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#presente" data-xmas data-until="2026-12-31">🎁 Natal</a>
       <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
       <a href="#metodo">Método</a>
       <a href="#casos">Casos</a>
       <a href="#salesforce">Salesforce</a>
@@ -580,6 +599,39 @@
           <div class="tags"><span class="tag">Logótipo</span><span class="tag">Manual de marca</span><span class="tag">Mascote</span></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Produtos ===== -->
+  <section id="produtos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Produtos</div>
+        <h2>Soluções prontas a usar, feitas pela nossa equipa.</h2>
+        <p>Além dos projetos à medida, criamos produtos digitais que resolvem um problema concreto, desde o primeiro dia.</p>
+      </div>
+      <article class="produto reveal">
+        <div>
+          <div class="produto-marca"><img src="assets/zazzous-finance-icon.png" alt="" width="46" height="46">Zazzou's <span>Finance</span></div>
+          <h3>As finanças da tua casa, organizadas no telemóvel.</h3>
+          <p>Uma app para saberes quanto tens hoje, quanto sobra no fim do mês e quando acaba cada dívida. Sem planilhas, e os dados ficam só no teu aparelho.</p>
+          <ul class="produto-lista">
+            <li>Saldo real e previsto do mês</li>
+            <li>Contas a pagar com alertas</li>
+            <li>Metas e dívidas com data de fim</li>
+            <li>Conselheiro com dicas diárias</li>
+            <li>Senha e modo privado</li>
+            <li>iPhone, Android e computador</li>
+          </ul>
+          <div class="tags"><span class="tag">App pessoal</span><span class="tag">Pagamento único</span><span class="tag">Dados no aparelho</span></div>
+          <div class="produto-cta">
+            <div class="produto-preco">10 €<small>pagamento único</small></div>
+            <a href="https://zazzouneto.github.io/zazzous-finance/comprar.html" target="_blank" rel="noopener" class="btn btn-primary">Conhecer a app <span class="arrow">→</span></a>
+            <a href="https://zazzouneto.github.io/zazzous-finance/manual.html" target="_blank" rel="noopener" class="btn btn-ghost">Ver como funciona</a>
+          </div>
+        </div>
+        <div class="produto-tel"><img src="assets/zazzous-finance-resumo.jpg" alt="Ecrã inicial do Zazzou's Finance com saldo e contas a confirmar" loading="lazy"></div>
+      </article>
     </div>
   </section>
 
@@ -807,7 +859,7 @@
         <p>Consultoria de evolução tecnológica. CRM, software à medida, integrações, sites e marca.</p>
       </div>
       <div class="foot-links">
-        <div><b>Serviços</b><a href="#servicos">O que fazemos</a><a href="#salesforce">Salesforce</a><a href="#metodo">Método</a></div>
+        <div><b>Serviços</b><a href="#servicos">O que fazemos</a><a href="#produtos">Produtos</a><a href="#salesforce">Salesforce</a><a href="#metodo">Método</a></div>
         <div><b>Empresa</b><a href="#casos">Casos</a><a href="#sobre">Quem somos</a><a href="#faq">FAQ</a></div>
         <div><b>Contacto</b><a href="#contacto">Marcar conversa</a></div>
       </div>
