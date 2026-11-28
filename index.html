@@ -443,6 +443,10 @@
     .produto-tel { position: relative; width: 270px; margin: 0 auto; padding: 11px; border-radius: 44px; background: #15101c; box-shadow: 0 36px 70px -24px rgba(5, 38, 74, .5); }
     .produto-tel::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; border-radius: 20px; background: #15101c; }
     .produto-tel img { display: block; box-sizing: content-box; width: 100%; border-top: 30px solid #f5f3f8; border-radius: 33px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; background: #f5f3f8; }
+    .produto-zuli { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #fff4f3; border: 1px solid #f5c9c6; }
+    .produto-zuli img { width: 64px; height: 64px; flex: none; }
+    .produto-zuli p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
+    .produto-zuli b { color: #c2312f; }
     @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
   </style>
 </head>
@@ -622,6 +626,7 @@
             <li>Cripto ao vivo</li>
             <li>iPhone, Android e computador</li>
           </ul>
+          <div class="produto-zuli"><img src="assets/zuli-alerta.svg" alt="Zuli, o conselheiro da app" width="64" height="64"><p><strong>Zuli, o conselheiro:</strong> “Este mês já gastaste <b>35% a mais em Restaurantes</b> do que a tua média.”</p></div>
           <div class="tags"><span class="tag">App pessoal</span><span class="tag">Pagamento único</span><span class="tag">Dados no aparelho</span></div>
           <div class="produto-cta">
             <div class="produto-preco">10 €<small>pagamento único</small></div>
