@@ -457,6 +457,20 @@
     .produto-zuli img { width: 64px; height: 64px; flex: none; }
     .produto-zuli p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
     .produto-zuli b { color: #c2312f; }
+    /* VitaPulse (em breve) */
+    .produto + .produto { margin-top: 2rem; }
+    .produto.vita .produto-marca img { border-radius: 12px; object-fit: cover; }
+    .produto.vita .produto-marca span { color: #10b981; }
+    .produto.vita .produto-tel { background: #0f172a; }
+    .produto.vita .produto-tel::before { background: #0f172a; }
+    .produto.vita .produto-tel img { border-top-color: #f1f5f9; background: #f1f5f9; }
+    .produto.vita .produto-lista li::before { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .18); }
+    .produto-kango { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .produto-kango img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; }
+    .produto-kango p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
+    .produto-kango b { color: #047857; }
+    .em-breve { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .55rem 1.3rem; line-height: 1.3; border-radius: 999px; background: #ecfdf5; border: 2px dashed #10b981; color: #047857; font-weight: 700; font-size: 1rem; cursor: default; }
+    .em-breve::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .25); }
     @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
   </style>
 </head>
@@ -643,6 +657,27 @@
           </div>
         </div>
         <div class="produto-tel"><img src="assets/zazzous-finance-resumo.jpg" alt="Ecrã inicial do Zazzou's Finance com saldo e contas a confirmar" loading="lazy"></div>
+      </article>
+      <article class="produto vita reveal">
+        <div>
+          <div class="produto-marca"><img src="assets/vitapulse-kango.jpg" alt="" width="46" height="46"><strong style="font-weight:inherit">Vita<span>Pulse</span></strong></div>
+          <h3>Treino, alimentação e smartwatch numa só app.</h3>
+          <p>Para alunos que querem evoluir sem planilhas e para Personal Trainers que acompanham cargas, sono, medidas e aderência de cada aluno, em tempo real.</p>
+          <ul class="produto-lista">
+            <li>Treinos com evolução de carga</li>
+            <li>Plano alimentar e suplementação</li>
+            <li>Passos, sono e FC do smartwatch</li>
+            <li>Peso e medidas com gráficos</li>
+            <li>Aluno ligado ao Personal por PIN</li>
+            <li>Relatórios em PDF, CSV e JSON</li>
+          </ul>
+          <div class="produto-kango"><img src="assets/vitapulse-kango.jpg" alt="Kango, o mascote do VitaPulse" width="64" height="64"><p><strong>Kango, o conselheiro:</strong> “Dormiste mal? Hoje <b>ajustei o treino</b> para recuperares sem perder o ritmo.”</p></div>
+          <div class="tags"><span class="tag">Alunos</span><span class="tag">Personal Trainers</span><span class="tag">Saúde & treino</span></div>
+          <div class="produto-cta">
+            <span class="em-breve" role="status">Em breve disponível para compra</span>
+          </div>
+        </div>
+        <div class="produto-tel"><img src="assets/vitapulse-hoje.jpg" alt="Ecrã Hoje do VitaPulse com peso, meta e refeições do dia" loading="lazy"></div>
       </article>
     </div>
   </section>
