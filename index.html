@@ -471,6 +471,21 @@
     .produto-kango b { color: #047857; }
     .em-breve { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .55rem 1.3rem; line-height: 1.3; border-radius: 999px; background: #ecfdf5; border: 2px dashed #10b981; color: #047857; font-weight: 700; font-size: 1rem; cursor: default; }
     .em-breve::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .25); }
+    /* Vídeos dos mascotes */
+    .produto-video { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.4rem); padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 22px; background: #f6f2fc; border: 1px solid #e4d8f6; }
+    .produto.vita .produto-video { background: #ecfdf5; border-color: #a7f3d0; }
+    .produto-video video { display: block; flex: none; height: auto; object-fit: cover; border-radius: 18px; background: #0f172a; box-shadow: 0 22px 44px -22px rgba(5, 38, 74, .55); }
+    .produto-video.vertical video { width: 240px; aspect-ratio: 478 / 850; }
+    .produto-video.horizontal video { width: min(560px, 60%); aspect-ratio: 848 / 478; }
+    .produto-video .pv-eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6a12c4; margin-bottom: .4rem; }
+    .produto.vita .produto-video .pv-eyebrow { color: #047857; }
+    .produto-video h4 { font-family: var(--display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--navy); margin: 0 0 .5rem; }
+    .produto-video p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 40ch; }
+    @media (max-width: 860px) {
+      .produto-video { flex-direction: column; align-items: stretch; text-align: left; }
+      .produto-video.vertical video { width: min(260px, 100%); margin: 0 auto; }
+      .produto-video.horizontal video { width: 100%; }
+    }
     /* Habitu (em breve) */
     .produto.habitu .produto-marca img { border-radius: 50%; }
     .produto.habitu .produto-marca span { color: #00a86b; }
@@ -668,6 +683,14 @@
           </div>
         </div>
         <div class="produto-tel"><img src="assets/zazzous-finance-resumo.jpg" alt="Ecrã inicial do Zazzou's Finance com saldo e contas a confirmar" loading="lazy"></div>
+        <div class="produto-video vertical">
+          <video src="assets/zuli-video.mp4" poster="assets/zuli-video.jpg" controls playsinline preload="none" width="478" height="850" aria-label="Vídeo: o Zuli apresenta o Zazzou's Finance"></video>
+          <div>
+            <span class="pv-eyebrow">Vídeo · 10 segundos</span>
+            <h4>Conhece o Zuli</h4>
+            <p>O conselheiro do Zazzou's Finance repara no que tu não vês: mostra o saldo real, os cartões e avisa antes de o mês apertar.</p>
+          </div>
+        </div>
       </article>
       <article class="produto vita reveal">
         <div>
@@ -689,6 +712,14 @@
           </div>
         </div>
         <div class="produto-tel"><img src="assets/vitapulse-hoje.jpg" alt="Ecrã Hoje do VitaPulse com peso, meta e refeições do dia" loading="lazy"></div>
+        <div class="produto-video horizontal">
+          <video src="assets/kango-video.mp4" poster="assets/kango-video.jpg" controls playsinline preload="none" width="848" height="478" aria-label="Vídeo: o Kango apresenta o VitaPulse"></video>
+          <div>
+            <span class="pv-eyebrow">Vídeo · 10 segundos</span>
+            <h4>Conhece o Kango</h4>
+            <p>O conselheiro do VitaPulse acompanha o treino, as calorias e o smartwatch, e ajusta o plano quando precisas.</p>
+          </div>
+        </div>
       </article>
       <article class="produto habitu reveal">
         <div>
@@ -1083,6 +1114,16 @@
       mAudio.addEventListener("pause", function () { setM(false); });
       mAudio.addEventListener("play", function () { setM(true); });
     }
+
+    // Vídeos dos mascotes: um de cada vez, e a música de Natal pausa
+    var pVideos = document.querySelectorAll(".produto-video video");
+    pVideos.forEach(function (v) {
+      v.addEventListener("play", function () {
+        pVideos.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+        var a = document.getElementById("xmasAudio");
+        if (a && !a.paused) a.pause();
+      });
+    });
 
     // Animação ao rolar
     var els = document.querySelectorAll(".reveal");
