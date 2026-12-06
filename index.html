@@ -471,6 +471,17 @@
     .produto-kango b { color: #047857; }
     .em-breve { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .55rem 1.3rem; line-height: 1.3; border-radius: 999px; background: #ecfdf5; border: 2px dashed #10b981; color: #047857; font-weight: 700; font-size: 1rem; cursor: default; }
     .em-breve::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .25); }
+    /* Habitu (em breve) */
+    .produto.habitu .produto-marca img { border-radius: 50%; }
+    .produto.habitu .produto-marca span { color: #00a86b; }
+    .produto.habitu .produto-tel { background: #10241b; }
+    .produto.habitu .produto-tel::before { background: #10241b; }
+    .produto.habitu .produto-tel img { border-top-color: #fdfefe; background: #fdfefe; }
+    .produto.habitu .produto-lista li::before { background: #f5b400; box-shadow: 0 0 0 4px rgba(245, 180, 0, .22); }
+    .produto-polvo { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #fffbeb; border: 1px solid #fde68a; }
+    .produto-polvo img { width: 64px; height: 64px; flex: none; border-radius: 50%; }
+    .produto-polvo p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
+    .produto-polvo b { color: #007a4d; }
     @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
   </style>
 </head>
@@ -678,6 +689,29 @@
           </div>
         </div>
         <div class="produto-tel"><img src="assets/vitapulse-hoje.jpg" alt="Ecrã Hoje do VitaPulse com peso, meta e refeições do dia" loading="lazy"></div>
+      </article>
+      <article class="produto habitu reveal">
+        <div>
+          <div class="produto-marca"><img src="assets/habitu-icon.png" alt="" width="46" height="46"><strong style="font-weight:inherit">Habit<span>u</span></strong></div>
+          <h3>As tarefas da casa viram missões, estrelas e prémios.</h3>
+          <p>Uma app para famílias: os pais planeiam o mês, os filhos cumprem missões com foto e juntam estrelas que trocam na loja ou levantam em dinheiro. Inclui uma Oficina do Cérebro com jogos, livros e curiosidades.</p>
+          <ul class="produto-lista">
+            <li>Missões diárias e semanais com lembretes</li>
+            <li>Prova com foto validada pelos pais</li>
+            <li>Meta do mês com prémio à parte</li>
+            <li>Carteira de estrelas que vale euros</li>
+            <li>Boneco personalizável para cada filho</li>
+            <li>Calendário com as tarefas de cada dia</li>
+            <li>Oficina do Cérebro: jogos, livros e conquistas</li>
+            <li>Painel dos pais protegido por PIN</li>
+          </ul>
+          <div class="produto-polvo"><img src="assets/habitu-icon.png" alt="Polvo, o assistente do Habitu" width="64" height="64"><p><strong>Polvo, o assistente:</strong> “Às 17:30 tens o TPC de Matemática. Cumpre <b>80% das missões</b> e o prémio do mês é teu!”</p></div>
+          <div class="tags"><span class="tag">Famílias</span><span class="tag">Crianças a partir dos 4 anos</span><span class="tag">Hábitos & educação</span></div>
+          <div class="produto-cta">
+            <span class="em-breve" role="status">Em breve disponível para compra</span>
+          </div>
+        </div>
+        <div class="produto-tel"><img src="assets/habitu-hoje.jpg" alt="Ecrã O meu mês do Habitu com as missões de hoje, a percentagem do mês e o prémio" loading="lazy"></div>
       </article>
     </div>
   </section>
