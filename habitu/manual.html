@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como usar · Habitu</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habitu">
+<meta property="og:title" content="Como usar o Habitu">
+<meta property="og:description" content="Manual visual: criar a família, missões com foto, meta do mês, carteira de estrelas e Oficina do Cérebro.">
+<meta property="og:url" content="https://impactforce.pt/habitu/manual.html">
+<meta property="og:image" content="https://impactforce.pt/habitu/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logótipo do Habitu com o polvo roxo">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Manual visual do Habitu: criar a família, escolher missões, validar com foto, meta do mês, carteira de estrelas em euros e Oficina do Cérebro.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#fbf8ff;--s:#fff;--b:#ebe3f6;--t:#2a2238;--m:#6b6480;--p:#8a3ad6;--p2:#a660f2;--pd:#5a1fa3;--star:#f2a900}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,#6a24c4,#a660f2);color:#fff;padding:48px 0 56px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;position:relative;z-index:1}
+  .marca{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+  .marca img{width:44px;height:44px;border-radius:50%}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:24px 0 12px;letter-spacing:-.02em}
+  .hero p{max-width:560px;font-size:18px;opacity:.94;margin:0 0 26px}
+  .hero-logo{width:230px;background:#fff;border-radius:28px;padding:14px;box-shadow:0 24px 50px -20px rgba(30,0,70,.5)}
+  .hero-logo img{display:block;width:100%;height:auto}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+  .btn-w{background:#fff;color:var(--pd)}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  .em-breve{display:inline-flex;align-items:center;gap:.6rem;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.7);color:#fff;font-weight:700}
+  .em-breve::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:#ffe580;box-shadow:0 0 0 4px rgba(255,229,128,.3)}
+  nav.indice{position:sticky;top:0;z-index:5;background:rgba(251,248,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b)}
+  nav.indice .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.indice a{white-space:nowrap;text-decoration:none;color:var(--m);font-size:14px;padding:6px 12px;border-radius:999px}
+  nav.indice a:hover{background:#f1e8fc;color:var(--p)}
+  .parte{margin:56px 0 0;padding:14px 18px;border-radius:16px;background:#f1e8fc;color:var(--pd);font-weight:700;font-size:15px;letter-spacing:.02em}
+  section.passo{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:56px 0;border-bottom:1px solid var(--b)}
+  section.passo.alt{grid-template-columns:auto 1fr}
+  section.passo.alt .texto{order:2}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;font-size:15px;margin-bottom:10px}
+  h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+  .lead{font-size:18px;color:var(--m);margin:0 0 18px}
+  ol.passos,ul.dicas{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  ol.passos{counter-reset:p}
+  ol.passos li{counter-increment:p;position:relative;padding-left:38px;min-height:26px}
+  ol.passos li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#f1e8fc;color:var(--p);font-weight:700;font-size:13px}
+  ul.dicas li{padding:12px 14px;background:var(--s);border-radius:14px;box-shadow:0 1px 2px rgba(50,20,90,.06)}
+  .nota{margin-top:18px;padding:12px 14px;border-left:4px solid var(--p);background:#f5f0fc;border-radius:0 12px 12px 0;font-size:15px}
+  .nota.estrela{border-left-color:var(--star);background:#fff8e1}
+  b,strong{font-weight:650}
+  .k{font-family:ui-monospace,Menlo,monospace;background:#f1e8fc;padding:1px 7px;border-radius:6px;font-size:.92em;color:var(--pd)}
+  /* Moldura de telemóvel */
+  .tel{position:relative;width:270px;flex:none;margin:0 auto;padding:12px;border-radius:46px;background:#221636;box-shadow:0 30px 60px -20px rgba(70,20,130,.45),0 0 0 2px #3a2a54 inset}
+  .tel::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#221636;z-index:2}
+  .tel img{display:block;box-sizing:content-box;width:100%;border-top:34px solid #fefdff;border-radius:34px;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#fefdff}
+  .par{display:flex;gap:18px;justify-content:center}
+  .par .tel{width:220px;border-radius:38px;padding:10px}
+  .par .tel img{border-radius:28px;border-top-width:28px}
+  .par .tel::before{width:72px;height:20px;top:17px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .so{background:var(--s);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(50,20,90,.06),0 4px 16px rgba(50,20,90,.07)}
+  .so h3{margin:0 0 10px;font-size:17px}
+  .so ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+  .faq{padding:64px 0}
+  details{background:var(--s);border-radius:14px;padding:14px 18px;margin-bottom:10px;box-shadow:0 1px 2px rgba(50,20,90,.06)}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:var(--m)}
+  .fim{margin:20px 0 10px;background:linear-gradient(135deg,#6a24c4,#a660f2);color:#fff;border-radius:24px;padding:32px 26px;text-align:center;display:grid;justify-items:center;gap:14px}
+  .fim img{width:76px;height:76px;border-radius:50%;border:3px solid #fff}
+  .fim h2{color:#fff;margin:0}
+  .fim p{margin:0;color:#f0e6ff;max-width:520px}
+  footer{padding:36px 0 60px;color:var(--m);font-size:14px;text-align:center}
+  @media(max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-logo{width:200px;order:-1}
+    .hero .marca{display:none}
+    section.passo,section.passo.alt{grid-template-columns:1fr;gap:28px;padding:44px 0}
+    section.passo.alt .texto{order:0}
+    .tel{width:260px}
+    .par .tel{width:46%}
+    .par{gap:10px}
+    .duas{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="marca"><img src="icon.png" alt=""> Habitu</div>
+      <h1>Como usar o Habitu<br>em 12 passos</h1>
+      <p>Da criação da família ao primeiro prémio do mês. A configuração leva cerca de 3 minutos; o resto aprende-se a brincar.</p>
+      <div class="cta">
+        <span class="em-breve" role="status">Em breve disponível para compra</span>
+        <a class="btn btn-o" href="../index.html#produtos">Ver na Impact Force</a>
+      </div>
+    </div>
+    <div class="hero-logo"><img src="logo.jpg" alt="Logótipo do Habitu: o polvo roxo com o lema Meus bons hábitos!" width="560" height="600"></div>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Índice do manual"><div class="wrap">
+  <a href="#familia">1 · Criar a família</a><a href="#filhos">2 · Filhos e bonecos</a><a href="#missoes">3 · Missões</a><a href="#meta">4 · Meta e prémios</a><a href="#crianca">5 · O meu mês</a><a href="#fazer">6 · Fazer uma missão</a><a href="#validar">7 · Validar</a><a href="#planear">8 · Planear o mês</a><a href="#carteira">9 · Carteira e loja</a><a href="#oficina">10 · Oficina</a><a href="#livros">11 · Livros e conquistas</a><a href="#definicoes">12 · Lembretes e cópias</a><a href="#faq">Dúvidas</a>
+</div></nav>
+
+<main class="wrap">
+
+  <p class="parte">Primeira vez: preparar a família</p>
+
+  <section class="passo" id="familia">
+    <div class="texto">
+      <span class="num">1</span>
+      <h2>Crie a família</h2>
+      <p class="lead">Na primeira vez, o Habitu abre com o ecrã de boas-vindas.</p>
+      <ol class="passos">
+        <li>Toque em <b>Criar a nossa família</b>. Quer só espreitar? Escolha <b>Experimentar com uma família de exemplo</b> (o PIN dos pais é <span class="k">1234</span>).</li>
+        <li>Escreva o <b>nome da família</b>.</li>
+        <li>Crie o <b>PIN dos pais</b>, com 4 números, e repita-o.</li>
+        <li>Toque em <b>Seguinte</b>.</li>
+      </ol>
+      <p class="nota">O PIN protege o painel dos pais, onde se validam as missões, se planeia o mês e se gerem as estrelas. Os filhos entram sem PIN, só tocando no seu nome. Guarde o PIN num sítio seguro.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/01-boas-vindas.jpg" alt="Ecrã de boas-vindas com o logótipo e o botão Criar a nossa família" loading="lazy"></div>
+      <div class="tel"><img src="manual/02-familia.jpg" alt="Passo 1 de 4: nome da família e PIN dos pais" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo alt" id="filhos">
+    <div class="texto">
+      <span class="num">2</span>
+      <h2>Adicione os filhos e crie os bonecos</h2>
+      <p class="lead">Cada filho tem o seu perfil, a sua cor e o seu boneco.</p>
+      <ol class="passos">
+        <li>Toque em <b>+ Adicionar filho</b>.</li>
+        <li>Escreva o <b>nome</b> e a <b>idade</b>. A idade ajusta as missões sugeridas e a dificuldade da Oficina do Cérebro.</li>
+        <li>Escolha a <b>cor do perfil</b>.</li>
+        <li>Monte o <b>boneco</b>: cabelo, cor do cabelo, pele, olhos, boca, extras (óculos, boné, coroa, laço…), camisola e fundo. O botão <b>🎲 Surpresa!</b> escolhe tudo ao acaso.</li>
+        <li>Toque em <b>Guardar</b> e repita para cada filho.</li>
+      </ol>
+      <p class="nota">Depois, a criança pode mudar o boneco quando quiser: basta tocar no boneco, no topo do ecrã dela.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/03-novo-filho.jpg" alt="Formulário de novo filho com nome, idade, cor e editor do boneco" loading="lazy"></div>
+      <div class="tel"><img src="manual/11-boneco.jpg" alt="Editor do boneco com os extras" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="missoes">
+    <div class="texto">
+      <span class="num">3</span>
+      <h2>Escolha as primeiras missões</h2>
+      <p class="lead">O Habitu sugere missões a pensar na idade de cada filho.</p>
+      <ul class="dicas">
+        <li><b>Já vêm marcadas três</b> por filho, por exemplo arrumar a cama, escovar os dentes e, a partir dos 6 anos, fazer os TPC.</li>
+        <li>Toque numa missão para a <b>marcar ou desmarcar</b>.</li>
+        <li>Cada uma mostra <b>quando</b> se faz (todos os dias ou dias da semana), a <b>hora do lembrete</b>, as <b>estrelas</b> que vale e se pede <b>foto</b>.</li>
+      </ul>
+      <p class="nota">Não precisa de acertar tudo agora: no <b>Plano do mês</b> pode mudar, apagar ou criar outras missões quando quiser.</p>
+    </div>
+    <div class="tel"><img src="manual/05-missoes-sugeridas.jpg" alt="Passo 3 de 4: missões sugeridas para cada filho" loading="lazy"></div>
+  </section>
+
+  <section class="passo alt" id="meta">
+    <div class="texto">
+      <span class="num">4</span>
+      <h2>Defina a meta do mês e os prémios</h2>
+      <p class="lead">Dois tipos de recompensa, que funcionam em separado.</p>
+      <ul class="dicas">
+        <li><b>Meta do mês</b>: a percentagem das missões que cada filho tem de cumprir (80% por defeito).</li>
+        <li><b>Prémio do mês</b>: o que cada filho ganha se chegar à meta. É um prémio à parte e <b>não gasta estrelas</b>.</li>
+        <li><b>Valor das estrelas</b>: quantas estrelas valem 1 € (20 por defeito). As estrelas de cada missão vão para a carteira do filho.</li>
+      </ul>
+      <p class="nota">Toque em <b>Criar a família 🎉</b>. O Habitu cria o mês atual com as missões escolhidas e põe 4 prémios de exemplo na loja, que pode mudar depois.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/06-meta-premios.jpg" alt="Passo 4 de 4: meta do mês, prémio de cada filho e valor das estrelas" loading="lazy"></div>
+      <div class="tel"><img src="manual/07-tudo-pronto.jpg" alt="Ecrã Tudo pronto com os bonecos dos filhos" loading="lazy"></div>
+    </div>
+  </section>
+
+  <p class="parte">No dia a dia: o ecrã dos filhos</p>
+
+  <section class="passo" id="crianca">
+    <div class="texto">
+      <span class="num">5</span>
+      <h2>O meu mês: o ecrã de cada filho</h2>
+      <p class="lead">No ecrã inicial, a criança toca no seu nome e vê o seu dia.</p>
+      <ul class="dicas">
+        <li><b>Faixa roxa</b>: o boneco, as estrelas da carteira (e quanto valem em euros) e a percentagem do mês.</li>
+        <li><b>Hoje</b>: as missões do dia, por hora, com o estado de cada uma.</li>
+        <li><b>Missões do mês</b>: quantas já cumpriu, a barra com a marca da meta e quantas faltam para ganhar o prémio.</li>
+        <li><b>Calendário</b>: toque num dia para ver as missões desse dia. Os pontinhos são as missões marcadas; ficam cheios quando estão feitas.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/09-o-meu-mes.jpg" alt="Ecrã O meu mês com as missões de hoje e a percentagem do mês" loading="lazy"></div>
+      <div class="tel"><img src="manual/10-calendario.jpg" alt="Calendário com um dia selecionado e as missões desse dia" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo alt" id="fazer">
+    <div class="texto">
+      <span class="num">6</span>
+      <h2>Faça uma missão e envie a foto</h2>
+      <p class="lead">A criança cumpre a missão e avisa os pais pela app.</p>
+      <ol class="passos">
+        <li>Toque em <b>📸 Fazer</b> ao lado da missão.</li>
+        <li>Tire uma <b>foto</b> ou escolha uma da galeria (nas missões em que a foto é obrigatória).</li>
+        <li>Escreva uma mensagem para os pais, se quiser, e toque em <b>Enviar aos pais 🚀</b>.</li>
+        <li>A missão fica <b>⏳ À espera</b> até um dos pais a validar.</li>
+      </ol>
+      <p class="nota">O <b>polvo</b>, no canto inferior direito, é o assistente: mostra a próxima missão com o botão <b>Fazer agora</b>, quantas missões faltam para o prémio, o valor da carteira, o desafio da Oficina e uma dica de bons hábitos.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/12-enviar-foto.jpg" alt="Janela para enviar a foto da missão aos pais" loading="lazy"></div>
+      <div class="tel"><img src="manual/13-assistente.jpg" alt="Assistente com a próxima missão e o progresso do mês" loading="lazy"></div>
+    </div>
+  </section>
+
+  <p class="parte">Para os pais: o painel com PIN</p>
+
+  <section class="passo" id="validar">
+    <div class="texto">
+      <span class="num">7</span>
+      <h2>Valide as missões</h2>
+      <p class="lead">No ecrã inicial, toque em <b>Painel dos pais</b> e escreva o PIN.</p>
+      <ol class="passos">
+        <li>Em <b>Validar</b> aparece cada missão enviada, com a foto e a mensagem. Toque na foto para a ver maior.</li>
+        <li>Está bem feita? Toque em <b>✅ Aprovar</b>: as estrelas vão logo para a carteira do filho.</li>
+        <li>Falta alguma coisa? Toque em <b>↩️ Devolver</b> e escreva uma dica. A criança vê a dica e pode reenviar no mesmo dia.</li>
+        <li>Com várias à espera, use <b>Aprovar todas</b>.</li>
+      </ol>
+      <p class="nota">Enganou-se? Logo a seguir a aprovar aparece <b>Desfazer</b>. O painel fecha sozinho depois de 10 minutos fora da app.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/08-perfis.jpg" alt="Ecrã inicial com os perfis dos filhos e o botão Painel dos pais" loading="lazy"></div>
+      <div class="tel"><img src="manual/20-validar.jpg" alt="Validações pendentes com foto, mensagem e botões Aprovar e Devolver" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo alt" id="planear">
+    <div class="texto">
+      <span class="num">8</span>
+      <h2>Planeie o mês</h2>
+      <p class="lead">Em <b>Plano</b> vê o mês de toda a família e de cada filho.</p>
+      <ul class="dicas">
+        <li><b>Resumo</b>: a percentagem de cada filho, a marca da meta e o prémio do mês.</li>
+        <li><b>Por filho</b>: mude a meta (de 50% a 100%) e o prémio, e ligue, desligue, edite ou apague missões.</li>
+        <li><b>+ Nova tarefa</b>: nome, filho (ou todos), categoria, estrelas, frequência (diária, dias da semana ou uma vez), hora do lembrete e se pede foto.</li>
+        <li><b>+ Novo mês</b>: cria o mês seguinte já com as missões, metas e prémios do anterior.</li>
+        <li><b>Fechar mês</b>: congela o resultado e cria um resumo para copiar e partilhar.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/22-plano-filho.jpg" alt="Plano do mês de um filho com meta, prémio e missões" loading="lazy"></div>
+      <div class="tel"><img src="manual/23-nova-tarefa.jpg" alt="Janela para criar uma nova tarefa com dias e hora do lembrete" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="carteira">
+    <div class="texto">
+      <span class="num">9</span>
+      <h2>Carteira, loja e levantamentos em dinheiro</h2>
+      <p class="lead">As estrelas são da criança: pode gastá-las como quiser.</p>
+      <ul class="dicas">
+        <li><b>A minha carteira</b>: as estrelas e quanto valem em euros.</li>
+        <li><b>Loja</b>: prémios criados pelos pais (cinema, gelado, tempo a sós…). Toque em <b>Trocar</b> e o pedido vai para os pais.</li>
+        <li><b>Estou a juntar para</b>: escolha um prémio e veja quanto falta.</li>
+        <li><b>Levantar dinheiro</b>: escolha quantos euros quer levantar (20 ★ = 1 €, por defeito). Os pais pagam e confirmam com <b>Pago ✓</b>.</li>
+      </ul>
+      <p class="nota estrela">No painel dos pais, em <b>Loja</b>: confirme as entregas e os pagamentos (ou devolva as estrelas), crie e edite prémios, mude o valor das estrelas e veja quanto vale a carteira de cada filho.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/14-carteira-loja.jpg" alt="Carteira com as estrelas em euros e o botão Levantar dinheiro" loading="lazy"></div>
+      <div class="tel"><img src="manual/15-levantar-dinheiro.jpg" alt="Janela para escolher quantos euros levantar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <p class="parte">Para aprender a brincar: a Oficina do Cérebro</p>
+
+  <section class="passo alt" id="oficina">
+    <div class="texto">
+      <span class="num">10</span>
+      <h2>Oficina do Cérebro: jogos e desafio do dia</h2>
+      <p class="lead">Jogos de lógica, leitura e curiosidades, com níveis por idade.</p>
+      <ul class="dicas">
+        <li><b>Nível e experiência</b>: cada jogo resolvido, capítulo lido e curiosidade descoberta dá pontos, de Curioso a Mestre do Cérebro.</li>
+        <li><b>Desafio de hoje</b>: 3 jogos, 1 capítulo e 1 curiosidade. Os pais decidem se vale estrelas (5 por defeito; 0 é só diversão).</li>
+        <li><b>6 jogos</b> com recorde: Sequência, Memória, Intruso, Contas, Palavras e Cores.</li>
+        <li><b>Dificuldade</b>: 4-6, 7-9 ou 10+ anos.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/16-oficina.jpg" alt="Oficina do Cérebro com o nível e o desafio de hoje" loading="lazy"></div>
+      <div class="tel"><img src="manual/17-jogo-palavras.jpg" alt="Jogo Palavras com pista e letras para ordenar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="livros">
+    <div class="texto">
+      <span class="num">11</span>
+      <h2>Livros, curiosidades e conquistas</h2>
+      <p class="lead">Nove livros ilustrados com mini-quiz e dez curiosidades para descobrir.</p>
+      <ul class="dicas">
+        <li><b>Livros</b>: 6 capítulos cada, letra maior ou menor, fundo claro ou sépia e <b>🔊 ouvir</b> em voz alta. O Habitu lembra onde a criança parou.</li>
+        <li><b>Mini-quiz</b>: 3 perguntas no fim de cada livro, com as estrelas da pontuação.</li>
+        <li><b>Curiosidades</b>: adivinhe, vire o cartão e diga se já sabia.</li>
+        <li><b>Conquistas</b>: 11 medalhas, como Primeiro livro, Quiz perfeito ou Semana brilhante.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/19-leitor.jpg" alt="Leitor de livros com o primeiro capítulo" loading="lazy"></div>
+      <div class="tel"><img src="manual/18-conquistas.jpg" alt="Grelha de conquistas com medalhas ganhas e por ganhar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <p class="parte">Definições</p>
+
+  <section class="passo alt" id="definicoes">
+    <div class="texto">
+      <span class="num">12</span>
+      <h2>Lembretes, segurança e cópias de segurança</h2>
+      <p class="lead">Tudo em <b>Família</b>, no painel dos pais.</p>
+      <ul class="dicas">
+        <li><b>Filhos</b>: adicione, edite ou remova filhos e dê ou retire estrelas (por exemplo, por uma boa ação).</li>
+        <li><b>Lembretes</b>: à hora de cada missão a app toca um som e mostra um aviso, enquanto está aberta. Se o navegador permitir, envia também uma notificação, que o relógio pode espelhar.</li>
+        <li><b>Acesso</b>: mude o nome da família e o PIN.</li>
+        <li><b>Aparência</b>: roxo do polvo ou verde, e a foto do mascote.</li>
+        <li><b>Cópia de segurança</b>: copie-a pelo menos uma vez por mês e guarde-a num e-mail ou numa nota. Use <b>Restaurar</b> num aparelho novo.</li>
+      </ul>
+      <p class="nota">Os dados ficam só neste aparelho: não há conta nem nuvem. Por isso a cópia de segurança é importante.</p>
+    </div>
+    <div class="tel"><img src="manual/25-definicoes.jpg" alt="Definições da família com lembretes e acesso" loading="lazy"></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Cada filho precisa de um telemóvel?</summary><p>Não. A família pode usar o mesmo aparelho: cada filho toca no seu nome no ecrã inicial. Os pais entram com o PIN.</p></details>
+    <details><summary>Como se calcula a percentagem do mês?</summary><p>São as missões aprovadas a dividir pelas missões marcadas até hoje. As missões de hoje só contam depois de feitas, para a percentagem não descer logo de manhã. Ao fechar o mês, o resultado fica guardado.</p></details>
+    <details><summary>O prémio do mês gasta estrelas?</summary><p>Não. O prémio do mês ganha-se ao chegar à meta. As estrelas ficam na carteira para a loja ou para levantar em dinheiro.</p></details>
+    <details><summary>A app paga o dinheiro dos levantamentos?</summary><p>Não. A criança faz o pedido, os pais entregam o dinheiro e confirmam com Pago ✓. Os pais decidem quanto vale cada estrela.</p></details>
+    <details><summary>O que acontece a uma missão devolvida?</summary><p>A criança vê a dica dos pais e pode reenviar a missão no mesmo dia.</p></details>
+    <details><summary>Os lembretes tocam com a app fechada?</summary><p>Os avisos com som aparecem enquanto a app está aberta. As notificações do sistema dependem do navegador e do telemóvel.</p></details>
+    <details><summary>Troquei de telemóvel. Perco tudo?</summary><p>Não, se tiver uma cópia de segurança: no aparelho novo, escolha "Já tenho uma cópia de segurança" e cole a cópia.</p></details>
+    <details><summary>Posso usar no telemóvel e no computador?</summary><p>Sim, mas os dados não passam sozinhos de um para o outro: copie a cópia de segurança num e restaure-a no outro.</p></details>
+  </section>
+
+  <section class="fim">
+    <img src="icon.png" alt="">
+    <h2>O Habitu está quase a chegar</h2>
+    <p>Em breve disponível para compra. Entretanto, conheça os outros produtos da Impact Force.</p>
+    <a class="btn btn-w" href="../index.html#produtos">Ver os produtos</a>
+  </section>
+</main>
+<footer>Habitu, uma app da Impact Force · as imagens usam dados de exemplo.</footer>
+</body>
+</html>
