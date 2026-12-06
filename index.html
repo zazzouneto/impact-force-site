@@ -474,6 +474,7 @@
     /* Vídeos dos mascotes */
     .produto-video { grid-column: 1 / -1; display: flex; justify-content: center; padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 22px; background: #f6f2fc; border: 1px solid #e4d8f6; }
     .produto.vita .produto-video { background: #ecfdf5; border-color: #a7f3d0; }
+    .produto.habitu .produto-video { background: #fffbeb; border-color: #fde68a; }
     .produto-video video { display: block; height: auto; object-fit: cover; border-radius: 18px; background: #0f172a; box-shadow: 0 22px 44px -22px rgba(5, 38, 74, .55); }
     .produto-video.vertical video { width: min(300px, 100%); aspect-ratio: 478 / 850; }
     .produto-video.horizontal video { width: min(760px, 100%); aspect-ratio: 848 / 478; }
@@ -724,6 +725,9 @@
           </div>
         </div>
         <div class="produto-tel"><img src="assets/habitu-hoje.jpg" alt="Ecrã O meu mês do Habitu com as missões de hoje, a percentagem do mês e o prémio" loading="lazy"></div>
+        <div class="produto-video horizontal">
+          <video src="assets/habitu-video.mp4" poster="assets/habitu-video.jpg" controls playsinline preload="none" width="960" height="540" aria-label="Vídeo: o polvo do Habitu cumpre as missões e ganha o prémio"></video>
+        </div>
       </article>
     </div>
   </section>
