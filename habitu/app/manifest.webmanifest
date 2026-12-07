@@ -1,0 +1,19 @@
+{
+  "name": "Habitu — Meus bons hábitos",
+  "short_name": "Habitu",
+  "description": "As tarefas da casa viram missões, estrelas e prémios. Os filhos fazem, os pais aprovam.",
+  "lang": "pt-PT",
+  "id": "/habitu/app/",
+  "start_url": "/habitu/app/",
+  "scope": "/habitu/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8ff",
+  "theme_color": "#8a3ad6",
+  "categories": ["education", "kids", "lifestyle", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
