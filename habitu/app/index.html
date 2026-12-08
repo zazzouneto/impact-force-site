@@ -101,6 +101,8 @@ label.f{display:grid;gap:6px;font-size:13px;color:var(--muted);font-weight:800}
 .qr-box{width:220px;max-width:70vw;aspect-ratio:1;background:#fff;border-radius:16px;padding:8px;box-shadow:0 2px 10px rgba(80,30,140,.12)}.qr-box svg{width:100%;height:100%;display:block}
 .code-big{font:800 30px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--brand)}.code-inp{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center}
 .lk-steps{text-align:left;margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.btn[href]{text-decoration:none}.man-link{color:var(--brand);font-weight:800;text-decoration:none}.man-link:hover{text-decoration:underline}
+.man-card{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.man-card h3{margin:0 0 2px}.man-card p{margin:0}
 </style>
 </head>
 <body>
@@ -980,7 +982,7 @@ function renderLanding(){
       return '<button class="profile" data-act="enter-kid" data-id="'+esc(k.id)+'" style="--kid:'+esc(k.color)+';--p:'+e.pct+'"><span class="ring"><span>'+avatarSVG(k.av)+'</span></span><span class="pn">'+esc(k.name)+'</span><span class="muted small b"><span class="stars">'+ic('estrela')+' '+k.points+'</span></span><span class="tag">Hoje: '+dn+'/'+td.length+'</span></button>'}).join('')+
     (data.kids.length?'':'<p class="empty">Ainda não há filhos. Entre no painel dos pais para os adicionar.</p>')+'</div>'+
     (kidDevice()?'<button class="btn btn-ghost btn-sm" data-act="kid-unlink">Desligar este telemóvel</button>':'<button class="btn btn-parent btn-full" data-act="open-pin">'+ic('pais')+' Painel dos pais'+(pend?'<span class="nb">'+pend+'</span>':'')+'</button>')+'</div>'+
-    (data.demo?'<div class="card" style="text-align:center;gap:10px"><p class="b">Esta é uma família de exemplo (PIN dos pais: 1234).</p><button class="btn btn-primary" data-act="ob-start">Criar a nossa família</button></div>':'<p class="muted small" style="text-align:center">'+(cloud.on?'☁️ Ligado aos telemóveis da '+esc(data.familyName)+'. '+syncChip():'Os dados ficam guardados só neste navegador. Faça uma cópia de segurança no painel dos pais.')+'</p>')+
+    (data.demo?'<div class="card" style="text-align:center;gap:10px"><p class="b">Esta é uma família de exemplo (PIN dos pais: 1234).</p><button class="btn btn-primary" data-act="ob-start">Criar a nossa família</button></div>':'<p class="muted small" style="text-align:center">'+(cloud.on?'☁️ Ligado aos telemóveis da '+esc(data.familyName)+'. '+syncChip():'Os dados ficam guardados só neste navegador. Faça uma cópia de segurança no painel dos pais.')+'</p>')+(kidDevice()?'':'<p style="text-align:center;margin:0">'+manualLink('man-link','📖 Manual do Habitu')+'</p>')+
   '</div></main>';
 }
 
@@ -1008,7 +1010,7 @@ function renderWelcome(){
     '<button class="btn btn-primary btn-full ob-big" data-act="ob-start">Criar a nossa família</button>'+
     '<button class="btn btn-full" data-act="ob-demo">Experimentar com uma família de exemplo</button>'+
     (cloudReady()?'<button class="btn btn-full" data-act="join-open">🔗 Entrar com um código da família</button>':'')+
-    '<button class="btn btn-ghost btn-sm" data-act="import">Já tenho uma cópia de segurança</button></div>'+
+    '<button class="btn btn-ghost btn-sm" data-act="import">Já tenho uma cópia de segurança</button>'+manualLink('btn btn-ghost btn-sm','📖 Como funciona? Ver o manual')+'</div>'+
     '<p class="muted small" style="text-align:center">'+(cloudReady()?'Os filhos ligam o telemóvel deles com o código que os pais lhes mostram.':'Os dados ficam guardados só neste aparelho.')+'</p></div></main>';
 }
 function renderOnboard(){
@@ -1363,7 +1365,7 @@ function pShop(){
 }
 function pFamily(){
   const ns=notifStatus(),tema=document.documentElement.dataset.tema,hasM=!!store.get(MKEY);
-  return cloudCard()+'<div class="card"><div class="card-head"><h3 class="h-ic">'+ic('oficina')+'Oficina do Cérebro</h3></div><div class="grid-3">'+data.kids.map(k=>{const b=brainOf(k),L=lvl(b.xp);return '<div class="soft" style="display:grid;gap:8px"><div class="b" style="display:flex;gap:8px;align-items:center"><span class="kav" style="--kid:'+esc(k.color)+';width:38px;height:38px">'+avatarSVG(k.av)+'</span><span>'+esc(k.name)+'<br><span class="muted xs">Nível '+L.n+' · '+L.name+'</span></span></div>'+bar(L.in,k.color)+
+  return cloudCard()+'<div class="card man-card"><div><h3>📖 Manual do Habitu</h3><p class="muted small">Passo a passo com imagens: criar a família, missões, meta do mês, carteira e Oficina do Cérebro.</p></div>'+manualLink('btn btn-sm btn-primary','Abrir o manual')+'</div><div class="card"><div class="card-head"><h3 class="h-ic">'+ic('oficina')+'Oficina do Cérebro</h3></div><div class="grid-3">'+data.kids.map(k=>{const b=brainOf(k),L=lvl(b.xp);return '<div class="soft" style="display:grid;gap:8px"><div class="b" style="display:flex;gap:8px;align-items:center"><span class="kav" style="--kid:'+esc(k.color)+';width:38px;height:38px">'+avatarSVG(k.av)+'</span><span>'+esc(k.name)+'<br><span class="muted xs">Nível '+L.n+' · '+L.name+'</span></span></div>'+bar(L.in,k.color)+
       '<div class="card-head small b"><span>Desafios do dia completos</span><span class="num">'+challengeDays(b)+'</span></div><div class="card-head small b"><span>Livros lidos</span><span class="num">'+booksDone(b)+'/'+BOOKS.length+'</span></div><div class="card-head small b"><span>Capítulos</span><span class="num">'+(k.chaptersRead||0)+'</span></div><div class="card-head small b"><span>Jogos resolvidos</span><span class="num">'+(k.iqCompleted||0)+'</span></div><div class="card-head small b"><span>Conquistas</span><span class="num">'+b.badges.length+'/'+BADGES.length+'</span></div></div>'}).join('')+'</div>'+
       '<form id="brain-form" class="form soft" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label class="f">Estrelas por desafio do dia completo (0 = só diversão)<input class="input" id="bf-val" type="number" min="0" max="50" value="'+(+data.settings.brainStars||0)+'"></label><button class="btn btn-sm" type="submit">Guardar</button></form>'+
       '<p class="hint">Desafio do dia: '+CH.g+' jogos resolvidos, '+CH.c+' capítulo lido e '+CH.f+' curiosidade descoberta.</p></div>'+
@@ -1456,6 +1458,7 @@ function renderFab(){
   root.innerHTML='<div class="fab">'+(ui.fabOpen?'<div class="bubble" role="status"><div class="b-head"><div class="t"><strong class="fd" style="font-size:16px">'+esc(greet)+'</strong><span class="muted xs b">'+sub+'</span></div><span class="score '+scls+'">'+esc(score)+'</span><button class="icon-btn" data-act="fab-close" aria-label="Minimizar">✕</button></div>'+
     '<ul class="b-list">'+items.map(i=>'<li class="'+(i.cls||'')+'"><span class="ic">'+i.ic+'</span><span>'+esc(i.t)+'</span>'+(i.ac?'<span class="ac">'+i.ac+'</span>':'')+'</li>').join('')+'</ul>'+
     (ui.screen==='kid'?'<div class="b-tip"><strong>'+tip.emoji+' '+esc(tip.title)+':</strong> '+esc(tip.text)+' <button class="btn btn-sm btn-ghost" style="min-height:30px;padding:2px 8px" data-act="next-tip">Outra dica</button></div>':'')+
+    (ui.screen==='parent'?'<div class="b-tip">Dúvidas? '+manualLink('man-link','📖 Ver o manual')+'</div>':'')+
     '</div>':'')+'<button class="fab-btn" data-act="fab-toggle" aria-label="Assistente Habitu" aria-expanded="'+ui.fabOpen+'">'+mascot(60)+(badge&&!ui.fabOpen?'<span class="fab-badge">'+badge+'</span>':'')+'</button></div>';
 }
 
@@ -1688,6 +1691,8 @@ const FB_V='11.0.2',CKEY='habitu_cloud',LKEY='habitu_cloud_last';
 const APP_URL=(location.protocol==='https:'&&/impactforce\.pt$/.test(location.hostname))?location.origin+location.pathname:'https://impactforce.pt/habitu/app/';
 const CORE_KEYS=['familyCode','familyName','parentPin','settings','rewards','monthlyPlans'];
 const LINK_DAYS=7;
+const MANUAL_URL='https://impactforce.pt/habitu/manual.html';
+const manualLink=(cls,txt)=>'<a class="'+cls+'" href="'+MANUAL_URL+'" target="_blank" rel="noopener">'+txt+'</a>';
 const cloud={on:false,ready:false,link:null,uid:null,db:null,auth:null,F:null,last:null,timer:null,unsub:[],got:{},state:'off',errShown:0,dirtyUI:false,booting:false};
 const CLOUD_HOST=/(^|\.)impactforce\.pt$|\.github\.io$|^localhost$/.test(location.hostname)||location.protocol==='capacitor:';
 const cloudReady=()=>!!window.__HABITU_FB||!!(FB_CONFIG.apiKey&&FB_CONFIG.appId&&CLOUD_HOST);
