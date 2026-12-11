@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 20 76 76">
+  <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g>
+    <rect width="120" height="120" x="0" fill="#e6f4ee"/>
+    <!-- tronco / regata -->
+    <path d="M18 120c2-24 18-36 42-36s40 12 42 36z" fill="#c98b5e"/>
+    <path d="M32 120c2-20 12-30 28-30s26 10 28 30z" fill="#0a9d6a"/>
+    <path d="M47 90c3 7 8 10 13 10s10-3 13-10" fill="none" stroke="#067452" stroke-width="3"/>
+    <!-- pescoço -->
+    <path d="M51 70h18v16c0 5-4 8-9 8s-9-3-9-8z" fill="#b97c51"/>
+    <!-- rosto -->
+    <ellipse cx="60" cy="54" rx="21" ry="24" fill="#d99a6c"/>
+    <ellipse cx="39" cy="56" rx="4" ry="6" fill="#c98b5e"/>
+    <ellipse cx="81" cy="56" rx="4" ry="6" fill="#c98b5e"/>
+    <!-- cabelo -->
+    <path d="M38 48c-2-18 10-28 23-28 14 0 24 9 22 28-3-7-9-11-22-11s-20 4-23 11z" fill="#2b1d14"/>
+    <!-- faixa -->
+    <path d="M38 42c6-5 14-7 22-7s16 2 22 7l-1 7c-6-4-13-6-21-6s-15 2-21 6z" fill="#14c48a"/>
+    <!-- olhos, sobrancelhas, sorriso -->
+    <circle cx="52" cy="56" r="2.6" fill="#1d1410"/><circle cx="68" cy="56" r="2.6" fill="#1d1410"/>
+    <path d="M47 50q5-3 9 0M64 50q5-3 9 0" stroke="#2b1d14" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M60 58v6" stroke="#b97c51" stroke-width="2" stroke-linecap="round"/>
+    <path d="M51 67q9 8 18 0" stroke="#7a3b22" stroke-width="2.6" fill="#fff" stroke-linecap="round"/>
+  </g>
+</svg>

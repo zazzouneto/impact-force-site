@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Manuais VitaPulse — VitaPulse</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .doc-layout { max-width: 1120px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; display: grid; grid-template-columns: 250px 1fr; gap: 1.5rem; }
+    .doc-sidebar { position: sticky; top: 84px; height: fit-content; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+    .doc-sidebar a { display: block; padding: 0.45rem 0.7rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .doc-sidebar a:hover { background: var(--primary-soft); color: var(--primary); }
+    .doc-content h2 { margin: 1.5rem 0 0.75rem; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    .doc-content h3 { margin: 1rem 0 0.4rem; font-size: 1.05rem; }
+    .doc-content p, .doc-content li { color: var(--text-muted); margin-bottom: 0.5rem; }
+    .doc-content ul, .doc-content ol { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+    .kango-tip { display: flex; gap: 0.85rem; align-items: center; background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 0.95rem 1rem; border-radius: 10px; margin: 1rem 0; }
+    .kango-tip img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 2px solid var(--primary); flex-shrink: 0; }
+    @media (max-width: 820px) { .doc-layout { grid-template-columns: 1fr; } .doc-sidebar { position: static; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html" class="brand">
+      <img src="../assets/kango.png" alt="Kango 3D">
+      <div>Vita<span>Pulse</span> <small style="font-weight:500;color:var(--text-muted);font-size:0.85rem;">Docs</small></div>
+    </a>
+    <div class="topbar-actions">
+      <input id="docSearch" placeholder="🔍 Buscar no manual..." style="width:200px;" oninput="filterDocs(this.value)">
+      <a href="../index.html" class="btn">⬅ Voltar ao App</a>
+      <button class="btn" onclick="window.print()">🖨️ PDF</button>
+      <button class="btn" onclick="toggleDocTheme()">🌓 Tema</button>
+    </div>
+  </header>
+  <div class="doc-layout">
+    <aside class="doc-sidebar" id="docNav"></aside>
+    <article class="doc-content card">
+      <div class="kango-banner">
+        <img src="../assets/kango.png" alt="Kango 3D">
+        <div>
+          <h1 style="font-size:1.5rem;">Central de Manuais VitaPulse</h1>
+          <p style="margin:0;">Documentação completa para Alunos e Personal Trainers.</p>
+        </div>
+      </div>
+      <div id="docBody">
+<section id="escolher">
+  <h2>Escolha o seu Guia Oficial</h2>
+  <p>Bem-vindo à Central de Documentação do <strong>VitaPulse</strong>. Selecione abaixo o manual correspondente ao seu perfil de uso:</p>
+  <div class="grid grid-2" style="margin-top:1rem;">
+    <div class="card">
+      <h3>🏃 Manual do Aluno</h3>
+      <p>Aprenda a usar o VitaPulse no Modo Autônomo (sem Personal) ou Modo Acompanhado, como vincular seu Personal Trainer, registrar cargas, alimentação, smartwatch e peso & medidas.</p>
+      <a href="manual-aluno.html" class="btn btn-primary" style="margin-top:0.5rem;">Abrir Manual do Aluno</a>
+    </div>
+    <div class="card">
+      <h3>📋 Manual do Personal Trainer</h3>
+      <p>Aprenda a aceitar novos alunos, compartilhar seu código PIN, prescrever treinos com ilustrações e dicas técnicas, montar planos alimentares e extrair relatórios periódicos.</p>
+      <a href="manual-personal.html" class="btn btn-primary" style="margin-top:0.5rem;">Abrir Manual do Personal</a>
+    </div>
+  </div>
+</section>
+<section id="kango">
+  <h2>Conheça o Kango 🦘💪</h2>
+  <div class="kango-tip">
+    <img src="../assets/kango.png" alt="Kango 3D">
+    <div><strong>Por que um Canguru?</strong> O Kango simboliza impulso, força, constância e evolução contínua. Ele acompanha você nas dicas técnicas e no Conselheiro de Rotina sempre que houver algum imprevisto no dia.</div>
+  </div>
+</section>
+</div>
+    </article>
+  </div>
+  <script>
+    function toggleDocTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('vitapulse_doc_theme', cur);
+    }
+    const saved = localStorage.getItem('vitapulse_doc_theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    const nav = document.getElementById('docNav');
+    document.querySelectorAll('#docBody section[id]').forEach(sec => {
+      const h2 = sec.querySelector('h2');
+      if (h2) nav.innerHTML += `<a href="#${sec.id}">${h2.textContent}</a>`;
+    });
+
+    function filterDocs(q) {
+      const term = q.toLowerCase().trim();
+      document.querySelectorAll('#docBody section').forEach(sec => {
+        sec.style.display = !term || sec.textContent.toLowerCase().includes(term) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
