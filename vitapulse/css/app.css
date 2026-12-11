@@ -136,13 +136,13 @@ select.pill-select { width: auto; border-radius: 999px; padding: 7px 14px; font-
 .meta-top b { font-variant-numeric: tabular-nums; }
 .barra { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 .barra i { display: block; height: 100%; border-radius: inherit; background: var(--pos); min-width: 10px; transition: width .4s; }
-.barra.warn i { background: var(--warn); } .barra.neg i { background: var(--neg); }
+.barra.warn i { background: var(--warn); } .barra.neg i { background: var(--neg); } .barra.zero i { min-width: 0; }
 
 /* Formulários */
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
 .form-grid .full { grid-column: 1 / -1; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; grid-column: 1 / -1; }
-.seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 4px; gap: 2px; }
+.seg { display: inline-flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 18px; padding: 4px; gap: 2px; }
 .seg button { background: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 6px 13px; border-radius: 999px; cursor: pointer; }
 .seg button.on { background: var(--brand); color: #fff; }
 
@@ -270,3 +270,22 @@ th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: u
   .kango-pop { right: 12px; bottom: 88px; }
   .timer { bottom: 18px; left: 14px; transform: none; }
 }
+
+/* App real: entrada, demonstração, convites */
+.passo { display: grid; gap: 12px; width: 100%; justify-items: stretch; text-align: center; }
+.passo h3 { font-size: 18px; }
+.passo .form-grid { text-align: left; }
+.linkbtn { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; padding: 4px; justify-self: center; }
+.linkbtn:hover { color: var(--brand); }
+.ou { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.code-in { text-align: center; font-size: 20px !important; letter-spacing: .08em; font-weight: 650; text-transform: uppercase; }
+.demo-faixa { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 8px 14px; background: color-mix(in srgb, var(--warn) 14%, var(--surface)); color: var(--text); font-size: 14px; text-align: center; }
+.convite { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.convite .codigo { font-size: 30px; font-weight: 750; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.convite .qr { width: 200px; height: 200px; background: #fff; border-radius: 14px; padding: 6px; }
+.convite .qr svg { width: 100%; height: 100%; display: block; }
+.aviso-nuvem { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); font-size: 14px; }
+.perfil { font: inherit; cursor: pointer; }
+.links-rod { align-items: center; }
+.links-rod .linkbtn { padding: 0; color: var(--muted); }

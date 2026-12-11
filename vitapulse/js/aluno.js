@@ -1,4 +1,5 @@
 // VitaPulse — versão Aluno
+exigirModo('student');
 const eu = () => state.students[state.me];
 let diaSel = HOJE;
 let periodo = 'semana';
@@ -6,10 +7,10 @@ const TITULOS = { medidas: 'Peso & medidas', relatorios: 'Relatórios', perfil: 
 
 function renderTopo() {
   const al = eu(); const p = pesoAtual(al); const falta = p - al.goalWeight;
-  $('#sb-peso').textContent = kg(p);
-  $('#sb-meta-lbl').textContent = `Meta ${kg(al.goalWeight)}`;
-  $('#sb-meta').textContent = Math.abs(falta) < 0.05 ? 'Atingida 🎉' : `faltam ${num(Math.abs(falta), 1)} kg`;
-  $('#sb-ader').textContent = aderencia(al) + '%';
+  $('#sb-peso').textContent = p ? kg(p) : '—';
+  $('#sb-meta-lbl').textContent = al.goalWeight ? `Meta ${kg(al.goalWeight)}` : 'Meta';
+  $('#sb-meta').textContent = !p || !al.goalWeight ? 'defina no Perfil' : Math.abs(falta) < 0.05 ? 'Atingida 🎉' : `faltam ${num(Math.abs(falta), 1)} kg`;
+  $('#sb-ader').textContent = temPlano(al) ? aderencia(al) + '%' : '—';
   $('#dia-lbl').textContent = rotuloDia(diaSel);
   $('#dia-seg').disabled = diaSel >= HOJE;
 }
@@ -43,14 +44,15 @@ function renderHoje() {
   $('#afazer-sub').textContent = plano.length ? `${feitos} de ${plano.length} feitos` : '';
   $('#lista-dia').innerHTML = plano.map(x => itemLi(x)).join('') || '<li class="vazio" style="display:block">Nada planejado para este dia.</li>';
 
-  const sw = al.smartwatch; const w = diaSel === HOJE ? { steps: sw.steps, sleep: sw.sleepHours } : (al.watch[diaSel] || { steps: 0, sleep: 0 });
+  const w = al.watch[diaSel] || {};
   const mp = mediaWatch(al, 7, 'steps'), ms = mediaWatch(al, 7, 'sleep');
-  $('#k-passos').textContent = num(w.steps);
-  $('#k-passos-n').innerHTML = `média 7 dias: ${num(mp)}`;
-  $('#k-fc').textContent = sw.restingHr + ' bpm'; $('#k-fc-n').textContent = sw.restingHr <= 60 ? 'excelente' : 'normal';
-  $('#k-sono').textContent = num(w.sleep, 1) + ' h';
-  $('#k-sono-n').innerHTML = `<span class="${w.sleep >= ms ? 'pos' : 'neg'}">${w.sleep >= ms ? '▲' : '▼'} ${num(Math.abs(w.sleep - ms), 1)} h</span> vs média`;
-  $('#k-hrv').textContent = sw.hrv + ' ms'; $('#k-hrv-n').textContent = sw.hrv >= 55 ? 'boa recuperação' : 'recuperação baixa';
+  const falta = '<button class="linkbtn" data-registrar style="padding:0;font-size:12.5px">registrar</button>';
+  $('#k-passos').textContent = w.steps ? num(w.steps) : '—';
+  $('#k-passos-n').innerHTML = w.steps ? (mp ? `média 7 dias: ${num(mp)}` : 'primeiro registro') : falta;
+  $('#k-fc').textContent = w.hr ? w.hr + ' bpm' : '—'; $('#k-fc-n').innerHTML = w.hr ? (w.hr <= 60 ? 'excelente' : w.hr <= 75 ? 'normal' : 'elevada') : falta;
+  $('#k-sono').textContent = w.sleep ? num(w.sleep, 1) + ' h' : '—';
+  $('#k-sono-n').innerHTML = !w.sleep ? falta : ms ? `<span class="${w.sleep >= ms ? 'pos' : 'neg'}">${w.sleep >= ms ? '▲' : '▼'} ${num(Math.abs(w.sleep - ms), 1)} h</span> vs média` : 'primeiro registro';
+  $('#k-hrv').textContent = w.hrv ? w.hrv + ' ms' : '—'; $('#k-hrv-n').innerHTML = w.hrv ? (w.hrv >= 55 ? 'boa recuperação' : 'recuperação baixa') : (w.steps || w.sleep ? 'opcional' : falta);
 
   const vol = []; for (let i = 6; i >= 0; i--) { const d = addDias(diaSel, -i); vol.push({ lbl: DIAS_SEMANA[diaSemana(d)], v: volumeDia(al, d), cur: i === 0 }); }
   graficoBarras($('#g-volume'), vol, { fmt: v => v >= 1000 ? num(v / 1000, 1) + 't' : num(v) });
@@ -58,7 +60,7 @@ function renderHoje() {
   graficoLinha($('#g-peso'), [{ v: m.map(x => x.weight), cor: 'var(--brand)' }], m.map(x => rotuloData(x.date)), { meta: al.goalWeight });
 
   const ad = aderencia(al), pp = progressoPeso(al);
-  const planSem = []; for (let i = 0; i < 7; i++) { const d = addDias(HOJE, -i); if (al.workouts.some(x => (x.days || []).includes(diaSemana(d)))) planSem.push(d); }
+  const planSem = []; for (let i = 0; i < 7; i++) { const d = addDias(HOJE, -i); if (d >= (al.since || "") && al.workouts.some(x => (x.days || []).includes(diaSemana(d)))) planSem.push(d); }
   const tf = planSem.filter(d => (al.log[d] || { w: [] }).w.length).length;
   const passosPct = Math.min(100, Math.round(mp / 10000 * 100));
   const metas = [
@@ -73,14 +75,14 @@ function renderHoje() {
 
 function renderCardPersonal(sel) {
   const al = eu(), t = state.trainer;
-  $(sel).innerHTML = al.linked
-    ? `<div class="card-head"><h3>Meu Personal</h3><span class="pill ok">vinculado</span></div>
-       <div class="aluno" style="cursor:default;grid-template-columns:44px minmax(0,1fr) auto"><span class="ini">${iniciais(t.name)}</span>
-       <div class="aluno-nome">${esc(t.name)}<small>${esc(t.cref)} · código ${esc(t.pin)}</small></div>
+  $(sel).innerHTML = al.linked && t
+    ? `<div class="card-head"><h3>Meu Personal</h3>${state.demo ? '<span class="pill ok">vinculado</span>' : chipNuvem()}</div>
+       <div class="aluno" style="cursor:default;grid-template-columns:44px minmax(0,1fr) auto"><span class="ini">${iniciais(t.name || '?')}</span>
+       <div class="aluno-nome">${esc(t.name)}<small>${esc(t.cref || 'Personal Trainer')} · vê seus treinos e medidas</small></div>
        <button class="btn btn-ghost btn-sm" data-desvincular>Desvincular</button></div>`
-    : `<div class="card-head"><h3>Treinar com um Personal</h3><span class="pill alerta">modo autônomo</span></div>
-       <p class="muted">Peça o código ao seu Personal (ex.: VP-2026) para ele acompanhar os seus treinos e medidas.</p>
-       <form class="chat-in" data-vincular><input name="pin" placeholder="Código do Personal" required><button class="btn btn-primary">Vincular</button></form>`;
+    : `<div class="card-head"><h3>Treinar com um Personal</h3><span class="pill alerta">treinando sozinho</span></div>
+       <p class="muted">Peça ao seu Personal o código de acesso (ex.: ABCD-2345). Ele passa a montar seus treinos e acompanhar sua evolução, e seus registros vão junto.</p>
+       ${cloudConfigurada() ? '<form class="chat-in" data-vincular><input name="code" class="code-in" placeholder="ABCD-2345" maxlength="9" required autocomplete="off"><button class="btn btn-primary">Vincular</button></form>' : '<p class="muted small">A conexão com o Personal fica disponível quando a nuvem do VitaPulse for ativada.</p>'}`;
 }
 
 // ---------- TREINO ----------
@@ -97,12 +99,13 @@ function renderTreino() {
         ${w.weight ? `<div class="evo ${d > 0 ? 'pos' : 'muted'}">${d > 0 ? `▲ +${num(d, 1)} kg vs anterior` : `anterior: ${kg(w.prevWeight)}`}</div>` : ''}</div>
       <div class="ex-acoes">
         ${w.weight ? `<div class="carga"><button data-carga="${w.id}:-2.5" aria-label="Diminuir carga">−</button><strong>${kg(w.weight)}</strong><button data-carga="${w.id}:2.5" aria-label="Aumentar carga">+</button></div>` : '<span class="muted small">peso corporal</span>'}
-        <button class="btn btn-sm ${done ? 'btn-primary' : ''}" data-tog="w:${w.id}" ${diaSel > HOJE ? 'disabled' : ''}>${done ? '✓ Feito' : 'Concluir'}</button>
+        <span style="display:flex;gap:4px;align-items:center">${al.linked ? '' : `<button class="icon-btn" data-apagar-ex="${w.id}" title="Remover" aria-label="Remover">🗑</button>`}<button class="btn btn-sm ${done ? 'btn-primary' : ''}" data-tog="w:${w.id}" ${diaSel > HOJE ? 'disabled' : ''}>${done ? '✓ Feito' : 'Concluir'}</button></span>
       </div></div>`;
-  }).join('') || '<div class="vazio">Dia de descanso 😴 — aproveite para recuperar.</div>';
+  }).join('') || `<div class="vazio">${!al.workouts.length ? (al.linked ? 'Seu Personal ainda não montou o treino. Ele aparece aqui assim que for prescrito.' : 'Ainda sem treino. Monte o seu em “＋ Exercício”.') : 'Dia de descanso 😴 — aproveite para recuperar.'}</div>`;
+  $('#btn-add-ex').hidden = !!al.linked;
   $('#timer').hidden = !lista.length;
 
-  $('#plano-autor').textContent = al.linked ? 'prescrito por ' + state.trainer.name : 'plano próprio';
+  $('#plano-autor').textContent = al.linked && state.trainer ? 'prescrito por ' + state.trainer.name : 'plano próprio';
   $('#plano-semana').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => {
     const ws = al.workouts.filter(w => (w.days || []).includes(d));
     return `<li><div class="due-day"><b>${DIAS_SEMANA[d]}</b></div><div class="due-tit">${ws.length ? esc(ws.map(w => w.name).join(' · ')) : '<span class="muted">Descanso</span>'}<span class="cat">${ws.length ? [...new Set(ws.map(w => w.muscle))].join(', ') : ''}</span></div><span class="due-v treino" style="border:0">${ws.length ? ws.length + ' ex.' : ''}</span></li>`;
@@ -135,20 +138,24 @@ function renderRelatorios() {
 function renderPerfil() {
   const al = eu(); const f = $('#form-perfil').elements;
   ['name', 'goal', 'heightCm', 'goalWeight'].forEach(k => { if (document.activeElement !== f[k]) f[k].value = al[k]; });
-  $('#sw-info').textContent = `${al.smartwatch.device} · última sincronização: ${al.smartwatch.lastSync}`;
+  const w = al.watch[HOJE];
+  $('#sw-info').textContent = w ? `Hoje: ${w.steps ? num(w.steps) + ' passos' : ''}${w.sleep ? ' · ' + num(w.sleep, 1) + ' h de sono' : ''}${w.hr ? ' · FC ' + w.hr + ' bpm' : ''}` : 'Ainda sem registro hoje.';
+  $('#perfil-conta').textContent = state.demo ? 'Demonstração (dados de exemplo)' : al.linked ? 'Conectado ao Personal pela nuvem' : 'Só neste aparelho';
   renderCardPersonal('#card-personal-2');
 }
 
 // ---------- Kango ----------
 function montarKangoAluno() {
-  const al = eu(); const ad = aderencia(al); const sw = al.smartwatch; const pend = planoDoDia(al, HOJE).filter(x => !x.done);
+  const al = eu(); const ad = aderencia(al); const hj = al.watch[HOJE] || {}; const pend = planoDoDia(al, HOJE).filter(x => !x.done);
   const agora = new Date().toTimeString().slice(0, 5); const avisos = [];
   const nome = x => esc(x.kind === 'w' ? x.item.name : x.item.title);
   const atras = pend.filter(x => x.time < agora), prox = pend.find(x => x.time >= agora);
   if (prox) avisos.push({ ico: '🔔', txt: `Próximo: <b>${nome(prox)}</b> às ${prox.time}.` });
   if (atras.length) avisos.push({ ico: '📝', txt: `${atras.length} ${atras.length > 1 ? 'itens' : 'item'} de hoje ainda por marcar (${atras.slice(0, 2).map(nome).join(', ')}${atras.length > 2 ? '…' : ''}). Já fez? Marque em <b>A fazer</b>.` });
-  if (sw.sleepHours < 7) avisos.push({ ico: '😴', txt: `Dormiu ${num(sw.sleepHours, 1)} h. Reduza a carga em 10–15% hoje.` });
-  else if (sw.hrv >= 60) avisos.push({ ico: '💪', txt: `HRV de ${sw.hrv} ms: boa recuperação, dia bom para subir carga.` });
+  if (!hj.sleep) avisos.push({ ico: '⌚', txt: 'Registre como dormiu e os passos de hoje para eu ajustar o treino. Toque em <b>Registrar dia</b>.' });
+  else if (hj.sleep < 7) avisos.push({ ico: '😴', txt: `Dormiu ${num(hj.sleep, 1)} h. Reduza a carga em 10–15% hoje.` });
+  else if (hj.hrv >= 60) avisos.push({ ico: '💪', txt: `HRV de ${hj.hrv} ms: boa recuperação, dia bom para subir carga.` });
+  if (!al.workouts.length) avisos.push({ ico: '🏋️', txt: al.linked ? 'Seu treino ainda não foi prescrito pelo Personal.' : 'Monte o seu primeiro treino na aba <b>Treino</b>.' });
   montarKango({
     saudacao: `${saudacaoHora()}, ${al.name.split(' ')[0]}!`,
     subtitulo: `Kango, seu conselheiro · ${hojeExtenso()}`,
@@ -192,13 +199,54 @@ function renderTudo() {
   if (v === 'perfil') renderPerfil();
 }
 
-function sincronizar() {
-  const sw = eu().smartwatch; sw.steps += Math.floor(Math.random() * 450 + 100); sw.lastSync = 'Agora mesmo';
-  salvar(); renderTudo(); toast('⌚ Smartwatch sincronizado');
+// Registro do dia (passos, sono, frequência cardíaca). Integração automática com relógios: em breve.
+function registrarDia() {
+  const al = eu(); const dia = diaSel > HOJE ? HOJE : diaSel; const w = al.watch[dia] || {};
+  abrirModal(`<div class="card-head"><h3>⌚ Registrar ${dia === HOJE ? 'hoje' : rotuloDia(dia).split(',').pop()}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <p class="muted small" style="margin:0">Copie os números do seu relógio ou celular (Saúde, Google Fit, Garmin…).</p>
+    <form class="form-grid" id="f-dia">
+      <label>Passos<input type="number" name="steps" min="0" max="100000" inputmode="numeric" value="${w.steps || ''}"></label>
+      <label>Sono (horas)<input type="number" name="sleep" min="0" max="24" step="0.1" inputmode="decimal" value="${w.sleep || ''}"></label>
+      <label>FC de repouso (bpm)<input type="number" name="hr" min="30" max="200" inputmode="numeric" value="${w.hr || ''}"></label>
+      <label>VFC / HRV (ms)<input type="number" name="hrv" min="5" max="300" inputmode="numeric" value="${w.hrv || ''}" placeholder="opcional"></label>
+      <div class="form-actions"><button class="btn btn-primary">Salvar</button></div>
+    </form>`, (m, fechar) => {
+    $('#f-dia', m).addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target.elements; const n = k => f[k].value === '' ? 0 : +f[k].value;
+      const reg = { steps: Math.round(n('steps')), sleep: Math.round(n('sleep') * 10) / 10, hr: Math.round(n('hr')), hrv: Math.round(n('hrv')) };
+      al.watch[dia] = reg;
+      if (dia === HOJE) al.smartwatch = { device: 'Registro manual', steps: reg.steps, sleepHours: reg.sleep, restingHr: reg.hr, hrv: reg.hrv, lastSync: 'Hoje, ' + new Date().toTimeString().slice(0, 5) };
+      salvar(); fechar(); renderTudo(); montarKangoAluno(); toast('Dia registrado ✓');
+    });
+  });
+}
+function novoExercicio() {
+  abrirModal(`<div class="card-head"><h3>Novo exercício</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <form class="form-grid" id="f-ex">
+      <label class="full">Exercício<input name="name" required placeholder="Ex.: Puxada frontal"></label>
+      <label>Grupo<select name="muscle"><option>Peitoral</option><option>Costas</option><option>Pernas</option><option>Ombros</option><option>Braços</option><option>Core</option><option>Cardio</option></select></label>
+      <label>Ilustração<select name="svg"><option value="generico">Geral</option><option value="supino">Supino</option><option value="agachamento">Agachamento</option><option value="remada">Remada</option></select></label>
+      <label>Séries<input type="number" name="sets" value="3" min="1"></label>
+      <label>Repetições<input name="reps" value="10-12"></label>
+      <label>Carga (kg)<input type="number" step="0.5" name="weight" value="0" min="0"></label>
+      <label>Horário<input type="time" name="time" value="18:00"></label>
+      <div class="full"><span class="muted small" style="display:block;margin-bottom:6px;font-weight:500">Dias da semana</span><div class="seg" id="ex-dias">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" class="${[1, 3, 5].includes(d) ? 'on' : ''}">${DIAS_SEMANA[d]}</button>`).join('')}</div></div>
+      <div class="form-actions"><button class="btn btn-primary">Adicionar</button></div>
+    </form>`, (m, fechar) => {
+    $('#ex-dias', m).addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); });
+    $('#f-ex', m).addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target.elements; const days = $$('#ex-dias button.on', m).map(b => +b.dataset.d);
+      if (!days.length) return toast('Escolha pelo menos um dia');
+      const w = +f.weight.value || 0;
+      eu().workouts.push({ id: 'w' + Date.now(), name: f.name.value.trim(), muscle: f.muscle.value, svg: f.svg.value, sets: +f.sets.value || 3, reps: f.reps.value.trim() || '10', weight: w, prevWeight: w, time: f.time.value || '18:00', days, tips: '' });
+      salvar(); fechar(); renderTudo(); toast('Exercício adicionado ✓');
+    });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  aplicarTema();
+  aplicarTema(); faixaDemo();
+  window.aoMudarNuvem = () => { if (!eu()) return location.replace('index.html'); renderTudo(); };
   $('#view-medidas').innerHTML = htmlMedidas('m');
   ligarFormMedidas($('#m-form-medidas'), eu, () => { renderTudo(); montarKangoAluno(); });
   ligarTimer();
@@ -209,14 +257,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const c = t.closest('[data-carga]'); if (c) { const [id, d] = c.dataset.carga.split(':'); const w = eu().workouts.find(x => x.id === id); w.prevWeight = w.weight; w.weight = Math.max(0, w.weight + +d); salvar(); return renderTudo(); }
     const ex = t.closest('[data-ex]'); if (ex) return abrirExecucao(eu().workouts.find(x => x.id === ex.dataset.ex));
     const g = t.closest('[data-goto]'); if (g) return irPara(g.dataset.goto, renderTudo);
-    if (t.closest('[data-desvincular]')) { eu().linked = false; salvar(); return renderTudo(); }
+    if (t.closest('[data-registrar]')) return registrarDia();
+    if (t.closest('[data-apagar-ex]')) { const id = t.closest('[data-apagar-ex]').dataset.apagarEx; const al = eu(); const w = al.workouts.find(x => x.id === id); if (w && confirm(`Remover "${w.name}"?`)) { al.workouts = al.workouts.filter(x => x !== w); salvar(); renderTudo(); } return; }
+    if (t.closest('[data-desvincular]')) {
+      if (state.demo) { eu().linked = false; salvar(); return renderTudo(); }
+      if (!confirm('Desvincular do Personal? Seus registros continuam neste aparelho, mas ele deixa de acompanhar você.')) return;
+      nuvemSair().finally(() => { const al = eu(); al.linked = false; state.cloud = null; state.trainer = null; saveState(state); try { localStorage.removeItem('vitapulse_cloud_last'); } catch (e) {} renderTudo(); toast('Desvinculado.'); });
+      return;
+    }
     if (t.closest('[data-csv]')) return csvMedidas(eu());
   });
   document.body.addEventListener('submit', e => {
     const f = e.target.closest('[data-vincular]'); if (!f) return; e.preventDefault();
-    const pin = f.elements.pin.value.trim().toUpperCase();
-    if (pin !== state.trainer.pin) return toast('Código não encontrado. Confirme com seu Personal.');
-    eu().linked = true; salvar(); renderTudo(); toast('Vinculado a ' + state.trainer.name + ' ✓');
+    if (state.demo) return toast('Na demonstração não dá para vincular. Crie sua conta primeiro.');
+    const btn = f.querySelector('button'); btn.disabled = true;
+    nuvemEntrarComCodigo(f.elements.code.value)
+      .then(() => { toast('Vinculado a ' + (state.trainer.name || 'seu Personal') + ' ✓'); location.reload(); })
+      .catch(err => { btn.disabled = false; toast(mensagemErroNuvem(err)); });
   });
 
   $('#dia-ant').addEventListener('click', () => { diaSel = addDias(diaSel, -1); renderTudo(); });
@@ -224,8 +281,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#dia-hoje').addEventListener('click', () => { diaSel = HOJE; renderTudo(); });
   $('#btn-tema').addEventListener('click', alternarTema);
   $('#btn-privado').addEventListener('click', alternarPrivado);
-  $('#btn-sync').addEventListener('click', sincronizar);
-  $('#btn-sync-2').addEventListener('click', sincronizar);
+  $('#btn-sync').addEventListener('click', registrarDia);
+  $('#btn-sync-2').addEventListener('click', registrarDia);
+  $('#btn-add-ex').addEventListener('click', novoExercicio);
+  document.body.addEventListener('input', e => { if (e.target.matches('.code-in')) { const c = normCode(e.target.value); e.target.value = c.length > 4 ? fmtCode(c) : c; } });
   $('#btn-peso').addEventListener('click', () => {
     const v = prompt('Peso de hoje (kg):', num(pesoAtual(eu()), 1)); if (v == null) return;
     const n = parseFloat(v.replace(',', '.')); if (!n || n < 20 || n > 400) return toast('Peso inválido');
@@ -250,8 +309,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('#exp-csv').addEventListener('click', () => csvMedidas(eu()));
   $('#exp-json').addEventListener('click', () => baixar(JSON.stringify(eu(), null, 2), 'vitapulse-backup.json', 'application/json'));
-  $('#btn-reset').addEventListener('click', () => { if (confirm('Apagar os seus registros e voltar aos dados de demonstração?')) resetState(); });
+  $('#btn-reset').addEventListener('click', () => {
+    if (!confirm(state.demo ? 'Sair da demonstração?' : 'Sair desta conta neste aparelho? ' + (eu().linked ? 'Seus dados continuam com o Personal; para voltar, peça um novo código.' : 'Os dados deste aparelho serão apagados.'))) return;
+    nuvemSair().finally(() => resetState('index.html?novo'));
+  });
 
   ligarAbas(renderTudo);
   montarKangoAluno();
+  nuvemArrancar();
 });

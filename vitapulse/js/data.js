@@ -8,11 +8,13 @@ const EXERCISE_SVGS = {
 };
 
 // ---------------------------------------------------------------------------
-// Estado: um Personal e os seus alunos. O "aluno.html" mostra o aluno `me`;
-// o "personal.html" vê todos. Como os dois usam o mesmo localStorage, o que o
-// Personal prescreve aparece logo para o aluno (no mesmo navegador).
+// Estado do app neste aparelho.
+//   mode: null (ainda não escolheu) | 'trainer' (Personal) | 'student' (Aluno)
+//   demo: true quando está a ver os dados de demonstração (nunca vão para a nuvem)
+//   trainer: perfil do Personal · students: alunos que este aparelho vê
+//   me: id do aluno deste aparelho (modo Aluno) · cloud: ligação à nuvem (js/cloud.js)
 // ---------------------------------------------------------------------------
-const STORAGE_KEY = 'vitapulse_state_v3';
+const STORAGE_KEY = 'vitapulse_state_v4';
 const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 function isoDia(d) {
@@ -25,8 +27,8 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 
 function novoAluno(id, nome, objetivo, extra) {
   return Object.assign({
-    id, name: nome, goal: objetivo, heightCm: 175, goalWeight: 75, linked: true, since: '2026-09-01',
-    smartwatch: { device: 'Apple Watch Series 9', steps: 8420, restingHr: 58, sleepHours: 7.4, hrv: 64, lastSync: 'Hoje, 08:15' },
+    id, name: nome, goal: objetivo, heightCm: 175, goalWeight: 75, linked: false, since: isoDia(new Date()),
+    smartwatch: { device: 'Registro manual', steps: 0, restingHr: 0, sleepHours: 0, hrv: 0, lastSync: 'nunca' },
     workouts: [], nutrition: [], measurements: [], log: {}, watch: {}
   }, extra || {});
 }
@@ -43,9 +45,10 @@ function semearHistorico(al, base, seed) {
   al.log[hoje] = al.log[hoje] || { w: [], n: [] };
 }
 
-function estadoPadrao() {
+function estadoDemo(mode) {
   const lucas = novoAluno('stu1', 'Lucas Ferreira', 'Hipertrofia', {
-    heightCm: 178, goalWeight: 76,
+    heightCm: 178, goalWeight: 76, linked: true, since: '2026-09-01',
+    smartwatch: { device: 'Apple Watch Series 9', steps: 8420, restingHr: 58, sleepHours: 7.4, hrv: 64, lastSync: 'Hoje, 08:15' },
     workouts: [
       { id: 'w1', name: 'Supino Reto com Barra', muscle: 'Peitoral', sets: 4, reps: '8-10', weight: 60, prevWeight: 56, svg: 'supino', time: '18:00', days: [1, 4], tips: 'Mantenha as escápulas retraídas no banco, pés firmes no chão e controle a descida em 2 segundos.' },
       { id: 'w2', name: 'Agachamento Livre', muscle: 'Pernas', sets: 4, reps: '10', weight: 80, prevWeight: 75, svg: 'agachamento', time: '18:20', days: [1, 3, 5], tips: 'Coluna neutra, joelhos acompanhando a linha dos pés e abdômen contraído durante todo o movimento.' },
@@ -68,7 +71,7 @@ function estadoPadrao() {
     ]
   });
   const ana = novoAluno('stu2', 'Ana Ribeiro', 'Emagrecimento', {
-    heightCm: 165, goalWeight: 62, since: '2026-08-15',
+    heightCm: 165, goalWeight: 62, since: '2026-08-15', linked: true,
     smartwatch: { device: 'Garmin Venu 3', steps: 10230, restingHr: 62, sleepHours: 6.8, hrv: 52, lastSync: 'Hoje, 07:40' },
     workouts: [
       { id: 'a1', name: 'Agachamento Goblet', muscle: 'Pernas', sets: 3, reps: '12', weight: 16, prevWeight: 14, svg: 'agachamento', time: '07:00', days: [1, 3, 5], tips: 'Halter junto ao peito, desça até a coxa ficar paralela ao chão.' },
@@ -87,7 +90,7 @@ function estadoPadrao() {
     ]
   });
   const joao = novoAluno('stu3', 'João Martins', 'Condicionamento', {
-    heightCm: 182, goalWeight: 85, since: '2026-10-05',
+    heightCm: 182, goalWeight: 85, since: '2026-10-05', linked: true,
     smartwatch: { device: 'Samsung Galaxy Watch 6', steps: 5120, restingHr: 66, sleepHours: 5.9, hrv: 41, lastSync: 'Ontem, 22:10' },
     workouts: [
       { id: 'j1', name: 'Supino Inclinado', muscle: 'Peitoral', sets: 4, reps: '10', weight: 50, prevWeight: 50, svg: 'supino', time: '19:00', days: [2, 4], tips: 'Banco a 30°, desça a barra até a parte alta do peito.' },
@@ -103,25 +106,30 @@ function estadoPadrao() {
     ]
   });
   semearHistorico(lucas, 0.86, 11); semearHistorico(ana, 0.92, 22); semearHistorico(joao, 0.52, 33);
+  for (const al of [lucas, ana, joao]) {
+    al.watch[HOJE_ISO()] = { steps: al.smartwatch.steps, sleep: al.smartwatch.sleepHours, hr: al.smartwatch.restingHr, hrv: al.smartwatch.hrv };
+  }
   return {
-    v: 3, theme: 'light', me: 'stu1',
-    trainer: {
-      name: 'Rafael Costa', cref: 'CREF 014892-G/SP', pin: 'VP-2026',
-      pending: [
-        { id: 'req1', name: 'Mariana Silva', goal: 'Hipertrofia e condicionamento', date: 'Hoje' },
-        { id: 'req2', name: 'Pedro Henrique', goal: 'Emagrecimento saudável', date: 'Ontem' }
-      ]
-    },
+    v: 4, theme: 'light', mode: mode || 'student', demo: true, me: 'stu1', cloud: null,
+    trainer: { id: 'demo', name: 'Rafael Costa', cref: 'CREF 014892-G/SP' },
     students: { stu1: lucas, stu2: ana, stu3: joao }
   };
+}
+const HOJE_ISO = () => isoDia(new Date());
+function estadoVazio(theme) {
+  return { v: 4, theme: theme || 'light', mode: null, demo: false, me: null, cloud: null, trainer: null, students: {} };
 }
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && s.v === 3 && s.students) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s && s.v === 4 && s.students) return s; }
   } catch (e) { /* estado corrompido: recomeça */ }
-  const s = estadoPadrao(); saveState(s); return s;
+  return estadoVazio();
 }
 function saveState(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) { /* modo privado */ } }
-function resetState() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} location.reload(); }
+function resetState(destino) {
+  let theme = 'light'; try { theme = JSON.parse(localStorage.getItem(STORAGE_KEY)).theme || theme; } catch (e) {}
+  try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem('vitapulse_cloud_last'); } catch (e) {}
+  saveState(estadoVazio(theme)); location.href = destino || 'index.html';
+}
