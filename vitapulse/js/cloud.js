@@ -12,12 +12,12 @@
    (Consola do Firebase → Definições do projeto → As suas apps → Web). Sem configuração,
    o app funciona só neste aparelho. */
 const FB_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: 'AIzaSyB-ddJubeCNr04J4NlzUemg8LobbzyJcYM',
+  authDomain: 'vitapulse-8a7f0.firebaseapp.com',
+  projectId: 'vitapulse-8a7f0',
+  storageBucket: 'vitapulse-8a7f0.firebasestorage.app',
+  messagingSenderId: '802856519247',
+  appId: '1:802856519247:web:fd6b5df35c24beffca4c3a'
 };
 const FB_V = '11.0.2';
 const LAST_KEY = 'vitapulse_cloud_last';
