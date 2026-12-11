@@ -4,22 +4,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>VitaPulse — Treino, Saúde & Performance</title>
-  <meta name="description" content="App de treino para Alunos e Personal Trainers: treinos, nutrição, medidas, smartwatch e o conselheiro Kango.">
+  <meta name="description" content="App de treino para Alunos e Personal Trainers: treinos, nutrição, medidas e o conselheiro Kango.">
   <meta name="theme-color" content="#0a9d6a">
-  <link rel="icon" href="assets/kango.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VitaPulse">
   <link rel="stylesheet" href="css/app.css">
-  <script>try{document.documentElement.dataset.theme=(JSON.parse(localStorage.getItem('vitapulse_state_v3'))||{}).theme||'light'}catch(e){}</script>
+  <script>try{document.documentElement.dataset.theme=(JSON.parse(localStorage.getItem('vitapulse_state_v4'))||{}).theme||'light'}catch(e){}</script>
 </head>
 <body>
   <main class="entrada">
     <div class="entrada-card">
       <span class="kango-avatar xl"></span>
       <div class="brand"><span>Vita<b>Pulse</b></span></div>
-      <p class="muted" style="margin:-4px 0 8px">Treino, dieta e smartwatch num só lugar. Como quer entrar?</p>
-      <a class="perfil" href="aluno.html"><span class="perfil-av" style="background-image:url(assets/aluno.svg);background-size:cover;background-position:center" aria-hidden="true"></span><span><b>Sou Aluno</b><small>Treino do dia, refeições, medidas e o Kango</small></span><span class="muted">›</span></a>
-      <a class="perfil" href="personal.html"><span class="perfil-av kango-avatar" aria-hidden="true"></span><span><b>Sou Personal</b><small>Alunos, prescrição, avaliações e relatórios</small></span><span class="muted">›</span></a>
-      <div class="links-rod" style="margin-top:8px"><a href="landing.html">Conhecer o VitaPulse</a><a href="docs/manual.html">📖 Manuais</a></div>
+
+      <!-- Início -->
+      <section class="passo" id="p-inicio">
+        <p class="muted" style="margin:-4px 0 8px">Treino, dieta e evolução num só lugar. Como quer entrar?</p>
+        <button class="perfil" data-ir="p-aluno"><span class="perfil-av" style="background-image:url(assets/aluno.svg);background-size:cover;background-position:center" aria-hidden="true"></span><span><b>Sou Aluno</b><small>Entrar com o código do Personal ou treinar sozinho</small></span><span class="muted">›</span></button>
+        <button class="perfil" data-ir="p-personal"><span class="perfil-av kango-avatar" aria-hidden="true"></span><span><b>Sou Personal</b><small>Criar conta, cadastrar alunos e prescrever treinos</small></span><span class="muted">›</span></button>
+        <div class="links-rod" style="margin-top:8px"><button class="linkbtn" data-ir="p-demo">👀 Ver demonstração</button><a href="landing.html">Conhecer o VitaPulse</a><a href="docs/manual.html">📖 Manuais</a></div>
+      </section>
+
+      <!-- Aluno -->
+      <section class="passo" id="p-aluno" hidden>
+        <h3>Entrar como Aluno</h3>
+        <form class="form-grid" id="f-codigo" style="grid-template-columns:1fr">
+          <label>Código do seu Personal<input name="code" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" maxlength="9" class="code-in"></label>
+          <button class="btn btn-primary">Entrar</button>
+        </form>
+        <p class="muted small nuvem-off" hidden>A conexão com o Personal fica disponível assim que a nuvem do VitaPulse for ativada. Por enquanto, você pode treinar sozinho.</p>
+        <div class="ou"><span>ou</span></div>
+        <button class="btn" data-ir="p-sozinho" style="width:100%">Vou treinar sozinho</button>
+        <button class="linkbtn" data-ir="p-inicio">‹ Voltar</button>
+      </section>
+
+      <section class="passo" id="p-sozinho" hidden>
+        <h3>Seus dados</h3>
+        <form class="form-grid" id="f-sozinho">
+          <label class="full">Nome<input name="name" required autocomplete="given-name"></label>
+          <label class="full">Objetivo<select name="goal"><option>Hipertrofia</option><option>Emagrecimento</option><option>Condicionamento</option><option>Saúde e bem-estar</option></select></label>
+          <label>Altura (cm)<input type="number" name="heightCm" min="100" max="250" required></label>
+          <label>Peso atual (kg)<input type="number" step="0.1" name="weight" min="20" max="400" required></label>
+          <label class="full">Peso meta (kg)<input type="number" step="0.1" name="goalWeight" min="20" max="400" required></label>
+          <div class="form-actions"><button class="btn btn-primary" style="width:100%">Começar</button></div>
+        </form>
+        <button class="linkbtn" data-ir="p-aluno">‹ Voltar</button>
+      </section>
+
+      <!-- Personal -->
+      <section class="passo" id="p-personal" hidden>
+        <h3>Criar conta de Personal</h3>
+        <form class="form-grid" id="f-personal" style="grid-template-columns:1fr">
+          <label>Nome<input name="name" required autocomplete="name"></label>
+          <label>CREF (opcional)<input name="cref" placeholder="Ex.: CREF 012345-G/SP"></label>
+          <button class="btn btn-primary">Criar conta</button>
+        </form>
+        <p class="muted small nuvem-off" hidden>A nuvem ainda não está ativa: por enquanto a conta fica só neste aparelho.</p>
+        <button class="linkbtn nuvem-on" data-ir="p-outro">Já tenho conta em outro aparelho</button>
+        <button class="linkbtn" data-ir="p-inicio">‹ Voltar</button>
+      </section>
+
+      <section class="passo" id="p-outro" hidden>
+        <h3>Conectar este aparelho à sua conta</h3>
+        <p class="muted small">No aparelho onde você já usa o VitaPulse, abra <b>Convites → Conectar outro aparelho meu</b> e digite o código aqui.</p>
+        <form class="form-grid" id="f-outro" style="grid-template-columns:1fr">
+          <label>Código<input name="code" placeholder="ABCD-2345" autocomplete="off" maxlength="9" class="code-in"></label>
+          <button class="btn btn-primary">Conectar</button>
+        </form>
+        <button class="linkbtn" data-ir="p-personal">‹ Voltar</button>
+      </section>
+
+      <!-- Demonstração -->
+      <section class="passo" id="p-demo" hidden>
+        <h3>Ver demonstração</h3>
+        <p class="muted small">Dados de exemplo para conhecer o app. Nada vai para a nuvem e você pode sair a qualquer momento.</p>
+        <button class="btn" data-demo="student" style="width:100%">Ver como Aluno</button>
+        <button class="btn" data-demo="trainer" style="width:100%">Ver como Personal</button>
+        <button class="linkbtn" data-ir="p-inicio">‹ Voltar</button>
+      </section>
     </div>
   </main>
+
+<script src="js/data.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const codigoUrl = normCode(params.get('c'));
+  const destino = m => (m === 'trainer' ? 'personal.html' : 'aluno.html');
+  if (state.mode && !codigoUrl && !params.has('novo')) { location.replace(destino(state.mode)); return; }
+
+  const ir = id => { $$('.passo').forEach(s => { s.hidden = s.id !== id; }); const i = $('#' + id + ' input'); if (i && matchMedia('(pointer:fine)').matches) i.focus(); };
+  $$('.nuvem-off').forEach(e => { e.hidden = cloudConfigurada(); });
+  $$('.nuvem-on').forEach(e => { e.hidden = !cloudConfigurada(); });
+  if (!cloudConfigurada()) $('#f-codigo').hidden = true;
+  document.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir);
+    const d = e.target.closest('[data-demo]'); if (d) { const s = estadoDemo(d.dataset.demo); s.theme = state.theme; saveState(s); location.href = destino(d.dataset.demo); }
+  });
+  $$('input[name=code]').forEach(i => i.addEventListener('input', () => { const c = normCode(i.value); i.value = c.length > 4 ? fmtCode(c) : c; }));
+
+  async function entrar(form) {
+    const btn = form.querySelector('button'); const txt = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Conectando…';
+    try { const m = await nuvemEntrarComCodigo(form.elements.code.value); location.href = destino(m); }
+    catch (e) { toast(mensagemErroNuvem(e)); btn.disabled = false; btn.textContent = txt; }
+  }
+  $('#f-codigo').addEventListener('submit', e => { e.preventDefault(); entrar(e.target); });
+  $('#f-outro').addEventListener('submit', e => { e.preventDefault(); entrar(e.target); });
+
+  $('#f-sozinho').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target.elements; const id = 's' + rcode(10).toLowerCase();
+    const al = novoAluno(id, f.name.value.trim(), f.goal.value, { heightCm: +f.heightCm.value, goalWeight: +f.goalWeight.value });
+    al.measurements.push({ date: HOJE, weight: +f.weight.value });
+    Object.assign(state, { mode: 'student', demo: false, me: id, trainer: null, cloud: null, students: { [id]: al } });
+    saveState(state); location.href = 'aluno.html';
+  });
+  $('#f-personal').addEventListener('submit', async e => {
+    e.preventDefault(); const f = e.target.elements; const btn = e.target.querySelector('button');
+    Object.assign(state, { mode: 'trainer', demo: false, me: null, cloud: null, students: {}, trainer: { id: 't' + rcode(16).toLowerCase(), name: f.name.value.trim(), cref: f.cref.value.trim() } });
+    saveState(state);
+    if (cloudConfigurada()) {
+      btn.disabled = true; btn.textContent = 'Criando…';
+      try { await nuvemCriarPersonal(); } catch (err) { toast('Conta criada neste aparelho. A nuvem conecta quando houver internet.'); console.warn(err); }
+    }
+    location.href = 'personal.html';
+  });
+
+  if (codigoUrl) { ir('p-aluno'); $('#f-codigo').elements.code.value = fmtCode(codigoUrl); history.replaceState(null, '', location.pathname); }
+})();
+</script>
 </body>
 </html>

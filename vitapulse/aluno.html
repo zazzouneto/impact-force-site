@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>VitaPulse — Aluno</title>
   <meta name="theme-color" content="#0a9d6a">
-  <link rel="icon" href="assets/kango.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VitaPulse">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -23,7 +27,7 @@
       </nav>
       <button class="btn btn-primary btn-sm" id="btn-peso">＋ Peso</button>
       <button class="btn btn-ghost btn-sm" id="btn-tema" title="Tema claro/escuro">🌙</button>
-      <a class="btn btn-ghost btn-sm" href="index.html" title="Trocar de perfil">⇄ <span class="hide-sm">Sair</span></a>
+      <span class="sync-slot hide-sm"></span>
     </header>
     <div class="sumbar">
       <div class="sb-item"><span class="sb-label">Peso atual</span><strong class="sb-valor priv" id="sb-peso">—</strong></div>
@@ -31,7 +35,7 @@
       <div class="sb-item"><span class="sb-label">Aderência 7 dias</span><strong class="sb-valor sb-sec" id="sb-ader">—</strong></div>
       <span class="sb-spacer"></span>
       <button class="olho-btn" id="btn-privado" title="Ocultar valores" aria-label="Ocultar valores">👁</button>
-      <button class="btn btn-primary btn-sm" id="btn-sync">⌚ Sincronizar<span class="hide-sm">&nbsp;relógio</span></button>
+      <button class="btn btn-primary btn-sm" id="btn-sync">⌚ Registrar<span class="hide-sm">&nbsp;dia</span></button>
     </div>
   </div>
 
@@ -69,7 +73,7 @@
   <!-- TREINO -->
   <section class="view" id="view-treino" hidden>
     <div class="card">
-      <div class="card-head"><h3 id="treino-tit">Treino do dia</h3><span class="muted small" id="treino-sub"></span></div>
+      <div class="card-head"><h3 id="treino-tit">Treino do dia</h3><span style="display:flex;gap:10px;align-items:center"><span class="muted small" id="treino-sub"></span><button class="btn btn-primary btn-sm" id="btn-add-ex" hidden>＋ Exercício</button></span></div>
       <div class="ex-list" id="ex-lista"></div>
     </div>
     <div class="card">
@@ -143,16 +147,18 @@
     </div>
     <div class="grid-2">
       <div class="card">
-        <div class="card-head"><h3>Smartwatch</h3><span class="pill ok" id="sw-pill">conectado</span></div>
+        <div class="card-head"><h3>Registro do dia</h3><span class="pill">relógio: em breve</span></div>
         <p id="sw-info" class="muted"></p>
-        <div><button class="btn btn-sm" id="btn-sync-2">⌚ Sincronizar agora</button></div>
+        <p class="muted small" style="margin:0">Por enquanto, registre passos, sono e frequência cardíaca à mão. A ligação automática com Apple Watch, Garmin e Galaxy Watch está a caminho.</p>
+        <div><button class="btn btn-sm" id="btn-sync-2">⌚ Registrar dia</button></div>
       </div>
       <div class="card">
-        <div class="card-head"><h3>App</h3></div>
+        <div class="card-head"><h3>App</h3><span class="muted small" id="perfil-conta"></span></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-sm" onclick="alternarTema()">🌗 Tema claro/escuro</button>
           <a class="btn btn-sm" href="docs/manual-aluno.html">📖 Manual do aluno</a>
-          <button class="btn btn-sm btn-danger" id="btn-reset">↺ Restaurar dados de demonstração</button>
+          <button class="btn btn-sm" data-instalar hidden>📲 Instalar app</button>
+          <button class="btn btn-sm btn-danger" id="btn-reset">⏻ Sair desta conta</button>
         </div>
       </div>
     </div>
@@ -165,6 +171,7 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/common.js"></script>
 <script src="js/aluno.js"></script>
 </body>

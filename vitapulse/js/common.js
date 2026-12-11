@@ -9,7 +9,30 @@ const num = (v, d = 0) => Number(v).toLocaleString('pt-BR', { minimumFractionDig
 const kg = v => num(v, v % 1 ? 1 : 0) + ' kg';
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const iniciais = n => n.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
-const salvar = () => saveState(state);
+const salvar = () => { saveState(state); if (typeof nuvemAgendar === 'function') nuvemAgendar(); };
+
+// Cada página só abre no modo certo; sem conta, volta à entrada
+function exigirModo(modo) {
+  if (state.mode !== modo) { location.replace('index.html'); throw new Error('modo'); }
+}
+function faixaDemo() {
+  if (!state.demo) return;
+  const d = document.createElement('div'); d.className = 'demo-faixa no-print';
+  d.innerHTML = `<span>👀 Está vendo uma <b>demonstração</b> com dados de exemplo.</span><button class="btn btn-sm" id="sair-demo">Criar minha conta</button>`;
+  document.body.prepend(d);
+  $('#sair-demo').addEventListener('click', () => resetState('index.html?novo'));
+}
+function abrirModal(html, aoAbrir) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
+  const esc_ = e => { if (e.key === 'Escape') fechar(); };
+  const fechar = () => { bg.remove(); document.removeEventListener('keydown', esc_); };
+  document.addEventListener('keydown', esc_);
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) fechar(); });
+  document.body.appendChild(bg);
+  if (aoAbrir) aoAbrir(bg.firstElementChild, fechar);
+  return fechar;
+}
 
 function toast(msg) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
@@ -32,6 +55,7 @@ let vistaAtual = null;
 function ligarAbas(onChange) {
   $$('#tabs button').forEach(b => b.addEventListener('click', () => irPara(b.dataset.view, onChange)));
   irPara(location.hash.slice(1) || $('#tabs button').dataset.view, onChange);
+  window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== vistaAtual) irPara(v, onChange); });
 }
 function irPara(v, onChange) {
   if (!$('#view-' + v)) v = $('#tabs button').dataset.view;
@@ -55,6 +79,7 @@ function logDe(al, iso) { return (al.log[iso] = al.log[iso] || { w: [], n: [] })
 
 // Itens planejados para um dia: treinos do dia da semana + todas as refeições/suplementos
 function planoDoDia(al, iso) {
+  if (al.since && iso < al.since) return []; // antes de o aluno começar não há plano
   const dow = diaSemana(iso); const lg = al.log[iso] || { w: [], n: [] };
   const w = al.workouts.filter(x => (x.days || []).includes(dow)).map(x => ({ kind: 'w', item: x, time: x.time || '18:00', done: lg.w.includes(x.id) }));
   const n = al.nutrition.map(x => ({ kind: 'n', item: x, time: x.time, done: lg.n.includes(x.id) }));
@@ -80,18 +105,20 @@ function mediaWatch(al, dias, campo) {
   const vals = []; for (let i = 1; i <= dias; i++) { const w = al.watch[addDias(HOJE, -i)]; if (w) vals.push(w[campo]); }
   return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
 }
-function pesoAtual(al) { const m = al.measurements; return m.length ? m[m.length - 1].weight : 0; }
-function pesoInicial(al) { return al.measurements.length ? al.measurements[0].weight : 0; }
+function pesoAtual(al) { const m = al.measurements.filter(x => x.weight); return m.length ? m[m.length - 1].weight : 0; }
+function pesoInicial(al) { const m = al.measurements.filter(x => x.weight); return m.length ? m[0].weight : 0; }
 function imc(al) { const h = al.heightCm / 100; return h ? pesoAtual(al) / (h * h) : 0; }
 function progressoPeso(al) {
   const ini = pesoInicial(al), at = pesoAtual(al), meta = al.goalWeight;
-  if (ini === meta) return 100;
+  if (!ini || !meta) return 0;
+  if (ini === meta) return Math.abs(at - meta) < 0.5 ? 100 : 0;
   return Math.max(0, Math.min(100, Math.round((ini - at) / (ini - meta) * 100)));
 }
 function estadoAderencia(p) {
   return p >= 80 ? { cls: 'ok', txt: 'No caminho certo' } : p >= 60 ? { cls: 'alerta', txt: 'Atenção' } : { cls: 'mal', txt: 'Precisa de apoio' };
 }
-function barraCls(p) { return p >= 80 ? '' : p >= 60 ? 'warn' : 'neg'; }
+function barraCls(p) { return p === 0 ? 'zero' : p >= 80 ? '' : p >= 60 ? 'warn' : 'neg'; }
+function temPlano(al, dias = 7) { for (let i = 0; i < dias; i++) if (planoDoDia(al, addDias(HOJE, -i)).length) return true; return false; }
 
 // Séries para relatórios: agrupa por dia (semana), semana (mês) ou mês (3/6 meses)
 function serieRelatorio(al, periodo) {
@@ -133,6 +160,7 @@ function graficoBarras(el, dados, { fmt = v => num(v), cor = 'var(--brand)' } = 
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img"><line class="grid-l" x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}"/>${bars}</svg>`;
 }
 function graficoLinha(el, series, labels, { fmt = v => num(v, 1), meta = null } = {}) {
+  if (!labels.length) { el.innerHTML = '<div class="vazio">Ainda sem registros.</div>'; return; }
   const W = 560, H = 220, pl = 36, pr = 14, pb = 26, pt = 14;
   const all = series.flatMap(s => s.v).concat(meta != null ? [meta] : []);
   let min = Math.min(...all), max = Math.max(...all); const pad = (max - min) * 0.15 || 1; min -= pad; max += pad;
@@ -261,3 +289,17 @@ function htmlMedidas(p) {
   <div class="card"><div class="card-head"><h3>Histórico</h3><button class="btn btn-ghost btn-sm" data-csv>📄 Exportar CSV</button></div>
     <div class="table-wrap priv"><table><thead><tr><th>Data</th><th>Peso</th><th>Cintura</th><th>Peito</th><th>Quadril</th><th>Braço</th><th>Coxa</th></tr></thead><tbody id="${p}-tabela"></tbody></table></div></div>`;
 }
+
+// ---------- App instalável (PWA) ----------
+let pedidoInstalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; $$('[data-instalar]').forEach(b => { b.hidden = false; }); });
+window.addEventListener('appinstalled', () => { pedidoInstalar = null; $$('[data-instalar]').forEach(b => { b.hidden = true; }); toast('VitaPulse instalado ✓'); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-instalar]')) return;
+  if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar = null; return; }
+  abrirModal(`<div class="card-head"><h3>📲 Instalar o VitaPulse</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <p><b>iPhone (Safari):</b> toque em Compartilhar <span aria-hidden="true">⎋</span> → <b>Adicionar à Tela de Início</b>.</p>
+    <p><b>Android (Chrome):</b> menu ⋮ → <b>Instalar app</b>.</p>`);
+});
+if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) document.addEventListener('DOMContentLoaded', () => $$('[data-instalar]').forEach(b => { b.hidden = false; }));
+if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
