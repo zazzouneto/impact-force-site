@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitaPulse — Treino, Saúde & Performance com o Kango</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero {
+      max-width: 1160px; margin: 2rem auto; padding: 2rem 1.25rem;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; font-weight: 900; margin: 0.75rem 0 1rem; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .hero-mascot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 1.5rem; box-shadow: var(--shadow); text-align: center;
+    }
+    .hero-mascot-card img {
+      width: 240px; height: 240px; object-fit: cover; border-radius: 22px;
+      border: 3px solid var(--primary); margin-bottom: 1rem;
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.22);
+    }
+    .price-card { position: relative; border: 2px solid var(--border); }
+    .price-card.featured { border-color: var(--primary); }
+    .price-tag { font-size: 2.35rem; font-weight: 900; color: var(--primary); margin: 0.5rem 0; }
+    .price-tag small { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+    .check-list { list-style: none; margin: 1rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .check-list li { font-size: 0.92rem; color: var(--text-muted); }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="landing.html" class="brand">
+      <img src="assets/kango.png" alt="Kango 3D">
+      <div>Vita<span>Pulse</span></div>
+    </a>
+    <div class="topbar-actions">
+      <a href="#como-funciona" class="btn">Como Funciona</a>
+      <a href="#precos" class="btn">Preços</a>
+      <a href="docs/manual.html" class="btn">📖 Manuais</a>
+      <a href="index.html" class="btn btn-primary">Abrir App →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge">🦘 Novo Mascote Kango 3D • Saúde & Performance</span>
+      <h1>O teu treino, dieta e smartwatch <span>num só ecossistema.</span></h1>
+      <p>Para <strong>Alunos</strong> que querem evoluir sem planilhas complicadas e <strong>Personal Trainers</strong> que desejam acompanhar cargas, sono, medidas e aderência em tempo real.</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary">Experimentar Protótipo Agora</a>
+        <a href="#precos" class="btn">Ver Planos (5,00 € / 7,00 €)</a>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.25rem;">
+        <span class="badge">Aluno: 5,00 € pagamento único</span>
+        <span class="badge badge-info">Personal Trainer: 7,00 €/mês</span>
+      </div>
+    </div>
+
+    <div class="hero-mascot-card">
+      <img src="assets/kango.png" alt="Kango 3D VitaPulse">
+      <div style="font-weight:800; font-size:1.15rem;">Conhece o Kango 🦘💪</div>
+      <p class="stat-sub" style="margin:0.35rem 0 1rem;">O teu Conselheiro de Rotina IA: dormiste mal ou ficaste sem tempo? O Kango adapta o treino do dia sem culpa.</p>
+      <div class="grid grid-3" style="text-align:center;">
+        <div class="card" style="padding:0.65rem;"><div class="stat-label">Passos</div><strong id="lpSteps">8.420</strong></div>
+        <div class="card" style="padding:0.65rem;"><div class="stat-label">Sono</div><strong id="lpSleep">7.4h</strong></div>
+        <div class="card" style="padding:0.65rem;"><div class="stat-label">Supino</div><strong style="color:var(--primary);">60kg ↑</strong></div>
+      </div>
+      <button class="btn btn-sm" style="margin-top:0.85rem;" onclick="document.getElementById('lpSteps').textContent='9.180'; document.getElementById('lpSleep').textContent='7.8h';">🔄 Simular Sync Smartwatch</button>
+    </div>
+  </section>
+
+  <main class="container" id="como-funciona">
+    <h2 style="text-align:center; font-size:1.85rem; margin-bottom:0.4rem;">Como Funciona na Prática</h2>
+    <p style="text-align:center; color:var(--text-muted); margin-bottom:1.75rem;">Simples para o aluno executar todos os dias. Completo para o Personal gerir resultados.</p>
+
+    <div class="grid grid-3" style="margin-bottom:3rem;">
+      <div class="card">
+        <span class="badge">Passo 1</span>
+        <h3 style="margin:0.6rem 0 0.4rem;">Prescrição & Vínculo PIN</h3>
+        <p class="stat-sub">O aluno pode treinar de forma autónoma ou vincular-se ao seu Personal Trainer em segundos através de um código PIN exclusivo.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Passo 2</span>
+        <h3 style="margin:0.6rem 0 0.4rem;">Registo Diário & Smartwatch</h3>
+        <p class="stat-sub">Evolução de cargas (com selo PR ↑), checklist de refeições/suplementos, peso & medidas e leitura de passos, FC, VFC e sono.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Passo 3</span>
+        <h3 style="margin:0.6rem 0 0.4rem;">Kango AI & Relatórios</h3>
+        <p class="stat-sub">Ajuste imediato de rota em imprevistos e relatórios do Diário ao Anual exportáveis em PDF, CSV e JSON.</p>
+      </div>
+    </div>
+
+    <div id="precos">
+      <h2 style="text-align:center; font-size:1.85rem; margin-bottom:0.4rem;">Preços Simples e Transparentes</h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom:1.75rem;">Sem taxas escondidas. Acesso vitalício para alunos e assinatura acessível para profissionais.</p>
+
+      <div class="grid grid-2" style="margin-bottom:1.5rem;">
+        <div class="card price-card">
+          <span class="badge">Para Alunos</span>
+          <h3 style="margin-top:0.6rem;">Acesso Vitalício</h3>
+          <div class="price-tag">5,00 € <small>/ pagamento único</small></div>
+          <ul class="check-list">
+            <li>✓ Diário completo de treinos e evolução de carga</li>
+            <li>✓ Checklist de alimentação e suplementação</li>
+            <li>✓ Sincronização com smartwatch e Peso & Medidas</li>
+            <li>✓ Conselheiro de Rotina IA com o Kango</li>
+            <li>✓ Uso autônomo ou vinculado ao seu Personal</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('Aluno — 5,00 € (Pagamento Único)')">Começar como Aluno</button>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="badge badge-info">Para Personal Trainers</span>
+          <h3 style="margin-top:0.6rem;">Profissional Ilimitado</h3>
+          <div class="price-tag">7,00 € <small>/ mês</small></div>
+          <ul class="check-list">
+            <li>✓ Alunos ativos ilimitados vinculados por PIN</li>
+            <li>✓ Construtor de treinos com ilustrações e dicas técnicas</li>
+            <li>✓ Gestão de planos alimentares, suplementos e avaliação física</li>
+            <li>✓ Relatórios Diário, Semanal, Mensal, Trimestral, Semestral e Anual</li>
+            <li>✓ Exportação direta em PDF, CSV e JSON</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;" onclick="openCheckout('Personal Trainer — 7,00 €/mês')">Assinar como Personal</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧮 Calculadora de Custo por Aluno (Personal Trainer)</div>
+          <span class="badge" id="calcBadge">10 alunos = 0,70 € / aluno</span>
+        </div>
+        <input type="range" id="studentSlider" min="1" max="50" value="10" oninput="updateCalc(this.value)">
+        <div class="stat-sub" style="margin-top:0.5rem;">Com <strong id="calcCount">10</strong> alunos ativos, o investimento mensal de 7,00 € equivale a apenas <strong id="calcUnit">0,70 €</strong> por aluno.</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="checkoutModal" class="modal-backdrop" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">🚀 Pré-Registo VitaPulse</div>
+        <button class="btn btn-sm" onclick="document.getElementById('checkoutModal').classList.remove('open')">✕</button>
+      </div>
+      <p id="checkoutPlan" style="font-weight:700; color:var(--primary); margin-bottom:0.75rem;"></p>
+      <form onsubmit="event.preventDefault(); alert('Pré-registo confirmado! A abrir o VitaPulse...'); window.location.href='index.html';">
+        <div class="form-group" style="margin-bottom:0.75rem;"><label>Nome Completo</label><input required placeholder="O teu nome"></div>
+        <div class="form-group" style="margin-bottom:1rem;"><label>E-mail</label><input type="email" required placeholder="email@exemplo.com"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar e Aceder ao App</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function updateCalc(val) {
+      const unit = (7 / val).toFixed(2).replace('.', ',');
+      document.getElementById('calcCount').textContent = val;
+      document.getElementById('calcUnit').textContent = unit + ' €';
+      document.getElementById('calcBadge').textContent = `${val} aluno${val > 1 ? 's' : ''} = ${unit} € / aluno`;
+    }
+    function openCheckout(plan) {
+      document.getElementById('checkoutPlan').textContent = 'Plano selecionado: ' + plan;
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+  </script>
+</body>
+</html>

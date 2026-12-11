@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VitaPulse — Aluno</title>
+  <meta name="theme-color" content="#0a9d6a">
+  <link rel="icon" href="assets/kango.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="sticky-top">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="kango-avatar"></span><span>Vita<b>Pulse</b></span><span class="role-tag">Aluno</span></a>
+      <nav class="tabs" id="tabs">
+        <button data-view="hoje">Hoje</button>
+        <button data-view="treino">Treino</button>
+        <button data-view="nutricao">Nutrição</button>
+        <button data-view="medidas">Medidas</button>
+        <button data-view="relatorios">Relatórios</button>
+        <button data-view="perfil">Perfil</button>
+      </nav>
+      <button class="btn btn-primary btn-sm" id="btn-peso">＋ Peso</button>
+      <button class="btn btn-ghost btn-sm" id="btn-tema" title="Tema claro/escuro">🌙</button>
+      <a class="btn btn-ghost btn-sm" href="index.html" title="Trocar de perfil">⇄ <span class="hide-sm">Sair</span></a>
+    </header>
+    <div class="sumbar">
+      <div class="sb-item"><span class="sb-label">Peso atual</span><strong class="sb-valor priv" id="sb-peso">—</strong></div>
+      <div class="sb-item"><span class="sb-label" id="sb-meta-lbl">Meta</span><strong class="sb-valor sb-sec priv" id="sb-meta">—</strong></div>
+      <div class="sb-item"><span class="sb-label">Aderência 7 dias</span><strong class="sb-valor sb-sec" id="sb-ader">—</strong></div>
+      <span class="sb-spacer"></span>
+      <button class="olho-btn" id="btn-privado" title="Ocultar valores" aria-label="Ocultar valores">👁</button>
+      <button class="btn btn-primary btn-sm" id="btn-sync">⌚ Sincronizar<span class="hide-sm">&nbsp;relógio</span></button>
+    </div>
+  </div>
+
+  <div class="datebar" id="datebar">
+    <button class="btn btn-icon" id="dia-ant" aria-label="Dia anterior">‹</button>
+    <h2 id="dia-lbl">—</h2>
+    <button class="btn btn-icon" id="dia-seg" aria-label="Dia seguinte">›</button>
+    <button class="btn btn-sm" id="dia-hoje">Hoje</button>
+  </div>
+  <div class="datebar" id="titlebar" hidden><h2 id="title-lbl" style="text-align:left;text-transform:none"></h2></div>
+
+  <!-- HOJE -->
+  <section class="view" id="view-hoje">
+    <div class="card">
+      <div class="card-head"><h3>A fazer</h3><span class="muted small" id="afazer-sub">treino, refeições e suplementos</span></div>
+      <ul class="due-list" id="lista-dia"></ul>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Passos</span><strong id="k-passos">—</strong><small id="k-passos-n"></small></div>
+      <div class="kpi"><span>FC repouso</span><strong id="k-fc">—</strong><small id="k-fc-n"></small></div>
+      <div class="kpi"><span>Sono</span><strong id="k-sono">—</strong><small id="k-sono-n"></small></div>
+      <div class="kpi"><span>VFC (HRV)</span><strong id="k-hrv">—</strong><small id="k-hrv-n"></small></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Volume de treino</h3><span class="muted small">kg levantados · últimos 7 dias</span></div><div class="chart" id="g-volume"></div></div>
+      <div class="card"><div class="card-head"><h3>Peso</h3><span class="legend"><span><i style="background:var(--warn)"></i>Meta</span></span></div><div class="chart priv" id="g-peso"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Metas</h3><button class="btn btn-ghost btn-sm" data-goto="relatorios">Ver relatórios</button></div>
+      <div class="meta-lista" id="metas"></div>
+    </div>
+    <div class="card" id="card-personal"></div>
+  </section>
+
+  <!-- TREINO -->
+  <section class="view" id="view-treino" hidden>
+    <div class="card">
+      <div class="card-head"><h3 id="treino-tit">Treino do dia</h3><span class="muted small" id="treino-sub"></span></div>
+      <div class="ex-list" id="ex-lista"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Plano da semana</h3><span class="muted small" id="plano-autor"></span></div>
+      <ul class="due-list no-check" id="plano-semana"></ul>
+    </div>
+  </section>
+
+  <!-- NUTRIÇÃO -->
+  <section class="view" id="view-nutricao" hidden>
+    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="kpi"><span>Refeições</span><strong id="n-ref">—</strong></div>
+      <div class="kpi"><span>Suplementos</span><strong id="n-sup">—</strong></div>
+      <div class="kpi"><span>Aderência à dieta · 7 dias</span><strong id="n-ader">—</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Plano alimentar</h3><span class="muted small">marque o que já fez</span></div>
+      <ul class="due-list" id="lista-nutri"></ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Adicionar refeição ou suplemento</h3></div>
+      <form class="form-grid" id="form-nutri">
+        <label>Tipo<select name="type"><option>Refeição</option><option>Suplemento</option></select></label>
+        <label>Horário<input type="time" name="time" value="16:00" required></label>
+        <label>Título<input name="title" placeholder="Ex.: Lanche da tarde" required></label>
+        <label class="full">Detalhes / quantidades<input name="details" placeholder="Ex.: Iogurte natural + aveia + banana"></label>
+        <div class="form-actions"><button class="btn btn-primary">Adicionar ao plano</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MEDIDAS -->
+  <section class="view" id="view-medidas" hidden></section>
+
+  <!-- RELATÓRIOS -->
+  <section class="view" id="view-relatorios" hidden>
+    <div class="card-head no-print">
+      <div class="seg" id="periodos"><button data-p="semana" class="on">Semana</button><button data-p="mes">Mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="window.print()">🖨️ PDF</button>
+        <button class="btn btn-sm" id="exp-csv">📄 CSV</button>
+        <button class="btn btn-sm" id="exp-json">💾 Backup</button>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Aderência</span><strong id="r-ader">—</strong></div>
+      <div class="kpi"><span>Dias com treino</span><strong id="r-treinos">—</strong></div>
+      <div class="kpi"><span>Média de sono</span><strong id="r-sono">—</strong></div>
+      <div class="kpi"><span>Média de passos</span><strong id="r-passos">—</strong></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Volume de treino</h3><span class="muted small">kg levantados</span></div><div class="chart" id="r-g-vol"></div></div>
+      <div class="card"><div class="card-head"><h3>Aderência ao plano</h3><span class="muted small">% do planejado cumprido</span></div><div class="chart" id="r-g-ader"></div></div>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="view" id="view-perfil" hidden>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Meus dados</h3></div>
+        <form class="form-grid" id="form-perfil">
+          <label class="full">Nome<input name="name" required></label>
+          <label>Objetivo<input name="goal"></label>
+          <label>Altura (cm)<input type="number" name="heightCm" min="100" max="250"></label>
+          <label>Peso meta (kg)<input type="number" step="0.1" name="goalWeight"></label>
+          <div class="form-actions"><button class="btn btn-primary">Salvar</button></div>
+        </form>
+      </div>
+      <div class="card" id="card-personal-2"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Smartwatch</h3><span class="pill ok" id="sw-pill">conectado</span></div>
+        <p id="sw-info" class="muted"></p>
+        <div><button class="btn btn-sm" id="btn-sync-2">⌚ Sincronizar agora</button></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>App</h3></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="alternarTema()">🌗 Tema claro/escuro</button>
+          <a class="btn btn-sm" href="docs/manual-aluno.html">📖 Manual do aluno</a>
+          <button class="btn btn-sm btn-danger" id="btn-reset">↺ Restaurar dados de demonstração</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="timer no-print" id="timer" hidden>
+  <span>⏱️ Descanso</span><strong id="timer-v">60s</strong>
+  <button id="timer-play" aria-label="Iniciar">▶</button><button class="sec" id="timer-reset" aria-label="Reiniciar">↺</button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/aluno.js"></script>
+</body>
+</html>

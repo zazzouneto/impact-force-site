@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VitaPulse — Personal</title>
+  <meta name="theme-color" content="#0a9d6a">
+  <link rel="icon" href="assets/kango.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="sticky-top">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="kango-avatar"></span><span>Vita<b>Pulse</b></span><span class="role-tag">Personal</span></a>
+      <nav class="tabs" id="tabs">
+        <button data-view="alunos">Alunos</button>
+        <button data-view="prescrever">Prescrever</button>
+        <button data-view="avaliacoes">Avaliações</button>
+        <button data-view="relatorios">Relatórios</button>
+        <button data-view="convites">Convites</button>
+      </nav>
+      <button class="btn btn-primary btn-sm" id="btn-novo-ex">＋ Exercício</button>
+      <button class="btn btn-ghost btn-sm" id="btn-tema" title="Tema claro/escuro">🌙</button>
+      <a class="btn btn-ghost btn-sm" href="index.html" title="Trocar de perfil">⇄ <span class="hide-sm">Sair</span></a>
+    </header>
+    <div class="sumbar">
+      <div class="sb-item"><span class="sb-label">Alunos ativos</span><strong class="sb-valor" id="sb-alunos">—</strong></div>
+      <div class="sb-item"><span class="sb-label">Aderência média · 7 dias</span><strong class="sb-valor sb-sec" id="sb-ader">—</strong></div>
+      <div class="sb-item"><span class="sb-label">Pedidos</span><strong class="sb-valor sb-sec" id="sb-pedidos">—</strong></div>
+      <span class="sb-spacer"></span>
+      <button class="olho-btn" id="btn-privado" title="Ocultar dados dos alunos" aria-label="Ocultar dados dos alunos">👁</button>
+      <button class="btn btn-primary btn-sm" id="btn-pin">🔑 <span id="pin-txt">VP-2026</span></button>
+    </div>
+  </div>
+
+  <div class="datebar" id="alunobar">
+    <h2 id="bar-tit" style="text-align:left;text-transform:none">—</h2>
+    <select class="pill-select" id="sel-aluno" aria-label="Aluno selecionado"></select>
+  </div>
+
+  <!-- ALUNOS -->
+  <section class="view" id="view-alunos">
+    <div class="card">
+      <div class="card-head"><h3>Precisam de atenção</h3><span class="muted small">aderência baixa, sono curto ou sem treinar</span></div>
+      <ul class="due-list" id="atencao"></ul>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Treinos feitos hoje</span><strong id="k-hoje">—</strong><small id="k-hoje-n"></small></div>
+      <div class="kpi"><span>Check-ins hoje</span><strong id="k-check">—</strong><small>refeições e treinos marcados</small></div>
+      <div class="kpi"><span>Peso perdido (total)</span><strong id="k-peso" class="pos priv">—</strong><small>soma de todos os alunos</small></div>
+      <div class="kpi"><span>Receita mensal</span><strong id="k-receita">—</strong><small>plano Personal: 7,00 €/mês</small></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Meus alunos</h3><span class="muted small">toque para abrir</span></div>
+      <div class="aluno-lista" id="lista-alunos"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Aderência por aluno</h3><span class="muted small">últimos 7 dias</span></div><div class="chart" id="g-ader"></div></div>
+      <div class="card"><div class="card-head"><h3>Volume total da equipe</h3><span class="muted small">kg levantados por dia</span></div><div class="chart" id="g-vol"></div></div>
+    </div>
+  </section>
+
+  <!-- PRESCREVER -->
+  <section class="view" id="view-prescrever" hidden>
+    <div class="card" id="card-form-ex">
+      <div class="card-head"><h3 id="form-ex-tit">Novo exercício</h3></div>
+      <form class="form-grid" id="form-ex">
+        <label class="full">Exercício<input name="name" required placeholder="Ex.: Puxada frontal"></label>
+        <label>Grupo muscular<select name="muscle"><option>Peitoral</option><option>Costas</option><option>Pernas</option><option>Ombros</option><option>Braços</option><option>Core</option></select></label>
+        <label>Ilustração<select name="svg"><option value="supino">Supino</option><option value="agachamento">Agachamento</option><option value="remada">Remada</option><option value="generico">Geral</option></select></label>
+        <label>Séries<input type="number" name="sets" value="4" min="1"></label>
+        <label>Repetições<input name="reps" value="10-12"></label>
+        <label>Carga (kg)<input type="number" step="0.5" name="weight" value="20" min="0"></label>
+        <label>Horário<input type="time" name="time" value="18:00"></label>
+        <div class="full"><span class="muted small" style="display:block;margin-bottom:6px;font-weight:500">Dias da semana</span><div class="seg" id="dias-ex"></div></div>
+        <label class="full">Dicas de execução<input name="tips" placeholder="Postura, cadência, respiração…"></label>
+        <div class="form-actions"><button type="button" class="btn btn-ghost" id="ex-cancelar" hidden>Cancelar</button><button class="btn btn-primary" id="ex-salvar">Adicionar ao plano</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Plano de treino</h3><span class="muted small" id="plano-sub"></span></div>
+      <div class="ex-list" id="plano-ex"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Plano alimentar</h3><span class="muted small">o aluno vê e marca no app</span></div>
+      <ul class="due-list" id="plano-nutri"></ul>
+      <form class="form-grid" id="form-nutri">
+        <label>Tipo<select name="type"><option>Refeição</option><option>Suplemento</option></select></label>
+        <label>Horário<input type="time" name="time" value="12:00" required></label>
+        <label>Título<input name="title" required placeholder="Ex.: Almoço"></label>
+        <label class="full">Detalhes<input name="details" placeholder="Quantidades, alimentos…"></label>
+        <div class="form-actions"><button class="btn btn-primary">Adicionar</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="view" id="view-avaliacoes" hidden></section>
+
+  <!-- RELATÓRIOS -->
+  <section class="view" id="view-relatorios" hidden>
+    <div class="card-head no-print">
+      <div class="seg" id="periodos"><button data-p="semana" class="on">Semana</button><button data-p="mes">Mês</button><button data-p="3m">3 meses</button><button data-p="6m">6 meses</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" onclick="window.print()">🖨️ PDF</button><button class="btn btn-sm" id="exp-csv">📄 CSV</button></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Aderência</span><strong id="r-ader">—</strong></div>
+      <div class="kpi"><span>Dias com treino</span><strong id="r-treinos">—</strong></div>
+      <div class="kpi"><span>Média de sono</span><strong id="r-sono">—</strong></div>
+      <div class="kpi"><span>Variação de peso</span><strong id="r-peso" class="priv">—</strong></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h3>Volume de treino</h3><span class="muted small">kg levantados</span></div><div class="chart" id="r-g-vol"></div></div>
+      <div class="card"><div class="card-head"><h3>Aderência ao plano</h3><span class="muted small">% cumprido</span></div><div class="chart" id="r-g-ader"></div></div>
+    </div>
+  </section>
+
+  <!-- CONVITES -->
+  <section class="view" id="view-convites" hidden>
+    <div class="card">
+      <div class="card-head"><h3>Pedidos de novos alunos</h3><span class="muted small" id="pedidos-sub"></span></div>
+      <ul class="due-list no-check" id="pedidos"></ul>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>Código de convite</h3></div>
+        <p class="muted">Envie este código ao aluno. Ele digita o código no app (Perfil → Vincular) e fica vinculado a você.</p>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="font-size:28px;letter-spacing:.06em" id="pin-grande">—</strong>
+          <button class="btn btn-sm" id="pin-copiar">📋 Copiar</button><a class="btn btn-sm" id="pin-wa" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Meu perfil</h3></div>
+        <form class="form-grid" id="form-trainer">
+          <label class="full">Nome<input name="name" required></label>
+          <label>CREF<input name="cref"></label>
+          <label>Código de convite<input name="pin" required></label>
+          <div class="form-actions"><button class="btn btn-primary">Salvar</button></div>
+        </form>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-sm" href="docs/manual-personal.html">📖 Manual do Personal</a><button class="btn btn-sm btn-danger" id="btn-reset">↺ Restaurar demonstração</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/personal.js"></script>
+</body>
+</html>
