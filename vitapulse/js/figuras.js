@@ -232,8 +232,14 @@
       + membroBraco(J.ombro, J.aN, true) + frente + '</svg>';
   }
   // Fotos 3D do Kango (assets/exercicios/<chave>-0.jpg e -1.jpg) têm prioridade sobre o desenho
-  const IMAGENS = new Set(['tricepsBanco', 'roscaSentada', 'agachamento', 'elevacaoFrontal', 'agachamentoGoblet', 'legpress', 'extensora', 'flexora',
-    'afundo', 'bulgaro', 'stiff', 'elevacaoPelvica', 'pontePelvica', 'abdutora', 'coice']);
+  const IMAGENS = new Set([
+    'tricepsBanco', 'roscaSentada', 'agachamento', 'elevacaoFrontal', 'agachamentoGoblet', 'legpress', 'extensora', 'flexora', 'afundo',
+    'bulgaro', 'stiff', 'elevacaoPelvica', 'pontePelvica', 'abdutora', 'coice', 'supino', 'supinoHalter', 'supinoInc',
+    'supinoDecl', 'crucifixo', 'crossover', 'flexao', 'mergulho', 'puxada', 'barraFixa', 'remada', 'remadaHalter',
+    'remadaSentada', 'pulldownBraco', 'terra', 'hiperextensao', 'desenvolvimento', 'desenvolvimentoBarra', 'elevacao', 'crucifixoInv', 'remadaAlta',
+    'encolhimento', 'roscaBarra', 'rosca', 'roscaScott', 'triceps', 'tricepsTesta', 'tricepsFrances', 'escada', 'corrida',
+    'bike', 'eliptico', 'remo', 'pularCorda', 'polichinelo', 'burpee', 'kettlebell', 'mobilidade', 'quadril'
+  ]);
   const img = (chave, q) => `<img src="assets/exercicios/${chave}-${q}.jpg" alt="" loading="lazy" decoding="async">`;
   function html(chave) { return IMAGENS.has(chave) ? img(chave, 0) : desenhar(POSES[chave] ? chave : 'generico', 1); }
   // Animação (modal de execução): vai e volta entre as duas posições
