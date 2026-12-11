@@ -181,15 +181,66 @@ function graficoLinha(el, series, labels, { fmt = v => num(v, 1), meta = null } 
 const rotuloData = iso => { const d = new Date(iso + 'T12:00:00'); return `${d.getDate()} ${MESES[d.getMonth()]}`; };
 
 // ---------- Modal de execução ----------
+function detalheEx(w) {
+  const cardio = w.muscle === 'Cardio';
+  return `${esc(w.muscle)} · ${cardio && w.sets === 1 ? esc(w.reps) : `${w.sets} × ${esc(w.reps)}`}${w.weight ? ' · ' + kg(w.weight) : ''}${w.rest ? ` · descanso ${w.rest >= 60 ? num(w.rest / 60, w.rest % 60 ? 1 : 0) + ' min' : w.rest + ' s'}` : ''}`;
+}
 function abrirExecucao(w) {
-  const bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true">
-    <div class="card-head"><h3>${esc(w.name)}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
-    <div class="ill">${EXERCISE_SVGS[w.svg] || EXERCISE_SVGS.generico}</div>
-    <div class="muted">${esc(w.muscle)} · ${w.sets} × ${esc(w.reps)}${w.weight ? ' · ' + kg(w.weight) : ''}</div>
-    <p>${esc(w.tips || 'Execute com amplitude completa e respiração controlada.')}</p></div>`;
-  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); });
-  document.body.appendChild(bg);
+  abrirModal(`<div class="card-head"><h3>${esc(w.name)}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <div class="ill" id="ill-anim"></div>
+    <div class="muted">${detalheEx(w)}</div>
+    <p style="margin:0">${esc(w.tips || 'Execute com amplitude completa e respiração controlada.')}</p>`, m => FIGURAS.animar($('#ill-anim', m), w.svg));
+}
+
+// ---------- Biblioteca de exercícios ----------
+const ICONE_GRUPO = { 'Peitoral': '💪', 'Costas': '🔙', 'Ombros': '🏋️', 'Bíceps': '💪', 'Tríceps': '💪', 'Antebraço': '✊', 'Quadríceps': '🦵', 'Posterior de coxa': '🦵', 'Glúteos': '🍑', 'Panturrilha': '🦶', 'Core': '🎯', 'Cardio': '🫀', 'Funcional': '⚡', 'Mobilidade': '🧘' };
+function treinoDaBiblioteca(ex) {
+  return { name: ex.n, muscle: ex.g, svg: ex.pose, sets: ex.s, reps: ex.r, rest: ex.rest, tips: ex.dica, weight: 0 };
+}
+function abrirBiblioteca(aoEscolher) {
+  let grupo = 'Todos', busca = '';
+  abrirModal(`<div class="card-head"><h3>📚 Biblioteca de exercícios</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <input id="bib-busca" placeholder="Buscar: supino, glúteo, esteira…" autocomplete="off">
+    <div class="bib-grupos" id="bib-grupos"></div>
+    <div class="bib-lista" id="bib-lista"></div>`, (m, fechar) => {
+    m.classList.add('modal-larga');
+    const pintar = () => {
+      const q = semAcento(busca.trim());
+      const lista = BIBLIOTECA.filter(e => (grupo === 'Todos' || e.g === grupo) && (!q || semAcento(e.n + ' ' + e.g + ' ' + e.eq).includes(q)));
+      $('#bib-grupos', m).innerHTML = ['Todos', ...GRUPOS_EX].map(g => `<button class="chip ${g === grupo ? 'on' : ''}" data-g="${esc(g)}">${g === 'Todos' ? '' : ICONE_GRUPO[g] + ' '}${esc(g)} <small>${g === 'Todos' ? BIBLIOTECA.length : BIBLIOTECA_GRUPOS[g].length}</small></button>`).join('');
+      $('#bib-lista', m).innerHTML = lista.map(e => `<button class="bib-item" data-i="${BIBLIOTECA.indexOf(e)}">
+          <span class="bib-ill">${FIGURAS.html(e.pose)}</span>
+          <span class="bib-txt"><b>${esc(e.n)}</b><small>${esc(e.g)} · ${esc(e.eq)}</small><small class="bib-presc">${e.g === 'Cardio' && e.s === 1 ? esc(e.r) : `${e.s} × ${esc(e.r)}`}</small></span>
+          <span class="bib-add" aria-hidden="true">＋</span></button>`).join('') || '<div class="vazio">Nada encontrado. Tente outra palavra.</div>';
+    };
+    pintar();
+    $('#bib-busca', m).addEventListener('input', e => { busca = e.target.value; pintar(); });
+    m.addEventListener('click', e => {
+      const g = e.target.closest('[data-g]'); if (g) { grupo = g.dataset.g; pintar(); return; }
+      const it = e.target.closest('[data-i]'); if (it) { fechar(); aoEscolher(BIBLIOTECA[+it.dataset.i]); }
+    });
+    if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('#bib-busca', m).focus(), 30);
+  });
+}
+// Preenche os selects de grupo muscular e de ilustração de um formulário de exercício
+function prepararFormEx(form) {
+  const g = form.elements.muscle, il = form.elements.svg;
+  g.innerHTML = GRUPOS_EX.map(x => `<option>${esc(x)}</option>`).join('');
+  const nomes = {}; BIBLIOTECA.forEach(e => { if (!nomes[e.pose]) nomes[e.pose] = e.n; });
+  il.innerHTML = Object.keys(nomes).sort((a, b) => nomes[a].localeCompare(nomes[b])).map(k => `<option value="${k}">${esc(nomes[k])}</option>`).join('') + '<option value="generico">Geral</option>';
+  il.value = 'generico';
+  // escrever o nome de um exercício da biblioteca preenche o resto
+  const dl = document.createElement('datalist'); dl.id = 'dl-ex-' + Math.random().toString(36).slice(2, 7);
+  dl.innerHTML = BIBLIOTECA.map(e => `<option value="${esc(e.n)}">`).join(''); form.appendChild(dl);
+  form.elements.name.setAttribute('list', dl.id);
+  form.elements.name.addEventListener('change', () => { const ex = BIBLIOTECA.find(e => e.n === form.elements.name.value); if (ex) preencherFormEx(form, treinoDaBiblioteca(ex)); });
+}
+function preencherFormEx(form, w) {
+  const f = form.elements;
+  const garante = (sel, v) => { if (v && ![...sel.options].some(o => o.value === v)) sel.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`); };
+  garante(f.muscle, w.muscle);
+  ['name', 'muscle', 'svg', 'sets', 'reps', 'weight', 'rest', 'tips', 'time'].forEach(k => { if (f[k] && w[k] !== undefined && w[k] !== null) f[k].value = w[k]; });
+  if (f.svg && !f.svg.value) f.svg.value = 'generico';
 }
 
 // ---------- Kango (conselheiro flutuante) ----------
