@@ -1,6 +1,6 @@
 /* VitaPulse — funciona sem internet. As páginas e scripts vêm da rede quando há conexão
    (atualizações imediatas) e da cópia guardada quando não há. */
-const CACHE = 'vitapulse-v1';
+const CACHE = 'vitapulse-v2';
 const SHELL = ['./', 'index.html', 'aluno.html', 'personal.html', 'css/app.css', 'js/data.js', 'js/cloud.js', 'js/common.js', 'js/aluno.js', 'js/personal.js',
   'assets/kango.png', 'assets/aluno.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
