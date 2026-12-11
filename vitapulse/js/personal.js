@@ -88,7 +88,7 @@ function renderPrescrever() {
   $('#plano-sub').textContent = `${al.workouts.length} exercícios · ${al.goal}`;
   $('#plano-ex').innerHTML = al.workouts.map(w => `<div class="ex">
       <div class="ex-ill" data-ex="${w.id}" title="Ver execução">${EXERCISE_SVGS[w.svg] || EXERCISE_SVGS.generico}</div>
-      <div><h4>${esc(w.name)}</h4><div class="det">${esc(w.muscle)} · ${w.sets}×${esc(w.reps)}${w.weight ? ' · ' + kg(w.weight) : ''} · ${esc(w.time || '')}</div>
+      <div><h4>${esc(w.name)}</h4><div class="det">${detalheEx(w)} · ${esc(w.time || '')}</div>
         <div class="evo muted">${(w.days || []).slice().sort((a, b) => ((a || 7) - (b || 7))).map(d => DIAS_SEMANA[d]).join(' · ') || 'sem dia definido'}</div></div>
       <div class="ex-acoes" style="grid-auto-flow:column"><button class="btn btn-sm" data-editar="${w.id}">✏️ Editar</button><button class="icon-btn" data-apagar="${w.id}" title="Remover" aria-label="Remover">🗑</button></div></div>`).join('')
     || '<div class="vazio">Plano vazio. Adicione o primeiro exercício acima.</div>';
@@ -99,12 +99,12 @@ function renderPrescrever() {
       <button class="icon-btn" data-apagar-n="${n.id}" title="Remover" aria-label="Remover">🗑</button></li>`).join('') || '<li class="vazio" style="display:block">Sem refeições.</li>';
 }
 function limparFormEx() {
-  editEx = null; const f = $('#form-ex'); f.reset(); pintarDias([1, 3, 5]);
+  editEx = null; const f = $('#form-ex'); f.reset(); f.elements.svg.value = 'generico'; pintarDias([1, 3, 5]);
   $('#form-ex-tit').textContent = 'Novo exercício'; $('#ex-salvar').textContent = 'Adicionar ao plano'; $('#ex-cancelar').hidden = true;
 }
 function editarEx(id) {
   const w = sel().workouts.find(x => x.id === id); if (!w) return; editEx = id; const f = $('#form-ex').elements;
-  ['name', 'muscle', 'svg', 'sets', 'reps', 'weight', 'time', 'tips'].forEach(k => { f[k].value = w[k] ?? ''; });
+  preencherFormEx($('#form-ex'), Object.assign({ rest: '' }, w));
   pintarDias(w.days || []);
   $('#form-ex-tit').textContent = 'Editar exercício'; $('#ex-salvar').textContent = 'Salvar alterações'; $('#ex-cancelar').hidden = false;
   $('#card-form-ex').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -195,6 +195,13 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#view-avaliacoes').innerHTML = htmlMedidas('p');
   ligarFormMedidas($('#p-form-medidas'), sel, renderTudo);
   pintarDias([1, 3, 5]);
+  prepararFormEx($('#form-ex'));
+  const daBiblioteca = () => abrirBiblioteca(ex => {
+    preencherFormEx($('#form-ex'), treinoDaBiblioteca(ex));
+    $('#card-form-ex').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast(`${ex.n}: ajuste carga e dias e adicione ao plano`);
+  });
+  $('#btn-biblioteca').addEventListener('click', daBiblioteca);
 
   document.body.addEventListener('click', e => {
     const t = e.target;
@@ -223,12 +230,12 @@ document.addEventListener('DOMContentLoaded', () => {
     state.students[id] = al; selId = id; salvar(); e.target.reset(); renderTudo(); montarKangoPersonal();
     toast(`${al.name.split(' ')[0]} cadastrado(a) ✓ — monte o treino em Prescrever`);
   });
-  $('#btn-novo-ex').addEventListener('click', () => { irPara('prescrever', renderTudo); limparFormEx(); setTimeout(() => $('#form-ex').elements.name.focus(), 50); });
+  $('#btn-novo-ex').addEventListener('click', () => { irPara('prescrever', renderTudo); limparFormEx(); if (sel()) daBiblioteca(); });
   $('#ex-cancelar').addEventListener('click', limparFormEx);
 
   $('#form-ex').addEventListener('submit', e => {
     e.preventDefault(); const f = e.target.elements; const al = sel(); if (!al) return;
-    const dados = { name: f.name.value.trim(), muscle: f.muscle.value, svg: f.svg.value, sets: +f.sets.value || 3, reps: f.reps.value.trim() || '10', weight: +f.weight.value || 0, time: f.time.value || '18:00', days: diasSelecionados(), tips: f.tips.value.trim() };
+    const dados = { name: f.name.value.trim(), muscle: f.muscle.value, svg: f.svg.value, sets: +f.sets.value || 3, reps: f.reps.value.trim() || '10', weight: +f.weight.value || 0, time: f.time.value || '18:00', rest: +f.rest.value || 0, days: diasSelecionados(), tips: f.tips.value.trim() };
     if (!dados.days.length) return toast('Escolha pelo menos um dia da semana');
     if (editEx) { const w = al.workouts.find(x => x.id === editEx); if (w.weight !== dados.weight) dados.prevWeight = w.weight; Object.assign(w, dados); toast('Exercício atualizado ✓'); }
     else { al.workouts.push({ id: 'w' + Date.now(), prevWeight: dados.weight, ...dados }); toast(`Adicionado ao plano de ${al.name.split(' ')[0]} ✓`); }

@@ -85,14 +85,15 @@
   <!-- PRESCREVER -->
   <section class="view" id="view-prescrever" hidden>
     <div class="card" id="card-form-ex">
-      <div class="card-head"><h3 id="form-ex-tit">Novo exercício</h3></div>
+      <div class="card-head"><h3 id="form-ex-tit">Novo exercício</h3><button type="button" class="btn btn-primary btn-sm" id="btn-biblioteca">📚 Escolher da biblioteca</button></div>
       <form class="form-grid" id="form-ex">
-        <label class="full">Exercício<input name="name" required placeholder="Ex.: Puxada frontal"></label>
-        <label>Grupo muscular<select name="muscle"><option>Peitoral</option><option>Costas</option><option>Pernas</option><option>Ombros</option><option>Braços</option><option>Core</option></select></label>
-        <label>Ilustração<select name="svg"><option value="supino">Supino</option><option value="agachamento">Agachamento</option><option value="remada">Remada</option><option value="generico">Geral</option></select></label>
+        <label class="full">Exercício<input name="name" required placeholder="Digite ou escolha da biblioteca (ex.: Puxada frontal)" autocomplete="off"></label>
+        <label>Grupo<select name="muscle"></select></label>
+        <label>Ilustração<select name="svg"></select></label>
         <label>Séries<input type="number" name="sets" value="4" min="1"></label>
         <label>Repetições<input name="reps" value="10-12"></label>
         <label>Carga (kg)<input type="number" step="0.5" name="weight" value="20" min="0"></label>
+        <label>Descanso (s)<input type="number" name="rest" value="60" min="0" step="15"></label>
         <label>Horário<input type="time" name="time" value="18:00"></label>
         <div class="full"><span class="muted small" style="display:block;margin-bottom:6px;font-weight:500">Dias da semana</span><div class="seg" id="dias-ex"></div></div>
         <label class="full">Dicas de execução<input name="tips" placeholder="Postura, cadência, respiração…"></label>
@@ -179,6 +180,8 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/exercicios.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/common.js"></script>
 <script src="js/personal.js"></script>

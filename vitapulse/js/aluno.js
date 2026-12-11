@@ -95,10 +95,10 @@ function renderTreino() {
     const done = lg.w.includes(w.id); const d = w.weight - w.prevWeight;
     return `<div class="ex" style="${done ? 'opacity:.6' : ''}">
       <div class="ex-ill" data-ex="${w.id}" title="Ver execução">${EXERCISE_SVGS[w.svg] || EXERCISE_SVGS.generico}</div>
-      <div><h4>${esc(w.name)}</h4><div class="det">${esc(w.muscle)} · ${w.sets} séries × ${esc(w.reps)}</div>
+      <div><h4>${esc(w.name)}</h4><div class="det">${detalheEx(w)}</div>
         ${w.weight ? `<div class="evo ${d > 0 ? 'pos' : 'muted'}">${d > 0 ? `▲ +${num(d, 1)} kg vs anterior` : `anterior: ${kg(w.prevWeight)}`}</div>` : ''}</div>
       <div class="ex-acoes">
-        ${w.weight ? `<div class="carga"><button data-carga="${w.id}:-2.5" aria-label="Diminuir carga">−</button><strong>${kg(w.weight)}</strong><button data-carga="${w.id}:2.5" aria-label="Aumentar carga">+</button></div>` : '<span class="muted small">peso corporal</span>'}
+        ${w.weight ? `<div class="carga"><button data-carga="${w.id}:-2.5" aria-label="Diminuir carga">−</button><strong>${kg(w.weight)}</strong><button data-carga="${w.id}:2.5" aria-label="Aumentar carga">+</button></div>` : `<span class="muted small">${w.muscle === 'Cardio' ? '🫀 cardio' : 'peso corporal'}</span>`}
         <span style="display:flex;gap:4px;align-items:center">${al.linked ? '' : `<button class="icon-btn" data-apagar-ex="${w.id}" title="Remover" aria-label="Remover">🗑</button>`}<button class="btn btn-sm ${done ? 'btn-primary' : ''}" data-tog="w:${w.id}" ${diaSel > HOJE ? 'disabled' : ''}>${done ? '✓ Feito' : 'Concluir'}</button></span>
       </div></div>`;
   }).join('') || `<div class="vazio">${!al.workouts.length ? (al.linked ? 'Seu Personal ainda não montou o treino. Ele aparece aqui assim que for prescrito.' : 'Ainda sem treino. Monte o seu em “＋ Exercício”.') : 'Dia de descanso 😴 — aproveite para recuperar.'}</div>`;
@@ -222,23 +222,28 @@ function registrarDia() {
 }
 function novoExercicio() {
   abrirModal(`<div class="card-head"><h3>Novo exercício</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <button type="button" class="btn btn-primary" id="ex-bib">📚 Escolher da biblioteca (${BIBLIOTECA.length} exercícios)</button>
     <form class="form-grid" id="f-ex">
-      <label class="full">Exercício<input name="name" required placeholder="Ex.: Puxada frontal"></label>
-      <label>Grupo<select name="muscle"><option>Peitoral</option><option>Costas</option><option>Pernas</option><option>Ombros</option><option>Braços</option><option>Core</option><option>Cardio</option></select></label>
-      <label>Ilustração<select name="svg"><option value="generico">Geral</option><option value="supino">Supino</option><option value="agachamento">Agachamento</option><option value="remada">Remada</option></select></label>
+      <label class="full">Exercício<input name="name" required placeholder="Digite ou escolha da biblioteca" autocomplete="off"></label>
+      <label>Grupo<select name="muscle"></select></label>
+      <label>Ilustração<select name="svg"></select></label>
       <label>Séries<input type="number" name="sets" value="3" min="1"></label>
       <label>Repetições<input name="reps" value="10-12"></label>
       <label>Carga (kg)<input type="number" step="0.5" name="weight" value="0" min="0"></label>
+      <label>Descanso (s)<input type="number" name="rest" value="60" min="0" step="15"></label>
       <label>Horário<input type="time" name="time" value="18:00"></label>
+      <input type="hidden" name="tips">
       <div class="full"><span class="muted small" style="display:block;margin-bottom:6px;font-weight:500">Dias da semana</span><div class="seg" id="ex-dias">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" class="${[1, 3, 5].includes(d) ? 'on' : ''}">${DIAS_SEMANA[d]}</button>`).join('')}</div></div>
       <div class="form-actions"><button class="btn btn-primary">Adicionar</button></div>
     </form>`, (m, fechar) => {
+    prepararFormEx($('#f-ex', m));
+    $('#ex-bib', m).addEventListener('click', () => abrirBiblioteca(ex => preencherFormEx($('#f-ex', m), treinoDaBiblioteca(ex))));
     $('#ex-dias', m).addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); });
     $('#f-ex', m).addEventListener('submit', e => {
       e.preventDefault(); const f = e.target.elements; const days = $$('#ex-dias button.on', m).map(b => +b.dataset.d);
       if (!days.length) return toast('Escolha pelo menos um dia');
       const w = +f.weight.value || 0;
-      eu().workouts.push({ id: 'w' + Date.now(), name: f.name.value.trim(), muscle: f.muscle.value, svg: f.svg.value, sets: +f.sets.value || 3, reps: f.reps.value.trim() || '10', weight: w, prevWeight: w, time: f.time.value || '18:00', days, tips: '' });
+      eu().workouts.push({ id: 'w' + Date.now(), name: f.name.value.trim(), muscle: f.muscle.value, svg: f.svg.value, sets: +f.sets.value || 3, reps: f.reps.value.trim() || '10', weight: w, prevWeight: w, time: f.time.value || '18:00', rest: +f.rest.value || 0, days, tips: f.tips.value });
       salvar(); fechar(); renderTudo(); toast('Exercício adicionado ✓');
     });
   });

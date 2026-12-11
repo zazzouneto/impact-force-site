@@ -289,3 +289,32 @@ th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: u
 .perfil { font: inherit; cursor: pointer; }
 .links-rod { align-items: center; }
 .links-rod .linkbtn { padding: 0; color: var(--muted); }
+
+/* Ilustrações / fotos do Kango */
+.ex-ill, .bib-ill, .modal .ill { background: #fff; }
+.ex-ill img, .bib-ill img { width: 100%; height: auto; display: block; aspect-ratio: 404 / 238; object-fit: contain; border-radius: 8px; }
+.modal .ill { border-radius: 14px; padding: 6px; }
+.modal .ill svg { width: 100%; height: auto; display: block; }
+.fotos { display: grid; }
+.fotos img { grid-area: 1 / 1; width: 100%; height: auto; display: block; border-radius: 10px; transition: opacity .45s; }
+.fotos img:last-child { opacity: 0; }
+.fotos.b img:last-child { opacity: 1; }
+/* Biblioteca */
+.modal.modal-larga { width: min(760px, 100%); max-height: 88vh; grid-template-rows: auto auto auto minmax(0, 1fr); }
+.bib-grupos { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.bib-grupos::-webkit-scrollbar { display: none; }
+.bib-grupos .chip { white-space: nowrap; }
+.bib-grupos .chip small { color: var(--muted); font-size: 11px; margin-left: 2px; }
+.chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip.on small { color: rgba(255,255,255,.8); }
+.bib-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; overflow-y: auto; min-height: 0; padding: 2px; }
+.bib-item { display: grid; grid-template-columns: 112px minmax(0,1fr) auto; gap: 10px; align-items: center; text-align: left; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font: inherit; color: var(--text); }
+.bib-item:hover { border-color: var(--brand); background: var(--surface-2); }
+.bib-ill { border-radius: 10px; overflow: hidden; }
+.bib-ill svg { width: 100%; height: auto; display: block; }
+.bib-txt { display: grid; gap: 1px; min-width: 0; }
+.bib-txt b { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.bib-txt small { color: var(--muted); font-size: 12px; }
+.bib-txt .bib-presc { color: var(--brand); font-weight: 600; }
+.bib-add { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--brand); font-weight: 700; }
+@media (max-width: 600px) { .bib-lista { grid-template-columns: 1fr; } .modal.modal-larga { max-height: 92vh; } }
