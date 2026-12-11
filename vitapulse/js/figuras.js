@@ -238,13 +238,17 @@
     'supinoDecl', 'crucifixo', 'crossover', 'flexao', 'mergulho', 'puxada', 'barraFixa', 'remada', 'remadaHalter',
     'remadaSentada', 'pulldownBraco', 'terra', 'hiperextensao', 'desenvolvimento', 'desenvolvimentoBarra', 'elevacao', 'crucifixoInv', 'remadaAlta',
     'encolhimento', 'roscaBarra', 'rosca', 'roscaScott', 'triceps', 'tricepsTesta', 'tricepsFrances', 'escada', 'corrida',
-    'bike', 'eliptico', 'remo', 'pularCorda', 'polichinelo', 'burpee', 'kettlebell', 'mobilidade', 'quadril'
+    'bike', 'eliptico', 'remo', 'pularCorda', 'polichinelo', 'burpee', 'kettlebell', 'mobilidade', 'quadril',
+    'frontal', 'saltoCaixa', 'alongamentoQuad', 'panturrilha', 'prancha', 'pranchaLateral', 'escalador', 'abdominal', 'elevacaoPernas',
+    'bicicleta', 'russo', 'gatoCamelo', 'pallof', 'rodinha', 'superman'
   ]);
-  const img = (chave, q) => `<img src="assets/exercicios/${chave}-${q}.jpg" alt="" loading="lazy" decoding="async">`;
-  function html(chave) { return IMAGENS.has(chave) ? img(chave, 0) : desenhar(POSES[chave] ? chave : 'generico', 1); }
+  const FOTO_IGUAL = { caminhada: 'corrida' };   // usa a foto de outro movimento parecido
+  const foto = k => (IMAGENS.has(k) ? k : FOTO_IGUAL[k]);
+  const img = (chave, q) => `<img src="assets/exercicios/${foto(chave)}-${q}.jpg" alt="" loading="lazy" decoding="async">`;
+  function html(chave) { return foto(chave) ? img(chave, 0) : desenhar(POSES[chave] ? chave : 'generico', 1); }
   // Animação (modal de execução): vai e volta entre as duas posições
   function animar(el, chave) {
-    if (IMAGENS.has(chave)) {
+    if (foto(chave)) {
       el.innerHTML = `<div class="fotos">${img(chave, 0)}${img(chave, 1)}</div>`;
       const f = el.querySelector('.fotos'); let q = 0;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -261,7 +265,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = desenhar(chave, 1); return () => {}; }
     requestAnimationFrame(passo); return () => { vivo = false; };
   }
-  window.FIGURAS = { desenhar, animar, html, poses: Object.keys(POSES), temFoto: k => IMAGENS.has(k) };
+  window.FIGURAS = { desenhar, animar, html, poses: Object.keys(POSES), temFoto: k => !!foto(k) };
   // compatibilidade: EXERCISE_SVGS[chave] devolve a imagem estática
   window.EXERCISE_SVGS = new Proxy({}, { get: (_, k) => (typeof k === 'string' ? html(k) : undefined), has: (_, k) => k in POSES });
 })();
