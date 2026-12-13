@@ -145,7 +145,7 @@ function renderNutricao() {
   const c = $('#card-dieta');
   if (al.dieta) {
     c.hidden = false;
-    c.innerHTML = `<div class="card-head"><h3>🥗 Metas do dia</h3>${al.linked ? `<span class="muted small">definidas por ${esc((state.trainer && state.trainer.name) || 'seu Personal')}</span>` : '<button class="btn btn-sm" data-dieta>Refazer plano</button>'}</div>${htmlMetasDieta(al)}`;
+    c.innerHTML = `<div class="card-head"><h3>🥗 Metas do dia</h3><span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${al.linked ? `<span class="muted small">definidas por ${esc((state.trainer && state.trainer.name) || 'seu Personal')}</span>` : '<button class="btn btn-sm" data-dieta>Refazer plano</button>'}<button class="btn btn-sm btn-primary" data-compras>🛒 Lista de compras</button></span></div>${htmlMetasDieta(al)}`;
   } else if (!al.linked) {
     c.hidden = false;
     c.innerHTML = `<div class="kp-head" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="kango-avatar lg"></span>
@@ -193,12 +193,13 @@ function montarKangoAluno() {
     saudacao: `${saudacaoHora()}, ${al.name.split(' ')[0]}!`,
     subtitulo: `Kango, seu conselheiro · ${hojeExtenso()}`,
     status: estadoAderencia(ad), linha: { rotulo: 'Aderência', pct: ad }, avisos,
-    chips: [...(!al.linked ? [{ ico: '📋', lbl: 'Sugira um programa', q: 'Sugira um programa de treino para mim' }] : []), { ico: '😴', lbl: 'Dormi mal', q: 'Dormi mal hoje, como adapto o treino?' }, { ico: '⏱️', lbl: 'Só tenho 20 min', q: 'Só tenho 20 minutos para treinar hoje' }, { ico: '🍕', lbl: 'Fugi da dieta', q: 'Fugi da dieta no almoço, o que faço?' }],
+    chips: [...(!al.linked ? [{ ico: '📋', lbl: 'Sugira um programa', q: 'Sugira um programa de treino para mim' }] : []), ...(al.nutrition.length ? [{ ico: '🛒', lbl: 'Lista de compras', q: 'Faça a minha lista de compras' }] : []), { ico: '😴', lbl: 'Dormi mal', q: 'Dormi mal hoje, como adapto o treino?' }, { ico: '⏱️', lbl: 'Só tenho 20 min', q: 'Só tenho 20 minutos para treinar hoje' }, { ico: '🍕', lbl: 'Fugi da dieta', q: 'Fugi da dieta no almoço, o que faço?' }],
     inicial: 'Teve algum imprevisto no sono, no treino ou na dieta? Conte-me que eu adapto o plano de hoje, sem culpa.',
     responder: q => {
       const t = q.toLowerCase(); const ws = al.workouts.filter(w => (w.days || []).includes(diaSemana(HOJE)));
       if (/dorm|sono|cansad/.test(t)) return `Com pouco sono, mantenha a técnica e baixe a carga 10–15%. Faça ${ws.length ? esc(ws[0].name) : 'o treino'} com 1 série a menos e priorize dormir cedo hoje.`;
       if (/min|tempo|pressa|rápid/.test(t)) return `Treino expresso: ${ws.slice(0, 2).map(w => esc(w.name)).join(' + ') || 'circuito de corpo inteiro'} em bi-set, 3 séries, 45 s de descanso. Dá ~20 min.`;
+      if (/compra|mercado|supermercado/.test(t)) { setTimeout(() => abrirListaCompras(al), 600); return al.nutrition.length ? 'Abri a sua <b>lista de compras</b> para a semana, separada por secção do mercado. Pode copiar ou mandar pelo WhatsApp.' : 'Primeiro precisamos de um plano alimentar. Abra a aba <b>Nutrição</b> e toque em <b>Montar plano</b>.'; }
       if (/calori|prote[ií]na|quanto (devo )?comer|macro/.test(t)) return al.dieta ? `A sua meta é de cerca de <b>${num(al.dieta.kcal)} kcal</b> e <b>${al.dieta.p} g de proteína</b> por dia, divididas pelas refeições do plano.` : 'Ainda não calculei as suas metas. Abra a aba <b>Nutrição</b> e toque em <b>Montar plano</b>.';
       if (/dieta|comi|pizza|doce|fugi/.test(t)) return 'Sem stress: uma refeição não estraga a semana. Na próxima, foque em proteína magra e vegetais, e beba bastante água.';
       if (/programa|treino pronto|sugir|montar|ficha|plano/.test(t)) {
@@ -305,6 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ob = t.closest('#card-programas [data-obj]'); if (ob) { objetivoProg = ob.dataset.obj; return renderProgramas(); }
     const pg = t.closest('#card-programas [data-programa]'); if (pg) return escolherPrograma(pg.dataset.programa);
     if (t.closest('[data-trocar-programa]')) return abrirTrocaPrograma();
+    if (t.closest('[data-compras]')) return abrirListaCompras(eu());
     if (t.closest('[data-dieta]')) return abrirGeradorDieta(eu(), d => { renderTudo(); montarKangoAluno(); toast(`Plano de ${num(d.tot.kcal)} kcal pronto ✓`); });
     if (t.closest('[data-apagar-ex]')) { const id = t.closest('[data-apagar-ex]').dataset.apagarEx; const al = eu(); const w = al.workouts.find(x => x.id === id); if (w && confirm(`Remover "${w.name}"?`)) { al.workouts = al.workouts.filter(x => x !== w); salvar(); renderTudo(); } return; }
     if (t.closest('[data-desvincular]')) {
