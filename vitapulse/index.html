@@ -138,7 +138,7 @@
     const al = novoAluno(id, f.name.value.trim(), f.goal.value, { heightCm: +f.heightCm.value, goalWeight: +f.goalWeight.value });
     al.measurements.push({ date: HOJE, weight: +f.weight.value });
     Object.assign(state, { mode: 'student', demo: false, me: id, trainer: null, cloud: null, students: { [id]: al } });
-    saveState(state); location.href = 'aluno.html';
+    saveState(state); location.href = 'aluno.html#treino';
   });
   $('#f-personal').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target.elements; const btn = e.target.querySelector('button');
