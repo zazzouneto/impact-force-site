@@ -318,3 +318,19 @@ th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: u
 .bib-txt .bib-presc { color: var(--brand); font-weight: 600; }
 .bib-add { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--brand); font-weight: 700; }
 @media (max-width: 600px) { .bib-lista { grid-template-columns: 1fr; } .modal.modal-larga { max-height: 92vh; } }
+
+/* Programas do Kango */
+.prog-obj { width: 100%; }
+.prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.prog { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--surface); }
+.prog.rec { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 5%, var(--surface)); }
+.prog-top { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; align-items: center; }
+.prog-top b { display: block; font-size: 16px; }
+.prog-top small { color: var(--muted); font-size: 12.5px; }
+.prog-ico { font-size: 26px; }
+.prog p { margin: 0; }
+.prog-sess { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.prog-sess b { color: var(--brand); }
+.prog-ex summary { cursor: pointer; color: var(--brand); font-size: 13.5px; font-weight: 600; }
+.prog-ex ol { margin: 4px 0 8px; padding-left: 20px; font-size: 13.5px; display: grid; gap: 2px; }
+.prog-ex div > b { font-size: 13px; }
