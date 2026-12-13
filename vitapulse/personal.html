@@ -101,11 +101,12 @@
       </form>
     </div>
     <div class="card">
-      <div class="card-head"><h3>Plano de treino</h3><span class="muted small" id="plano-sub"></span></div>
+      <div class="card-head"><h3>Plano de treino</h3><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="muted small" id="plano-sub"></span><button type="button" class="btn btn-sm" id="btn-programas">🦘 Programas prontos</button></span></div>
       <div class="ex-list" id="plano-ex"></div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>Plano alimentar</h3><span class="muted small">o aluno vê e marca no app</span></div>
+      <div class="card-head"><h3>Plano alimentar</h3><button type="button" class="btn btn-sm" id="btn-dieta">🥗 Gerar plano equilibrado</button></div>
+      <div id="p-dieta-metas"></div>
       <ul class="due-list" id="plano-nutri"></ul>
       <form class="form-grid" id="form-nutri">
         <label>Tipo<select name="type"><option>Refeição</option><option>Suplemento</option></select></label>
@@ -182,6 +183,8 @@
 <script src="js/data.js"></script>
 <script src="js/figuras.js"></script>
 <script src="js/exercicios.js"></script>
+<script src="js/programas.js"></script>
+<script src="js/nutricao.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/common.js"></script>
 <script src="js/personal.js"></script>

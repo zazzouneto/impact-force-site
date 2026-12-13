@@ -116,25 +116,6 @@ function renderTreino() {
 
 // ---------- PROGRAMAS DO KANGO (quem treina sozinho) ----------
 let objetivoProg = null;
-const fmtDias = ds => [1, 2, 3, 4, 5, 6, 0].filter(d => ds.includes(d)).map(d => DIAS_SEMANA[d]).join(', ');
-function cartaoPrograma(p, recomendado, atual) {
-  const n = diasPrograma(p).length;
-  return `<div class="prog ${recomendado ? 'rec' : ''}">
-    <div class="prog-top"><span class="prog-ico">${ICONE_OBJ[p.objetivo]}</span><div><b>${esc(p.nome)}</b><small>${esc(p.nivel)} · ${n}x por semana · ~${p.minutos} min</small></div>
-      ${atual ? '<span class="pill ok">em uso</span>' : recomendado ? '<span class="pill ok">🦘 recomendado</span>' : ''}</div>
-    <p class="muted small">${esc(p.desc)}</p>
-    <ul class="prog-sess">${p.sessoes.map(s => `<li><b>${fmtDias(s.dias)}</b> · ${esc(s.nome)} <span class="muted">(${s.ex.length} ex.)</span></li>`).join('')}</ul>
-    <details class="prog-ex"><summary>Ver exercícios</summary>${p.sessoes.map(s => `<div><b>${esc(s.nome)}</b><ol>${s.ex.map(it => { const [nm, se, re] = Array.isArray(it) ? it : [it]; const b = BIBLIOTECA.find(e => e.n === nm) || {}; return `<li>${esc(nm)} <span class="muted">${esc(String(se || b.s))} × ${esc(re || b.r)}</span></li>`; }).join('')}</ol></div>`).join('')}</details>
-    <button class="btn ${atual ? '' : 'btn-primary'}" data-programa="${p.id}">${atual ? 'Recomeçar este programa' : 'Usar este programa'}</button>
-  </div>`;
-}
-function htmlEscolhaProgramas(al) {
-  const obj = objetivoProg || (OBJETIVOS_PROG.includes(al.goal) ? al.goal : 'Hipertrofia');
-  const lista = PROGRAMAS.filter(p => p.objetivo === obj);
-  const rec = lista.find(p => p.nivel === 'Iniciante') || lista[0];
-  return `<div class="seg prog-obj">${OBJETIVOS_PROG.map(o => `<button type="button" data-obj="${esc(o)}" class="${o === obj ? 'on' : ''}">${ICONE_OBJ[o]} ${esc(o)}</button>`).join('')}</div>
-    <div class="prog-grid">${lista.map(p => cartaoPrograma(p, p === rec && !(al.programa && al.programa.id === p.id), al.programa && al.programa.id === p.id)).join('')}</div>`;
-}
 function renderProgramas() {
   const al = eu(); const c = $('#card-programas');
   c.hidden = !!al.linked; if (al.linked) return;
@@ -146,39 +127,11 @@ function renderProgramas() {
   }
   c.innerHTML = `<div class="kp-head" style="grid-template-columns:auto minmax(0,1fr)"><span class="kango-avatar lg"></span>
       <div><h3>${al.workouts.length ? 'Quer um programa pronto?' : 'Vamos começar? Escolha um programa'}</h3><div class="muted small">O Kango montou estes treinos para o seu objetivo. Depois é só ajustar as cargas.</div></div></div>
-    ${htmlEscolhaProgramas(al)}`;
+    ${htmlEscolhaProgramas(al, objetivoProg)}`;
 }
-function escolherPrograma(id) {
-  const p = PROGRAMAS.find(x => x.id === id); const al = eu(); if (!p) return;
-  abrirModal(`<div class="card-head"><h3>${ICONE_OBJ[p.objetivo]} ${esc(p.nome)}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
-    <p class="muted" style="margin:0">${diasPrograma(p).length}x por semana: ${fmtDias(diasPrograma(p))}. Pode mudar os dias e os exercícios depois.</p>
-    <form class="form-grid" id="f-prog">
-      <label>A que horas costuma treinar?<input type="time" name="hora" value="${(al.workouts[0] && al.workouts[0].time) || '18:00'}"></label>
-      ${al.workouts.length ? '<label class="full" style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" name="substituir" checked style="width:auto"> Substituir o treino atual (o histórico fica guardado)</label>' : ''}
-      <div class="form-actions"><button class="btn btn-primary">Começar programa</button></div>
-    </form>`, (m, fechar) => {
-    $('#f-prog', m).addEventListener('submit', e => {
-      e.preventDefault(); const f = e.target.elements;
-      const novos = treinosDoPrograma(p, f.hora.value);
-      al.workouts = f.substituir && !f.substituir.checked ? al.workouts.concat(novos) : novos;
-      al.programa = { id: p.id, nome: p.nome, desde: HOJE };
-      if (OBJETIVOS_PROG.includes(p.objetivo)) al.goal = p.objetivo;
-      objetivoProg = null; salvar(); fechar(); irPara('treino', renderTudo); montarKangoAluno();
-      toast(`Programa “${p.nome}” pronto ✓ Defina as cargas no primeiro treino.`);
-    });
-  });
-}
-function abrirTrocaPrograma() {
-  abrirModal(`<div class="card-head"><h3>🦘 Programas do Kango</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div><div id="troca-prog"></div>`, (m, fechar) => {
-    m.classList.add('modal-larga');
-    const pintar = () => { $('#troca-prog', m).innerHTML = htmlEscolhaProgramas(eu()); };
-    pintar();
-    m.addEventListener('click', e => {
-      const o = e.target.closest('[data-obj]'); if (o) { objetivoProg = o.dataset.obj; pintar(); return; }
-      const b = e.target.closest('[data-programa]'); if (b) { e.stopPropagation(); fechar(); escolherPrograma(b.dataset.programa); }
-    });
-  });
-}
+const depoisPrograma = p => { objetivoProg = null; irPara('treino', renderTudo); montarKangoAluno(); toast(`Programa “${p.nome}” pronto ✓ Defina as cargas no primeiro treino.`); };
+const escolherPrograma = id => abrirConfirmarPrograma(eu(), id, depoisPrograma);
+const abrirTrocaPrograma = () => abrirProgramas(eu(), depoisPrograma);
 
 // ---------- NUTRIÇÃO ----------
 function renderNutricao() {
@@ -189,6 +142,16 @@ function renderNutricao() {
   let p = 0, f = 0; for (let i = 0; i < 7; i++) { const lg = al.log[addDias(HOJE, -i)] || { n: [] }; p += al.nutrition.length; f += lg.n.filter(id => al.nutrition.some(n => n.id === id)).length; }
   $('#n-ader').textContent = (p ? Math.round(f / p * 100) : 0) + '%';
   $('#lista-nutri').innerHTML = plano.map(x => itemLi(x)).join('') || '<li class="vazio" style="display:block">Sem refeições no plano.</li>';
+  const c = $('#card-dieta');
+  if (al.dieta) {
+    c.hidden = false;
+    c.innerHTML = `<div class="card-head"><h3>🥗 Metas do dia</h3>${al.linked ? `<span class="muted small">definidas por ${esc((state.trainer && state.trainer.name) || 'seu Personal')}</span>` : '<button class="btn btn-sm" data-dieta>Refazer plano</button>'}</div>${htmlMetasDieta(al)}`;
+  } else if (!al.linked) {
+    c.hidden = false;
+    c.innerHTML = `<div class="kp-head" style="grid-template-columns:auto minmax(0,1fr) auto"><span class="kango-avatar lg"></span>
+      <div><h3>Monte um plano alimentar equilibrado</h3><div class="muted small">O Kango calcula as suas calorias e proteína para o seu objetivo e sugere as refeições do dia.</div></div>
+      <button class="btn btn-primary" data-dieta>🥗 Montar plano</button></div>`;
+  } else c.hidden = true;
 }
 
 // ---------- RELATÓRIOS ----------
@@ -224,6 +187,7 @@ function montarKangoAluno() {
   else if (hj.sleep < 7) avisos.push({ ico: '😴', txt: `Dormiu ${num(hj.sleep, 1)} h. Reduza a carga em 10–15% hoje.` });
   else if (hj.hrv >= 60) avisos.push({ ico: '💪', txt: `HRV de ${hj.hrv} ms: boa recuperação, dia bom para subir carga.` });
   if (!al.workouts.length) avisos.push({ ico: '🏋️', txt: al.linked ? 'Seu treino ainda não foi prescrito pelo Personal.' : `Preparei programas prontos para <b>${esc(al.goal || 'o seu objetivo')}</b>. Veja na aba <b>Treino</b>.` });
+  else if (!al.linked && !al.dieta) avisos.push({ ico: '🥗', txt: 'Que tal um plano alimentar para o seu objetivo? Monto em 1 minuto na aba <b>Nutrição</b>.' });
   else if (!al.linked && al.workouts.some(w => w.carga && !w.weight)) avisos.push({ ico: '⚖️', txt: 'No primeiro treino, anote a carga de cada exercício com − e +. Assim eu acompanho a sua evolução.' });
   montarKango({
     saudacao: `${saudacaoHora()}, ${al.name.split(' ')[0]}!`,
@@ -235,6 +199,7 @@ function montarKangoAluno() {
       const t = q.toLowerCase(); const ws = al.workouts.filter(w => (w.days || []).includes(diaSemana(HOJE)));
       if (/dorm|sono|cansad/.test(t)) return `Com pouco sono, mantenha a técnica e baixe a carga 10–15%. Faça ${ws.length ? esc(ws[0].name) : 'o treino'} com 1 série a menos e priorize dormir cedo hoje.`;
       if (/min|tempo|pressa|rápid/.test(t)) return `Treino expresso: ${ws.slice(0, 2).map(w => esc(w.name)).join(' + ') || 'circuito de corpo inteiro'} em bi-set, 3 séries, 45 s de descanso. Dá ~20 min.`;
+      if (/calori|prote[ií]na|quanto (devo )?comer|macro/.test(t)) return al.dieta ? `A sua meta é de cerca de <b>${num(al.dieta.kcal)} kcal</b> e <b>${al.dieta.p} g de proteína</b> por dia, divididas pelas refeições do plano.` : 'Ainda não calculei as suas metas. Abra a aba <b>Nutrição</b> e toque em <b>Montar plano</b>.';
       if (/dieta|comi|pizza|doce|fugi/.test(t)) return 'Sem stress: uma refeição não estraga a semana. Na próxima, foque em proteína magra e vegetais, e beba bastante água.';
       if (/programa|treino pronto|sugir|montar|ficha|plano/.test(t)) {
         if (al.linked) return 'Quem monta o seu treino é o seu Personal. Fale com ele pelo WhatsApp se quiser mudar algo.';
@@ -340,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ob = t.closest('#card-programas [data-obj]'); if (ob) { objetivoProg = ob.dataset.obj; return renderProgramas(); }
     const pg = t.closest('#card-programas [data-programa]'); if (pg) return escolherPrograma(pg.dataset.programa);
     if (t.closest('[data-trocar-programa]')) return abrirTrocaPrograma();
+    if (t.closest('[data-dieta]')) return abrirGeradorDieta(eu(), d => { renderTudo(); montarKangoAluno(); toast(`Plano de ${num(d.tot.kcal)} kcal pronto ✓`); });
     if (t.closest('[data-apagar-ex]')) { const id = t.closest('[data-apagar-ex]').dataset.apagarEx; const al = eu(); const w = al.workouts.find(x => x.id === id); if (w && confirm(`Remover "${w.name}"?`)) { al.workouts = al.workouts.filter(x => x !== w); salvar(); renderTudo(); } return; }
     if (t.closest('[data-desvincular]')) {
       if (state.demo) { eu().linked = false; salvar(); return renderTudo(); }

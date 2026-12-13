@@ -92,6 +92,7 @@ function renderPrescrever() {
         <div class="evo muted">${(w.days || []).slice().sort((a, b) => ((a || 7) - (b || 7))).map(d => DIAS_SEMANA[d]).join(' · ') || 'sem dia definido'}</div></div>
       <div class="ex-acoes" style="grid-auto-flow:column"><button class="btn btn-sm" data-editar="${w.id}">✏️ Editar</button><button class="icon-btn" data-apagar="${w.id}" title="Remover" aria-label="Remover">🗑</button></div></div>`).join('')
     || '<div class="vazio">Plano vazio. Adicione o primeiro exercício acima.</div>';
+  $('#p-dieta-metas').innerHTML = al.dieta ? htmlMetasDieta(al) : '';
   $('#plano-nutri').innerHTML = al.nutrition.slice().sort((a, b) => a.time.localeCompare(b.time)).map(n => `<li>
       <div class="due-day"><b>${esc(n.time)}</b><small>${n.type === 'Suplemento' ? 'supl.' : 'refeição'}</small></div>
       <div class="due-tit">${esc(n.title)}<span class="cat">${esc(n.details)}</span></div>
@@ -202,6 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
     toast(`${ex.n}: ajuste carga e dias e adicione ao plano`);
   });
   $('#btn-biblioteca').addEventListener('click', daBiblioteca);
+  $('#btn-programas').addEventListener('click', () => { const al = sel(); if (!al) return toast('Cadastre um aluno primeiro'); abrirProgramas(al, p => { renderTudo(); toast(`${p.nome} aplicado ao plano de ${al.name.split(' ')[0]} ✓`); }, { para: al.name.split(' ')[0] }); });
+  $('#btn-dieta').addEventListener('click', () => { const al = sel(); if (!al) return toast('Cadastre um aluno primeiro'); abrirGeradorDieta(al, d => { renderTudo(); toast(`Plano de ${num(d.tot.kcal)} kcal enviado a ${al.name.split(' ')[0]} ✓`); }, { para: al.name.split(' ')[0] }); });
 
   document.body.addEventListener('click', e => {
     const t = e.target;

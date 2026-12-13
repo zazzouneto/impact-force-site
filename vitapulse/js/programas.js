@@ -125,3 +125,59 @@ function treinosDoPrograma(p, horaInicio) {
   });
   return lista;
 }
+
+// ---------- Interface comum (Aluno e Personal) ----------
+const fmtDias = ds => [1, 2, 3, 4, 5, 6, 0].filter(d => ds.includes(d)).map(d => DIAS_SEMANA[d]).join(', ');
+function cartaoPrograma(p, recomendado, atual) {
+  const n = diasPrograma(p).length;
+  return `<div class="prog ${recomendado ? 'rec' : ''}">
+    <div class="prog-top"><span class="prog-ico">${ICONE_OBJ[p.objetivo]}</span><div><b>${esc(p.nome)}</b><small>${esc(p.nivel)} · ${n}x por semana · ~${p.minutos} min</small></div>
+      ${atual ? '<span class="pill ok">em uso</span>' : recomendado ? '<span class="pill ok">🦘 recomendado</span>' : ''}</div>
+    <p class="muted small">${esc(p.desc)}</p>
+    <ul class="prog-sess">${p.sessoes.map(s => `<li><b>${fmtDias(s.dias)}</b> · ${esc(s.nome)} <span class="muted">(${s.ex.length} ex.)</span></li>`).join('')}</ul>
+    <details class="prog-ex"><summary>Ver exercícios</summary>${p.sessoes.map(s => `<div><b>${esc(s.nome)}</b><ol>${s.ex.map(it => { const [nm, se, re] = Array.isArray(it) ? it : [it]; const b = BIBLIOTECA.find(e => e.n === nm) || {}; return `<li>${esc(nm)} <span class="muted">${esc(String(se || b.s))} × ${esc(re || b.r)}</span></li>`; }).join('')}</ol></div>`).join('')}</details>
+    <button type="button" class="btn ${atual ? '' : 'btn-primary'}" data-programa="${p.id}">${atual ? 'Recomeçar este programa' : 'Usar este programa'}</button>
+  </div>`;
+}
+function htmlEscolhaProgramas(al, objetivo) {
+  const obj = objetivo || (OBJETIVOS_PROG.includes(al.goal) ? al.goal : 'Hipertrofia');
+  const lista = PROGRAMAS.filter(p => p.objetivo === obj);
+  const rec = lista.find(p => p.nivel === 'Iniciante') || lista[0];
+  const atual = id => !!(al.programa && al.programa.id === id && al.workouts.length);
+  return `<div class="seg prog-obj">${OBJETIVOS_PROG.map(o => `<button type="button" data-obj="${esc(o)}" class="${o === obj ? 'on' : ''}">${ICONE_OBJ[o]} ${esc(o)}</button>`).join('')}</div>
+    <div class="prog-grid">${lista.map(p => cartaoPrograma(p, p === rec && !atual(p.id), atual(p.id))).join('')}</div>`;
+}
+// Confirmação: hora do treino e substituir/somar ao plano atual
+function abrirConfirmarPrograma(al, id, depois, opc = {}) {
+  const p = PROGRAMAS.find(x => x.id === id); if (!p) return;
+  abrirModal(`<div class="card-head"><h3>${ICONE_OBJ[p.objetivo]} ${esc(p.nome)}${opc.para ? ` · ${esc(opc.para)}` : ''}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <p class="muted" style="margin:0">${diasPrograma(p).length}x por semana: ${fmtDias(diasPrograma(p))}. Dias, exercícios e cargas podem ser ajustados depois.</p>
+    <form class="form-grid" id="f-prog">
+      <label>${opc.para ? 'Horário do treino' : 'A que horas costuma treinar?'}<input type="time" name="hora" value="${(al.workouts[0] && al.workouts[0].time) || '18:00'}"></label>
+      ${al.workouts.length ? '<label class="full" style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" name="substituir" checked style="width:auto"> Substituir o treino atual (o histórico fica guardado)</label>' : ''}
+      <div class="form-actions"><button class="btn btn-primary">${opc.para ? 'Aplicar ao plano' : 'Começar programa'}</button></div>
+    </form>`, (m, fechar) => {
+    $('#f-prog', m).addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target.elements;
+      const novos = treinosDoPrograma(p, f.hora.value);
+      al.workouts = f.substituir && !f.substituir.checked ? al.workouts.concat(novos) : novos;
+      al.programa = { id: p.id, nome: p.nome, desde: HOJE };
+      if (!opc.para && OBJETIVOS_PROG.includes(p.objetivo)) al.goal = p.objetivo;
+      salvar(); fechar(); depois(p);
+    });
+  });
+}
+// Janela com todos os programas
+function abrirProgramas(al, depois, opc = {}) {
+  let obj = null;
+  abrirModal(`<div class="card-head"><h3>🦘 Programas do Kango${opc.para ? ` para ${esc(opc.para)}` : ''}</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    ${opc.para ? '<p class="muted small" style="margin:0">Use como ponto de partida e ajuste exercícios, dias e cargas para o aluno.</p>' : ''}<div id="troca-prog"></div>`, (m, fechar) => {
+    m.classList.add('modal-larga');
+    const pintar = () => { $('#troca-prog', m).innerHTML = htmlEscolhaProgramas(al, obj); };
+    pintar();
+    m.addEventListener('click', e => {
+      const o = e.target.closest('[data-obj]'); if (o) { obj = o.dataset.obj; pintar(); return; }
+      const b = e.target.closest('[data-programa]'); if (b) { e.stopPropagation(); fechar(); abrirConfirmarPrograma(al, b.dataset.programa, depois, opc); }
+    });
+  });
+}

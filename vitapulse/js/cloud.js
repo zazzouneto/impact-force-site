@@ -23,7 +23,7 @@ const FB_V = '11.0.2';
 const LAST_KEY = 'vitapulse_cloud_last';
 const LINK_DIAS = 7;
 const TRAINER_SID = '__trainer__';
-const CAMPOS_ALUNO = ['name', 'goal', 'heightCm', 'goalWeight', 'since', 'workouts', 'nutrition', 'measurements', 'log', 'watch', 'smartwatch'];
+const CAMPOS_ALUNO = ['name', 'goal', 'heightCm', 'goalWeight', 'since', 'workouts', 'nutrition', 'measurements', 'log', 'watch', 'smartwatch', 'programa', 'dieta', 'sexo', 'idade'];
 const CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 const cloudConfigurada = () => !!window.__VP_FB || !!(FB_CONFIG.apiKey && FB_CONFIG.projectId && FB_CONFIG.appId);
