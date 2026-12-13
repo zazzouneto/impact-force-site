@@ -204,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('#btn-biblioteca').addEventListener('click', daBiblioteca);
   $('#btn-programas').addEventListener('click', () => { const al = sel(); if (!al) return toast('Cadastre um aluno primeiro'); abrirProgramas(al, p => { renderTudo(); toast(`${p.nome} aplicado ao plano de ${al.name.split(' ')[0]} ✓`); }, { para: al.name.split(' ')[0] }); });
+  $('#btn-compras').addEventListener('click', () => { const al = sel(); if (al) abrirListaCompras(al); });
   $('#btn-dieta').addEventListener('click', () => { const al = sel(); if (!al) return toast('Cadastre um aluno primeiro'); abrirGeradorDieta(al, d => { renderTudo(); toast(`Plano de ${num(d.tot.kcal)} kcal enviado a ${al.name.split(' ')[0]} ✓`); }, { para: al.name.split(' ')[0] }); });
 
   document.body.addEventListener('click', e => {

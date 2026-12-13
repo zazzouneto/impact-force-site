@@ -204,7 +204,8 @@ function abrirGeradorDieta(al, depois, opc = {}) {
       $('#d-usar', m).onclick = () => {
         const sup = $('#d-sup', m).checked ? al.nutrition.filter(n => n.type === 'Suplemento') : [];
         al.nutrition = refeicoesParaPlano(ultima).concat(sup).sort((a, b) => a.time.localeCompare(b.time));
-        al.dieta = { kcal: ultima.tot.kcal, p: ultima.tot.p, c: ultima.tot.c, g: ultima.tot.g, metaKcal: ultima.metas.kcal, metaP: ultima.metas.p, desde: HOJE, dados };
+        al.dieta = { kcal: ultima.tot.kcal, p: ultima.tot.p, c: ultima.tot.c, g: ultima.tot.g, metaKcal: ultima.metas.kcal, metaP: ultima.metas.p, desde: HOJE, dados,
+          refeicoes: ultima.refeicoes.map(r => ({ hora: r.hora, titulo: r.titulo, itens: r.itens.map(([k, q]) => [k, q]) })) };
         al.sexo = dados.sexo; al.idade = dados.idade; if (!al.heightCm) al.heightCm = dados.altura;
         salvar(); fechar(); depois(ultima);
       };
@@ -220,4 +221,141 @@ function abrirGeradorDieta(al, depois, opc = {}) {
 function htmlMetasDieta(al) {
   const d = al.dieta; if (!d) return '';
   return `<div class="dieta-metas"><div><span>Calorias</span><b>${num(d.kcal)}</b><small>kcal por dia</small></div><div><span>Proteína</span><b>${d.p} g</b><small>por dia</small></div><div><span>Carboidratos</span><b>${d.c} g</b><small>por dia</small></div><div><span>Gorduras</span><b>${d.g} g</b><small>por dia</small></div></div>`;
+}
+
+// ---------- Lista de compras ----------
+// [nome na lista, secção do mercado, tipo ('g' peso, 'ml' volume, 'un' unidades), fator cozido→cru, embalagem [tamanho, nome]]
+const COMPRA = {
+  ovo: ['Ovos', 'Ovos e laticínios', 'un', 1, [12, 'dúzia']],
+  claras: ['Ovos (para as claras)', 'Ovos e laticínios', 'un', 1, [12, 'dúzia']],
+  iogurteGrego: ['Iogurte grego natural magro', 'Ovos e laticínios', 'g', 1, [500, 'pote de 500 g']],
+  iogurte: ['Iogurte natural', 'Ovos e laticínios', 'g', 1, [125, 'iogurte de 125 g']],
+  leite: ['Leite semidesnatado', 'Ovos e laticínios', 'ml', 1, [1000, 'litro']],
+  queijo: ['Queijo fresco', 'Ovos e laticínios', 'g', 1, [250, 'embalagem de 250 g']],
+  frango: ['Peito de frango', 'Carnes, peixes e tofu', 'g', 1.33],
+  carne: ['Carne magra (patinho)', 'Carnes, peixes e tofu', 'g', 1.35],
+  peixe: ['Peixe branco (pescada, bacalhau fresco…)', 'Carnes, peixes e tofu', 'g', 1.25],
+  salmao: ['Salmão', 'Carnes, peixes e tofu', 'g', 1.2],
+  tofu: ['Tofu', 'Carnes, peixes e tofu', 'g', 1, [200, 'bloco de 200 g']],
+  atum: ['Atum ao natural (lata)', 'Mercearia', 'g', 1, [80, 'lata (80 g escorrido)']],
+  arroz: ['Arroz (cru)', 'Mercearia', 'g', 0.4, [1000, 'pacote de 1 kg']],
+  arrozInt: ['Arroz integral (cru)', 'Mercearia', 'g', 0.4, [1000, 'pacote de 1 kg']],
+  massa: ['Massa integral (crua)', 'Mercearia', 'g', 0.45, [500, 'pacote de 500 g']],
+  feijao: ['Feijão seco', 'Mercearia', 'g', 0.4, [500, 'pacote de 500 g']],
+  grao: ['Grão-de-bico seco', 'Mercearia', 'g', 0.4, [500, 'pacote de 500 g']],
+  lentilha: ['Lentilhas secas', 'Mercearia', 'g', 0.4, [500, 'pacote de 500 g']],
+  aveia: ['Aveia em flocos', 'Mercearia', 'g', 1, [500, 'pacote de 500 g']],
+  pao: ['Pão integral de forma', 'Mercearia', 'un', 1, [18, 'pacote (≈18 fatias)']],
+  azeite: ['Azeite', 'Mercearia', 'ml', 1, [750, 'garrafa de 750 ml']],
+  castanhas: ['Frutos secos (amêndoas, nozes)', 'Mercearia', 'g', 1, [200, 'pacote de 200 g']],
+  amendoim: ['Pasta de amendoim', 'Mercearia', 'g', 1, [350, 'frasco de 350 g']],
+  whey: ['Whey protein', 'Suplementos', 'un', 1, [33, 'embalagem de 1 kg (≈33 doses)']],
+  banana: ['Bananas', 'Frutas', 'un', 1],
+  fruta: ['Fruta da época (maçã, pera, laranja)', 'Frutas', 'un', 1],
+  frutosVermelhos: ['Frutos vermelhos congelados', 'Frutas', 'g', 1, [300, 'saco de 300 g']],
+  abacate: ['Abacate', 'Frutas', 'g', 1.35, [200, 'abacate médio']],
+  batataDoce: ['Batata-doce', 'Legumes e verduras', 'g', 1.1],
+  batata: ['Batatas', 'Legumes e verduras', 'g', 1.1],
+  legumes: ['Legumes e salada variados (brócolos, cenoura, alface, tomate…)', 'Legumes e verduras', 'g', 1.1]
+};
+const SECOES = ['Carnes, peixes e tofu', 'Ovos e laticínios', 'Frutas', 'Legumes e verduras', 'Mercearia', 'Suplementos', 'Outros'];
+const ICONE_SECAO = { 'Carnes, peixes e tofu': '🥩', 'Ovos e laticínios': '🥚', 'Frutas': '🍎', 'Legumes e verduras': '🥦', 'Mercearia': '🛒', 'Suplementos': '💊', 'Outros': '📝' };
+// Palavras para reconhecer alimentos em planos escritos à mão
+const PALAVRAS = [['batata-doce', 'batataDoce'], ['batata doce', 'batataDoce'], ['arroz integral', 'arrozInt'], ['iogurte grego', 'iogurteGrego'], ['frutos vermelhos', 'frutosVermelhos'], ['pasta de amendoim', 'amendoim'],
+  ['grão', 'grao'], ['grao', 'grao'], ['frango', 'frango'], ['patinho', 'carne'], ['carne', 'carne'], ['bife', 'carne'], ['salmão', 'salmao'], ['salmao', 'salmao'], ['atum', 'atum'], ['peixe', 'peixe'], ['pescada', 'peixe'], ['tofu', 'tofu'],
+  ['clara', 'claras'], ['omelete', 'ovo'], ['ovo', 'ovo'], ['pão', 'pao'], ['pao', 'pao'], ['panqueca de aveia', 'aveia'], ['aveia', 'aveia'], ['banana', 'banana'], ['maçã', 'fruta'], ['pera', 'fruta'], ['laranja', 'fruta'], ['fruta', 'fruta'],
+  ['iogurte', 'iogurte'], ['leite', 'leite'], ['queijo', 'queijo'], ['whey', 'whey'], ['feijão', 'feijao'], ['feijao', 'feijao'], ['lentilha', 'lentilha'], ['massa', 'massa'], ['macarrão', 'massa'], ['arroz', 'arroz'], ['batata', 'batata'],
+  ['legume', 'legumes'], ['salada', 'legumes'], ['brócol', 'legumes'], ['quinoa', null], ['azeite', 'azeite'], ['abacate', 'abacate'], ['amêndoa', 'castanhas'], ['noz', 'castanhas'], ['castanha', 'castanhas'], ['amendoim', 'amendoim']];
+// Porção típica quando o texto não diz a quantidade
+const PORCAO = { frango: 150, carne: 150, peixe: 160, salmao: 130, atum: 80, tofu: 150, ovo: 2, claras: 3, pao: 2, aveia: 40, banana: 1, fruta: 1, iogurte: 170, iogurteGrego: 170, leite: 200, queijo: 40, whey: 1,
+  feijao: 80, grao: 80, lentilha: 80, massa: 120, arroz: 120, arrozInt: 120, batata: 150, batataDoce: 150, legumes: 150, azeite: 1, abacate: 50, castanhas: 20, amendoim: 1, frutosVermelhos: 80 };
+
+// Lê "150 g de frango · 2 ovos · arroz" e devolve [[chave, quantidade], …] e o que não reconheceu
+function lerRefeicao(texto) {
+  const itens = [], outros = [];
+  String(texto || '').replace(/\(≈[^)]*\)/g, '').split(/·|,|\+|;|\be\b(?=\s)/i).map(x => x.trim()).filter(Boolean).forEach(seg => {
+    const t = seg.toLowerCase();
+    const hit = PALAVRAS.find(([p]) => t.includes(p));
+    if (!hit) { if (!/café|chá|água|canela|a gosto|sem açúcar/.test(t)) outros.push(seg); return; }
+    const k = hit[1]; if (!k) { outros.push(seg); return; }
+    const m = t.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l\b)?/); let q = PORCAO[k] || 1;
+    if (m) {
+      const n = parseFloat(m[1].replace(',', '.')); const u = m[2];
+      const a = ALIMENTOS[k];
+      if (a[1] === 'un') q = u === 'g' ? n / a[2] : n;                 // "2 ovos" ou "100 g de pão"
+      else q = u === 'kg' || u === 'l' ? n * 1000 : n;
+    }
+    itens.push([k, q]);
+  });
+  return { itens, outros };
+}
+function itensDoPlano(al) {
+  const d = al.dieta;
+  if (d && d.refeicoes && d.refeicoes.length) return { itens: d.refeicoes.flatMap(r => r.itens), outros: [], sup: al.nutrition.filter(n => n.type === 'Suplemento') };
+  const ref = al.nutrition.filter(n => n.type !== 'Suplemento').map(n => lerRefeicao(n.details || n.title));
+  return { itens: ref.flatMap(r => r.itens), outros: ref.flatMap(r => r.outros), sup: al.nutrition.filter(n => n.type === 'Suplemento') };
+}
+const fmtPeso = g => (g >= 1000 ? `${num(g / 1000, g % 1000 ? 1 : 0)} kg` : `${Math.round(g / 10) * 10} g`);
+const fmtVol = ml => (ml >= 1000 ? `${num(ml / 1000, ml % 1000 ? 1 : 0)} L` : `${Math.round(ml / 10) * 10} ml`);
+function listaDeCompras(al, dias) {
+  const { itens, outros, sup } = itensDoPlano(al);
+  const soma = {};
+  itens.forEach(([k, q]) => { if (COMPRA[k]) soma[k] = (soma[k] || 0) + q * dias; });
+  const linhas = Object.entries(soma).map(([k, q]) => {
+    const [nome, secao, tipo, fator, emb] = COMPRA[k]; const a = ALIMENTOS[k];
+    let qtd, extra = '';
+    if (tipo === 'un') { const n = Math.ceil(q - 0.01); qtd = k === 'whey' ? `${n} doses` : k === 'pao' ? `${n} fatias` : `${n}`; if (emb) { const e = Math.ceil(n / emb[0]); extra = k === 'ovo' || k === 'claras' ? `${num(n / 12, n % 12 ? 1 : 0)} dúzia${n > 12 ? 's' : ''}` : `${e} × ${emb[1]}`; } }
+    else {
+      let base = a[1] === 'un' ? q * a[2] : q;                              // colheres de azeite → ml / g
+      base *= fator;
+      qtd = tipo === 'ml' ? fmtVol(base) : fmtPeso(base);
+      if (k === 'abacate') extra = `≈ ${Math.max(1, Math.ceil(base / 200))} abacate${base > 200 ? 's' : ''}`;
+      else if (emb) { const e = Math.max(1, Math.ceil(base / emb[0])); extra = `${e} × ${emb[1]}`; }
+      if (fator !== 1 && fator < 1) extra = (extra ? extra + ' · ' : '') + 'peso cru/seco';
+      if (fator > 1 && k !== 'abacate') extra = (extra ? extra + ' · ' : '') + 'peso cru';
+    }
+    return { id: k, nome, secao, qtd, extra };
+  });
+  sup.forEach(s => linhas.push({ id: 'sup-' + s.title, nome: s.title, secao: 'Suplementos', qtd: `${dias} doses`, extra: s.details || '' }));
+  [...new Set(outros)].forEach(o => linhas.push({ id: 'o-' + o, nome: o, secao: 'Outros', qtd: '', extra: 'conforme o plano' }));
+  return SECOES.map(sec => ({ sec, linhas: linhas.filter(l => l.secao === sec).sort((a, b) => a.nome.localeCompare(b.nome)) })).filter(g => g.linhas.length);
+}
+function textoLista(al, dias, grupos, marcados) {
+  return `🛒 Lista de compras VitaPulse · ${al.name.split(' ')[0]} · ${dias} dias\n` + grupos.map(g => `\n${ICONE_SECAO[g.sec]} ${g.sec}\n` + g.linhas.map(l => `${marcados[l.id] ? '☑' : '☐'} ${l.nome}${l.qtd ? ' — ' + l.qtd : ''}${l.extra ? ' (' + l.extra + ')' : ''}`).join('\n')).join('\n');
+}
+function abrirListaCompras(al) {
+  if (!al.nutrition.length) return toast('Ainda não há plano alimentar para gerar a lista.');
+  const chave = 'vitapulse_compras_' + al.id;
+  let marcados = {}; try { marcados = JSON.parse(localStorage.getItem(chave) || '{}'); } catch (e) {}
+  let dias = 7;
+  abrirModal(`<div class="card-head"><h3>🛒 Lista de compras</h3><button class="icon-btn" data-x aria-label="Fechar">✕</button></div>
+    <div class="card-head"><div class="seg" id="lc-dias">${[3, 7, 14].map(d => `<button type="button" data-d="${d}" class="${d === dias ? 'on' : ''}">${d} dias</button>`).join('')}</div>
+      <span class="muted small">para o plano de ${esc(al.name.split(' ')[0])}</span></div>
+    <div id="lc-lista" class="lc"></div>
+    <p class="muted small" style="margin:0">Quantidades já em peso cru (arroz, massa e leguminosas secas; carnes e peixes antes de cozinhar). Ajuste à sua despensa.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <button type="button" class="btn btn-sm" id="lc-limpar">↺ Desmarcar tudo</button>
+      <button type="button" class="btn btn-sm" id="lc-copiar">📋 Copiar</button>
+      <a class="btn btn-sm" id="lc-whats" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button type="button" class="btn btn-sm btn-primary" id="lc-print">🖨️ Imprimir</button></div>`, m => {
+    m.classList.add('modal-larga');
+    let grupos = [];
+    const guardar = () => { try { localStorage.setItem(chave, JSON.stringify(marcados)); } catch (e) {} };
+    const pintar = () => {
+      grupos = listaDeCompras(al, dias);
+      $('#lc-lista', m).innerHTML = grupos.map(g => `<div class="lc-sec"><h4>${ICONE_SECAO[g.sec]} ${esc(g.sec)}</h4>${g.linhas.map(l => `<label class="lc-item ${marcados[l.id] ? 'ok' : ''}"><input type="checkbox" data-id="${esc(l.id)}" ${marcados[l.id] ? 'checked' : ''}><span class="lc-nome">${esc(l.nome)}${l.extra ? `<small>${esc(l.extra)}</small>` : ''}</span><b>${esc(l.qtd)}</b></label>`).join('')}</div>`).join('') || '<div class="vazio">Não encontrei alimentos no plano.</div>';
+      $('#lc-whats', m).href = 'https://wa.me/?text=' + encodeURIComponent(textoLista(al, dias, grupos, marcados));
+    };
+    pintar();
+    $('#lc-dias', m).addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; dias = +b.dataset.d; $$('#lc-dias button', m).forEach(x => x.classList.toggle('on', x === b)); pintar(); });
+    $('#lc-lista', m).addEventListener('change', e => { const c = e.target.closest('[data-id]'); if (!c) return; marcados[c.dataset.id] = c.checked; if (!c.checked) delete marcados[c.dataset.id]; guardar(); c.closest('.lc-item').classList.toggle('ok', c.checked); $('#lc-whats', m).href = 'https://wa.me/?text=' + encodeURIComponent(textoLista(al, dias, grupos, marcados)); });
+    $('#lc-limpar', m).onclick = () => { marcados = {}; guardar(); pintar(); };
+    $('#lc-copiar', m).onclick = () => { const t = textoLista(al, dias, grupos, marcados); navigator.clipboard?.writeText(t).then(() => toast('Lista copiada ✓'), () => toast('Não consegui copiar')); };
+    $('#lc-print', m).onclick = () => {
+      const w = window.open('', '_blank'); if (!w) return toast('Permita janelas pop-up para imprimir.');
+      w.document.write(`<!doctype html><meta charset="utf-8"><title>Lista de compras</title><style>body{font-family:system-ui,sans-serif;padding:24px;max-width:720px;margin:auto}h1{font-size:20px}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}li{list-style:none;padding:3px 0}small{color:#666}</style>
+        <h1>🛒 Lista de compras · ${esc(al.name)} · ${dias} dias</h1>${grupos.map(g => `<h2>${ICONE_SECAO[g.sec]} ${esc(g.sec)}</h2><ul style="padding:0">${g.linhas.map(l => `<li>☐ ${esc(l.nome)}${l.qtd ? ' — <b>' + esc(l.qtd) + '</b>' : ''} ${l.extra ? '<small>(' + esc(l.extra) + ')</small>' : ''}</li>`).join('')}</ul>`).join('')}<p><small>Gerada pelo Kango · VitaPulse</small></p>`);
+      w.document.close(); w.focus(); w.print();
+    };
+  });
 }
