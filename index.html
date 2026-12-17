@@ -491,6 +491,17 @@
     .produto-polvo img { width: 64px; height: 64px; flex: none; border-radius: 50%; }
     .produto-polvo p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
     .produto-polvo b { color: #6a24b8; }
+    .produto.lusoseg .produto-marca img { border-radius: 12px; }
+    .produto.lusoseg .produto-marca strong { color: #232B54; }
+    .produto.lusoseg .produto-marca span { color: #3B5199; }
+    .produto.lusoseg .produto-tel { background: #232B54; }
+    .produto.lusoseg .produto-tel::before { background: #232B54; }
+    .produto.lusoseg .produto-tel img { border-top-color: #F3F5F9; background: #F3F5F9; }
+    .produto.lusoseg .produto-lista li::before { background: #3B5199; box-shadow: 0 0 0 4px rgba(59, 81, 153, .2); }
+    .produto-linco { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #EEF2FA; border: 1px solid #c9d3ec; }
+    .produto-linco img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #3B5199; }
+    .produto-linco p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
+    .produto-linco b { color: #232B54; }
     @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
   </style>
 </head>
@@ -732,6 +743,29 @@
         <div class="produto-video horizontal">
           <video src="assets/habitu-video.mp4" poster="assets/habitu-video.jpg" controls playsinline preload="none" width="960" height="540" aria-label="Vídeo: o polvo do Habitu cumpre as missões e ganha o prémio"></video>
         </div>
+      </article>
+      <article class="produto lusoseg reveal">
+        <div>
+          <div class="produto-marca"><img src="assets/lusoseg-icon.svg" alt="" width="46" height="46"><strong style="font-weight:inherit">Luso<span>seg</span></strong></div>
+          <h3>O CRM da tua mediadora de seguros, no computador e no telemóvel.</h3>
+          <p>Clientes, apólices, leads, lembretes, folhas de ponto e sinistros num só sítio, em vez de folhas de Excel dispersas. A Direção vê toda a carteira e cada promotor vê só o que é seu.</p>
+          <ul class="produto-lista">
+            <li>Visão geral com carteira e pipeline em €</li>
+            <li>Clientes e apólices com busca por NIF ou matrícula</li>
+            <li>Leads em quadro com funil de vendas</li>
+            <li>Lembretes com atalho para o WhatsApp</li>
+            <li>Folha de ponto mensal com progresso</li>
+            <li>Sinistros com aviso de 3 em 3 dias</li>
+            <li>Direção e até 30 promotores</li>
+            <li>Instala-se como app no telemóvel</li>
+          </ul>
+          <div class="produto-linco"><img src="assets/lusoseg-linco.webp" alt="Linco, o lince-ibérico assistente do Lusoseg" width="64" height="64"><p><strong>Linco, o assistente:</strong> “Tens <b>2 sinistros há 3 dias sem novidades</b>. Liga à seguradora.”</p></div>
+          <div class="tags"><span class="tag">Mediadoras de seguros</span><span class="tag">Direção & promotores</span><span class="tag">CRM</span></div>
+          <div class="produto-cta">
+            <a href="https://zazzouneto.github.io/Lusoseg/" target="_blank" rel="noopener" class="btn btn-ghost">Experimentar a demo <span class="arrow">↗</span></a>
+          </div>
+        </div>
+        <div class="produto-tel"><img src="assets/lusoseg-visao-geral.jpg" alt="Visão geral do Lusoseg no telemóvel, com carteira, pipeline e lembretes do dia" loading="lazy"></div>
       </article>
     </div>
   </section>
