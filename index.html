@@ -111,6 +111,9 @@
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
     .hero-proof { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 2.2rem; font-size: 0.88rem; color: var(--muted); }
     .hero-proof strong { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--ink); }
+    .hero-proof .proof-link { color: inherit; text-decoration: none; border-bottom: 1px dashed transparent; }
+    .hero-proof .proof-link:hover { color: var(--accent); }
+    .hero-proof .proof-link:hover strong { color: var(--accent); }
 
     /* Before / after card */
     .evo-card {
@@ -428,73 +431,44 @@
       .form { padding: 1.4rem; }
       .phone { width: 34%; right: -0.4rem; border-width: 4px; border-radius: 16px; }
     }
-    /* ===== Produtos (Zazzou's Finance) ===== */
-    .produto { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: clamp(1.8rem, 4vw, 3.2rem); }
-    .produto-marca { display: flex; align-items: center; gap: .75rem; font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--navy); margin-bottom: 1rem; }
-    .produto-marca img { width: 46px; height: 46px; }
-    .produto-marca span { color: #6a12c4; }
-    .produto h3 { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; color: var(--navy); margin: 0 0 .8rem; }
-    .produto > div > p { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.4rem; }
-    .produto-lista { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1.4rem; }
-    .produto-lista li { position: relative; padding-left: 1.6rem; color: var(--text); font-size: .98rem; }
-    .produto-lista li::before { content: ""; position: absolute; left: 0; top: .35em; width: .8rem; height: .8rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .produto .tags { margin: 0 0 1.6rem; padding: 0; }
-    .produto-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-    .produto-preco { font-family: var(--display); font-size: 2.2rem; font-weight: 700; color: var(--navy); line-height: 1; margin-right: .4rem; }
-    .produto-preco small { display: block; font-family: var(--body); font-size: .78rem; font-weight: 500; color: var(--muted); margin-top: .3rem; }
-    .produto-tel { position: relative; width: 270px; margin: 0 auto; padding: 11px; border-radius: 44px; background: #15101c; box-shadow: 0 36px 70px -24px rgba(5, 38, 74, .5); }
-    .produto-tel::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; border-radius: 20px; background: #15101c; }
-    .produto-tel img { display: block; box-sizing: content-box; width: 100%; border-top: 30px solid #f5f3f8; border-radius: 33px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; background: #f5f3f8; }
-    .produto-zuli { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #fff4f3; border: 1px solid #f5c9c6; }
-    .produto-zuli img { width: 64px; height: 64px; flex: none; }
-    .produto-zuli p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
-    .produto-zuli b { color: #c2312f; }
-    /* VitaPulse (em breve) */
-    .produto + .produto { margin-top: 2rem; }
-    .produto.vita .produto-marca img { border-radius: 12px; object-fit: cover; }
-    .produto.vita .produto-marca span { color: #10b981; }
-    .produto.vita .produto-tel { background: #0f172a; }
-    .produto.vita .produto-tel::before { background: #0f172a; }
-    .produto.vita .produto-tel img { border-top-color: #f1f5f9; background: #f1f5f9; }
-    .produto.vita .produto-lista li::before { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .18); }
-    .produto-kango { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #ecfdf5; border: 1px solid #a7f3d0; }
-    .produto-kango img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #10b981; }
-    .produto-kango p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
-    .produto-kango b { color: #047857; }
-    .em-breve { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .55rem 1.3rem; line-height: 1.3; border-radius: 999px; background: #ecfdf5; border: 2px dashed #10b981; color: #047857; font-weight: 700; font-size: 1rem; cursor: default; }
-    .em-breve::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, .25); }
-    /* Vídeos dos mascotes */
-    .produto-video { grid-column: 1 / -1; display: flex; justify-content: center; padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 22px; background: #f6f2fc; border: 1px solid #e4d8f6; }
-    .produto.vita .produto-video { background: #ecfdf5; border-color: #a7f3d0; }
-    .produto.habitu .produto-video { background: #f5f0fc; border-color: #e2d3f6; }
-    .produto-video video { display: block; height: auto; object-fit: cover; border-radius: 18px; background: #0f172a; box-shadow: 0 22px 44px -22px rgba(5, 38, 74, .55); }
-    .produto-video.vertical video { width: min(300px, 100%); aspect-ratio: 478 / 850; }
-    .produto-video.horizontal video { width: min(760px, 100%); aspect-ratio: 848 / 478; }
-    /* Habitu (em breve) */
-    .produto.habitu .produto-marca img { border-radius: 50%; }
-    .produto.habitu .produto-marca span { color: #8a3ad6; }
-    .produto.habitu .produto-tel { background: #221636; }
-    .produto.habitu .produto-tel::before { background: #221636; }
-    .produto.habitu .produto-tel img { border-top-color: #fefdff; background: #fefdff; }
-    .produto.habitu .em-breve { background: #f5f0fc; border-color: #8a3ad6; color: #6a24b8; }
-    .produto.habitu .em-breve::before { background: #8a3ad6; box-shadow: 0 0 0 4px rgba(138, 58, 214, .22); }
-    .produto.habitu .produto-lista li::before { background: #f5b400; box-shadow: 0 0 0 4px rgba(245, 180, 0, .22); }
-    .produto-polvo { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #fffbeb; border: 1px solid #fde68a; }
-    .produto-polvo img { width: 64px; height: 64px; flex: none; border-radius: 50%; }
-    .produto-polvo p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
-    .produto-polvo b { color: #6a24b8; }
-    .produto.lusoseg .produto-marca img { border-radius: 12px; }
-    .produto.lusoseg .produto-marca strong { color: #232B54; }
-    .produto.lusoseg .produto-marca span { color: #3B5199; }
-    .produto.lusoseg .produto-tel { background: #232B54; }
-    .produto.lusoseg .produto-tel::before { background: #232B54; }
-    .produto.lusoseg .produto-tel img { border-top-color: #F3F5F9; background: #F3F5F9; }
-    .produto.lusoseg .produto-lista li::before { background: #3B5199; box-shadow: 0 0 0 4px rgba(59, 81, 153, .2); }
-    .produto-linco { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.5rem; padding: .9rem 1.1rem; border-radius: 16px; background: #EEF2FA; border: 1px solid #c9d3ec; }
-    .produto-linco img { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #3B5199; }
-    .produto-linco p { margin: 0; color: var(--text); font-size: .97rem; line-height: 1.45; }
-    .produto-linco b { color: #232B54; }
-    @media (max-width: 860px) { .produto { grid-template-columns: 1fr; gap: 2.2rem; } .produto-lista { grid-template-columns: 1fr; } .produto-tel { width: 230px; } }
+    /* ===== Produtos: vitrine compacta ===== */
+    #produtos { padding-top: clamp(3rem, 6vw, 4.5rem); }
+    .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .pcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--pc); border-radius: calc(var(--radius) + 4px); overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+    .pcard:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(5, 38, 74, .45); }
+    .pcard-shot { position: relative; height: 170px; overflow: hidden; background: var(--pc-soft); display: flex; justify-content: center; padding-top: 1.1rem; }
+    .pcard-shot img { width: 62%; height: auto; align-self: flex-start; border: 6px solid var(--pc-dark); border-bottom: 0; border-radius: 22px 22px 0 0; box-shadow: 0 16px 30px -18px rgba(5, 38, 74, .6); }
+    .pcard-body { display: flex; flex-direction: column; flex: 1; padding: 1.2rem 1.2rem 1.3rem; }
+    .pcard-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .8rem; }
+    .pcard-marca { display: flex; align-items: center; gap: .55rem; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+    .pcard-marca img { width: 40px; height: 40px; flex: none; }
+    .pcard-marca span { color: var(--pc); }
+    .pcard-marca b { font-weight: inherit; }
+    .pstatus { position: absolute; top: .7rem; right: .7rem; z-index: 1; box-shadow: 0 4px 12px -6px rgba(5, 38, 74, .35); flex: none; font-size: .72rem; font-weight: 700; letter-spacing: .02em; padding: .28rem .6rem; border-radius: 999px; white-space: nowrap; }
+    .pstatus.ok { background: #fff; border: 1px solid #a7f3d0; color: #047857; }
+    .pstatus.soon { background: #fff; color: #5b6478; border: 1px dashed #b7bdcb; }
+    .pcard h3 { font-family: var(--display); font-size: 1.12rem; line-height: 1.25; color: var(--navy); margin: 0 0 .35rem; }
+    .pcard-para { color: var(--muted); font-size: .86rem; margin: 0 0 .9rem; }
+    .pcard ul { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .45rem; }
+    .pcard li { position: relative; padding-left: 1.25rem; font-size: .9rem; color: var(--text); line-height: 1.35; }
+    .pcard li::before { content: ""; position: absolute; left: 0; top: .38em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 3px var(--pc-soft); }
+    .pcard-cta { margin-top: auto; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+    .plink { background: none; border: 0; padding: .3rem 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--pc); cursor: pointer; text-decoration: none; }
+    .plink:hover { text-decoration: underline; }
+    .pgrid-hint { display: none; }
+    @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .pgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; margin: 0 -5vw; padding: .3rem 5vw 1rem; scrollbar-width: none; }
+      .pgrid::-webkit-scrollbar { display: none; }
+      .pcard { flex: 0 0 84%; scroll-snap-align: center; }
+      .pcard:hover { transform: none; }
+      .pgrid-hint { display: block; text-align: center; font-size: .82rem; color: var(--muted); margin: .2rem 0 0; }
+    }
+    /* Vídeo dos produtos (janela) */
+    .pvideo { margin: auto; padding: 0; border: 0; border-radius: 20px; background: #0f172a; max-width: min(92vw, 900px); overflow: visible; }
+    .pvideo::backdrop { background: rgba(5, 15, 35, .75); }
+    .pvideo video { display: block; width: 100%; max-height: 82vh; border-radius: 20px; background: #0f172a; }
+    .pvideo-close { position: absolute; top: -14px; right: -14px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: #0f172a; font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); z-index: 1; }
   </style>
 </head>
 <body>
@@ -519,8 +493,8 @@
     </button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#presente" data-xmas data-until="2026-12-31">🎁 Natal</a>
-      <a href="#servicos">Serviços</a>
       <a href="#produtos">Produtos</a>
+      <a href="#servicos">Serviços</a>
       <a href="#metodo">Método</a>
       <a href="#casos">Casos</a>
       <a href="#faq">FAQ</a>
@@ -548,7 +522,7 @@
         <div class="hero-proof">
           <div><strong>30 min</strong>conversa sem compromisso</div>
           <div><strong>4–8 sem.</strong>primeiras melhorias no ar</div>
-          <div><strong>4</strong>apps próprias</div>
+          <a href="#produtos" class="proof-link"><strong>4</strong>apps próprias →</a>
         </div>
       </div>
 
@@ -579,6 +553,106 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== Produtos ===== -->
+  <section id="produtos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Produtos</div>
+        <h2>Apps prontas a usar, feitas pela nossa equipa.</h2>
+        <p>Além dos projetos à medida, criamos produtos digitais que resolvem um problema concreto desde o primeiro dia.</p>
+      </div>
+      <div class="pgrid reveal">
+
+        <article class="pcard" style="--pc:#3B5199;--pc-soft:#EEF2FA;--pc-dark:#232B54">
+          <div class="pcard-shot"><span class="pstatus ok">Demo grátis</span><img src="assets/lusoseg-visao-geral.jpg" alt="Visão geral do Lusoseg com carteira, pipeline e lembretes do dia" loading="lazy"></div>
+          <div class="pcard-body">
+            <div class="pcard-top">
+              <div class="pcard-marca"><img src="assets/lusoseg-icon.svg" alt="" width="40" height="40"><b class="pname">Luso<span>seg</span></b></div>
+            </div>
+            <h3>O CRM da tua mediadora de seguros.</h3>
+            <p class="pcard-para">Para mediadoras de seguros</p>
+            <ul>
+              <li>Clientes e apólices por NIF ou matrícula</li>
+              <li>Leads em funil e lembretes por WhatsApp</li>
+              <li>Direção e até 30 promotores</li>
+            </ul>
+            <div class="pcard-cta">
+              <a href="lusoseg/demo/" class="btn btn-primary btn-sm">Experimentar a demo <span class="arrow">→</span></a>
+              <a href="lusoseg/" class="plink">Saber mais</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard" style="--pc:#6a12c4;--pc-soft:#f6f2fc;--pc-dark:#15101c">
+          <div class="pcard-shot"><span class="pstatus ok">Disponível</span><img src="assets/zazzous-finance-resumo.jpg" alt="Ecrã inicial do Zazzou's Finance com saldo e contas a confirmar" loading="lazy"></div>
+          <div class="pcard-body">
+            <div class="pcard-top">
+              <div class="pcard-marca"><img src="assets/zazzous-finance-icon.png" alt="" width="40" height="40"><b class="pname">Zazzou's <span>Finance</span></b></div>
+            </div>
+            <h3>As finanças da tua casa, no telemóvel.</h3>
+            <p class="pcard-para">Pagamento único · dados só no teu aparelho</p>
+            <ul>
+              <li>Saldo real e previsto do mês</li>
+              <li>Contas, cartões e dívidas com alertas</li>
+              <li>Zuli, o conselheiro que analisa os gastos</li>
+            </ul>
+            <div class="pcard-cta">
+              <a href="zazzousfinance/comprar.html" class="btn btn-primary btn-sm">Conhecer a app <span class="arrow">→</span></a>
+              <button type="button" class="plink" data-video="assets/zuli-video.mp4" data-poster="assets/zuli-video.jpg" data-ratio="478/850" data-title="O Zuli apresenta o Zazzou's Finance">▶ Ver vídeo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard" style="--pc:#10b981;--pc-soft:#ecfdf5;--pc-dark:#0f172a">
+          <div class="pcard-shot"><span class="pstatus soon">Em breve</span><img src="assets/vitapulse-hoje.jpg" alt="Ecrã Hoje do VitaPulse com peso, meta e refeições do dia" loading="lazy"></div>
+          <div class="pcard-body">
+            <div class="pcard-top">
+              <div class="pcard-marca"><img src="assets/vitapulse-kango.jpg" alt="" width="40" height="40" style="border-radius:10px;object-fit:cover"><b class="pname">Vita<span>Pulse</span></b></div>
+            </div>
+            <h3>Treino, alimentação e smartwatch numa só app.</h3>
+            <p class="pcard-para">Para alunos e Personal Trainers</p>
+            <ul>
+              <li>Treinos com evolução de carga</li>
+              <li>Plano alimentar e suplementação</li>
+              <li>Passos, sono e FC do smartwatch</li>
+            </ul>
+            <div class="pcard-cta">
+              <a href="vitapulse/" class="btn btn-ghost btn-sm">Experimentar a app <span class="arrow">→</span></a>
+              <button type="button" class="plink" data-video="assets/kango-video.mp4" data-poster="assets/kango-video.jpg" data-ratio="848/478" data-title="O Kango apresenta o VitaPulse">▶ Ver vídeo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pcard" style="--pc:#8a3ad6;--pc-soft:#f5f0fc;--pc-dark:#221636">
+          <div class="pcard-shot"><span class="pstatus soon">Em breve</span><img src="assets/habitu-hoje.jpg" alt="Ecrã O meu mês do Habitu com as missões de hoje e o prémio" loading="lazy"></div>
+          <div class="pcard-body">
+            <div class="pcard-top">
+              <div class="pcard-marca"><img src="assets/habitu-icon.png" alt="" width="40" height="40" style="border-radius:50%"><b class="pname">Habit<span>u</span></b></div>
+            </div>
+            <h3>As tarefas da casa viram missões e prémios.</h3>
+            <p class="pcard-para">Para famílias · crianças a partir dos 4 anos</p>
+            <ul>
+              <li>Missões com prova por foto</li>
+              <li>Estrelas que valem euros</li>
+              <li>Oficina do Cérebro com jogos e livros</li>
+            </ul>
+            <div class="pcard-cta">
+              <a href="habitu/manual.html" class="btn btn-ghost btn-sm">Ver como funciona <span class="arrow">→</span></a>
+              <button type="button" class="plink" data-video="assets/habitu-video.mp4" data-poster="assets/habitu-video.jpg" data-ratio="960/540" data-title="O polvo do Habitu cumpre as missões">▶ Ver vídeo</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="pgrid-hint" aria-hidden="true">Desliza para ver as 4 apps →</p>
+    </div>
+  </section>
+
+  <dialog class="pvideo" id="pVideo" aria-label="Vídeo do produto">
+    <button type="button" class="pvideo-close" aria-label="Fechar vídeo">&times;</button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
 
   <!-- ===== Signals ===== -->
   <section class="dark" id="sinais">
@@ -644,120 +718,6 @@
           <div class="tags"><span class="tag">Logótipo</span><span class="tag">Manual de marca</span><span class="tag">Mascote</span></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== Produtos ===== -->
-  <section id="produtos">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Produtos</div>
-        <h2>Soluções prontas a usar, feitas pela nossa equipa.</h2>
-        <p>Além dos projetos à medida, criamos produtos digitais que resolvem um problema concreto, desde o primeiro dia.</p>
-      </div>
-      <article class="produto reveal">
-        <div>
-          <div class="produto-marca"><img src="assets/zazzous-finance-icon.png" alt="" width="46" height="46">Zazzou's <span>Finance</span></div>
-          <h3>As finanças da tua casa, organizadas no telemóvel.</h3>
-          <p>Uma app para saberes quanto tens hoje, quanto sobra no fim do mês, quanto vem na fatura do cartão e quando acaba cada dívida. Sem planilhas, e os dados ficam só no teu aparelho.</p>
-          <ul class="produto-lista">
-            <li>Saldo real e previsto do mês</li>
-            <li>Contas a pagar com alertas</li>
-            <li>Cartões de crédito e de refeição</li>
-            <li>Metas e dívidas com data de fim</li>
-            <li>Conselheiro que analisa os teus gastos</li>
-            <li>Notícias de economia do teu país</li>
-            <li>Senha e modo privado</li>
-            <li>Cripto ao vivo</li>
-            <li>iPhone, Android e computador</li>
-          </ul>
-          <div class="produto-zuli"><img src="assets/zuli-alerta.svg" alt="Zuli, o conselheiro da app" width="64" height="64"><p><strong>Zuli, o conselheiro:</strong> “Este mês já gastaste <b>35% a mais em Restaurantes</b> do que a tua média.”</p></div>
-          <div class="tags"><span class="tag">App pessoal</span><span class="tag">Pagamento único</span><span class="tag">Dados no aparelho</span></div>
-          <div class="produto-cta">
-            <a href="zazzousfinance/comprar.html" class="btn btn-primary">Conhecer a app <span class="arrow">→</span></a>
-            <a href="zazzousfinance/manual.html" class="btn btn-ghost">Ver como funciona</a>
-          </div>
-        </div>
-        <div class="produto-tel"><img src="assets/zazzous-finance-resumo.jpg" alt="Ecrã inicial do Zazzou's Finance com saldo e contas a confirmar" loading="lazy"></div>
-        <div class="produto-video vertical">
-          <video src="assets/zuli-video.mp4" poster="assets/zuli-video.jpg" controls playsinline preload="none" width="478" height="850" aria-label="Vídeo: o Zuli apresenta o Zazzou's Finance"></video>
-        </div>
-      </article>
-      <article class="produto vita reveal">
-        <div>
-          <div class="produto-marca"><img src="assets/vitapulse-kango.jpg" alt="" width="46" height="46"><strong style="font-weight:inherit">Vita<span>Pulse</span></strong></div>
-          <h3>Treino, alimentação e smartwatch numa só app.</h3>
-          <p>Para alunos que querem evoluir sem planilhas e para Personal Trainers que acompanham cargas, sono, medidas e aderência de cada aluno, em tempo real.</p>
-          <ul class="produto-lista">
-            <li>Treinos com evolução de carga</li>
-            <li>Plano alimentar e suplementação</li>
-            <li>Passos, sono e FC do smartwatch</li>
-            <li>Peso e medidas com gráficos</li>
-            <li>Aluno ligado ao Personal por PIN</li>
-            <li>Relatórios em PDF, CSV e JSON</li>
-          </ul>
-          <div class="produto-kango"><img src="assets/vitapulse-kango.jpg" alt="Kango, o mascote do VitaPulse" width="64" height="64"><p><strong>Kango, o conselheiro:</strong> “Dormiste mal? Hoje <b>ajustei o treino</b> para recuperares sem perder o ritmo.”</p></div>
-          <div class="tags"><span class="tag">Alunos</span><span class="tag">Personal Trainers</span><span class="tag">Saúde & treino</span></div>
-          <div class="produto-cta">
-            <span class="em-breve" role="status">Em breve disponível para compra</span>
-            <a href="vitapulse/" class="btn btn-ghost">Experimentar a app <span class="arrow">→</span></a>
-          </div>
-        </div>
-        <div class="produto-tel"><img src="assets/vitapulse-hoje.jpg" alt="Ecrã Hoje do VitaPulse com peso, meta e refeições do dia" loading="lazy"></div>
-        <div class="produto-video horizontal">
-          <video src="assets/kango-video.mp4" poster="assets/kango-video.jpg" controls playsinline preload="none" width="848" height="478" aria-label="Vídeo: o Kango apresenta o VitaPulse"></video>
-        </div>
-      </article>
-      <article class="produto habitu reveal">
-        <div>
-          <div class="produto-marca"><img src="assets/habitu-icon.png" alt="" width="46" height="46"><strong style="font-weight:inherit">Habit<span>u</span></strong></div>
-          <h3>As tarefas da casa viram missões, estrelas e prémios.</h3>
-          <p>Uma app para famílias: os pais planeiam o mês, os filhos cumprem missões com foto e juntam estrelas que trocam na loja ou levantam em dinheiro. Inclui uma Oficina do Cérebro com jogos, livros e curiosidades.</p>
-          <ul class="produto-lista">
-            <li>Missões diárias e semanais com lembretes</li>
-            <li>Prova com foto validada pelos pais</li>
-            <li>Meta do mês com prémio à parte</li>
-            <li>Carteira de estrelas que vale euros</li>
-            <li>Boneco personalizável para cada filho</li>
-            <li>Calendário com as tarefas de cada dia</li>
-            <li>Oficina do Cérebro: jogos, livros e conquistas</li>
-            <li>Painel dos pais protegido por PIN</li>
-          </ul>
-          <div class="produto-polvo"><img src="assets/habitu-icon.png" alt="Polvo, o assistente do Habitu" width="64" height="64"><p><strong>Polvo, o assistente:</strong> “Às 17:30 tens o TPC de Matemática. Cumpre <b>80% das missões</b> e o prémio do mês é teu!”</p></div>
-          <div class="tags"><span class="tag">Famílias</span><span class="tag">Crianças a partir dos 4 anos</span><span class="tag">Hábitos & educação</span></div>
-          <div class="produto-cta">
-            <span class="em-breve" role="status">Em breve disponível para compra</span>
-            <a href="habitu/manual.html" class="btn btn-ghost">Ver como funciona</a>
-          </div>
-        </div>
-        <div class="produto-tel"><img src="assets/habitu-hoje.jpg" alt="Ecrã O meu mês do Habitu com as missões de hoje, a percentagem do mês e o prémio" loading="lazy"></div>
-        <div class="produto-video horizontal">
-          <video src="assets/habitu-video.mp4" poster="assets/habitu-video.jpg" controls playsinline preload="none" width="960" height="540" aria-label="Vídeo: o polvo do Habitu cumpre as missões e ganha o prémio"></video>
-        </div>
-      </article>
-      <article class="produto lusoseg reveal">
-        <div>
-          <div class="produto-marca"><img src="assets/lusoseg-icon.svg" alt="" width="46" height="46"><strong style="font-weight:inherit">Luso<span>seg</span></strong></div>
-          <h3>O CRM da tua mediadora de seguros, no computador e no telemóvel.</h3>
-          <p>Clientes, apólices, leads, lembretes, folhas de ponto e sinistros num só sítio, em vez de folhas de Excel dispersas. A Direção vê toda a carteira e cada promotor vê só o que é seu.</p>
-          <ul class="produto-lista">
-            <li>Visão geral com carteira e pipeline em €</li>
-            <li>Clientes e apólices com busca por NIF ou matrícula</li>
-            <li>Leads em quadro com funil de vendas</li>
-            <li>Lembretes com atalho para o WhatsApp</li>
-            <li>Folha de ponto mensal com progresso</li>
-            <li>Sinistros com aviso de 3 em 3 dias</li>
-            <li>Direção e até 30 promotores</li>
-            <li>Instala-se como app no telemóvel</li>
-          </ul>
-          <div class="produto-linco"><img src="assets/lusoseg-linco.webp" alt="Linco, o lince-ibérico assistente do Lusoseg" width="64" height="64"><p><strong>Linco, o assistente:</strong> “Tens <b>2 sinistros há 3 dias sem novidades</b>. Liga à seguradora.”</p></div>
-          <div class="tags"><span class="tag">Mediadoras de seguros</span><span class="tag">Direção & promotores</span><span class="tag">CRM</span></div>
-          <div class="produto-cta">
-            <a href="lusoseg/demo/" class="btn btn-ghost">Experimentar a demo <span class="arrow">→</span></a>
-          </div>
-        </div>
-        <div class="produto-tel"><img src="assets/lusoseg-visao-geral.jpg" alt="Visão geral do Lusoseg no telemóvel, com carteira, pipeline e lembretes do dia" loading="lazy"></div>
-      </article>
     </div>
   </section>
 
@@ -1100,15 +1060,30 @@
       mAudio.addEventListener("play", function () { setM(true); });
     }
 
-    // Vídeos dos mascotes: um de cada vez, e a música de Natal pausa
-    var pVideos = document.querySelectorAll(".produto-video video");
-    pVideos.forEach(function (v) {
-      v.addEventListener("play", function () {
-        pVideos.forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-        var a = document.getElementById("xmasAudio");
-        if (a && !a.paused) a.pause();
+    // Vídeos dos produtos: abrem numa janela e a música de Natal pausa
+    var pDlg = document.getElementById("pVideo");
+    if (pDlg && pDlg.showModal) {
+      var pVid = pDlg.querySelector("video");
+      document.querySelectorAll("[data-video]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pVid.src = btn.dataset.video; pVid.poster = btn.dataset.poster || "";
+          pVid.style.aspectRatio = btn.dataset.ratio || "";
+          pVid.setAttribute("aria-label", "Vídeo: " + (btn.dataset.title || ""));
+          pDlg.style.width = btn.dataset.ratio && btn.dataset.ratio.split("/")[0] / btn.dataset.ratio.split("/")[1] < 1 ? "min(92vw, 340px)" : "min(92vw, 860px)";
+          pDlg.showModal();
+          var a = document.getElementById("xmasAudio");
+          if (a && !a.paused) a.pause();
+          pVid.play().catch(function () {});
+        });
       });
-    });
+      pDlg.querySelector(".pvideo-close").addEventListener("click", function () { pDlg.close(); });
+      pDlg.addEventListener("click", function (e) { if (e.target === pDlg) pDlg.close(); });
+      pDlg.addEventListener("close", function () { pVid.pause(); pVid.removeAttribute("src"); pVid.load(); });
+    } else {
+      document.querySelectorAll("[data-video]").forEach(function (btn) {
+        btn.addEventListener("click", function () { window.open(btn.dataset.video, "_blank"); });
+      });
+    }
 
     // Animação ao rolar
     var els = document.querySelectorAll(".reveal");
