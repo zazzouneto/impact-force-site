@@ -288,96 +288,53 @@
     .foot-links a:hover { color: var(--accent); }
     .copy { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 2.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; }
 
-    /* ---------- Natal ---------- */
-    .xmas-bar { background: var(--ink); color: #dfe8f2; font-size: 0.88rem; position: relative; z-index: 55; }
-    .xmas-bar-inner { display: flex; align-items: center; justify-content: center; gap: 0.4rem 0.9rem; flex-wrap: wrap; padding: 0.6rem 2.8rem; text-align: center; }
-    .xmas-bar strong { color: #fff; }
-    .xmas-bar .star { color: #ffd27a; }
-    .xmas-bar a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
-    .xmas-bar a:hover { text-decoration: underline; }
-    .xmas-bar-close { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: rgba(255,255,255,0.7); font-size: 1.3rem; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
-    .xmas-bar-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    .xmas-hidden { display: none !important; }
+    /* ---------- Ano Novo 2027 ---------- */
+    .ny-bar { background: linear-gradient(90deg, var(--ink), var(--navy) 50%, var(--ink)); color: #dfe8f2; font-size: 0.88rem; position: relative; z-index: 55; border-bottom: 2px solid #e9b949; }
+    .ny-bar-inner { display: flex; align-items: center; justify-content: center; gap: 0.4rem 0.9rem; flex-wrap: wrap; padding: 0.6rem 2.8rem; text-align: center; }
+    .ny-bar strong { color: #fff; }
+    .ny-bar .star { color: #ffd27a; }
+    .ny-bar a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ny-bar a:hover { text-decoration: underline; }
+    .ny-count { font-weight: 700; font-size: 0.76rem; color: var(--ink); background: #ffd27a; border-radius: 999px; padding: 0.15rem 0.65rem; font-variant-numeric: tabular-nums; }
+    .ny-bar-close { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: rgba(255,255,255,0.7); font-size: 1.3rem; width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; }
+    .ny-bar-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .ny-hidden { display: none !important; }
 
-    .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-    .snow i {
-      position: absolute; top: -12px; width: 6px; height: 6px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(5, 38, 74, 0.5), rgba(5, 38, 74, 0) 70%);
-      animation: fall linear infinite;
-    }
-    .snow i:nth-child(3n) { width: 4px; height: 4px; background: radial-gradient(circle, rgba(0, 199, 165, 0.55), rgba(0, 199, 165, 0) 70%); }
-    .snow i:nth-child(4n) { width: 8px; height: 8px; }
-    @keyframes fall { to { transform: translate3d(var(--drift, 20px), 110vh, 0); } }
+    canvas.fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .hero .wrap { position: relative; z-index: 1; }
-
-    .evo-card .xmas-ribbon {
-      position: absolute; top: -14px; right: 22px; background: var(--accent); color: var(--ink);
-      font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 199, 165, 0.35);
-    }
-
-    .xmas-music {
-      position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 60;
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      background: var(--navy); color: #fff; border: 2px solid var(--accent); border-radius: 999px;
-      padding: 0.6rem 1rem 0.6rem 0.75rem; font: 600 0.85rem/1 var(--body); cursor: pointer;
-      box-shadow: 0 10px 26px rgba(5, 38, 74, 0.3); transition: transform 0.2s ease;
-    }
-    .xmas-music:hover { transform: translateY(-2px); }
-    .xmas-music .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; width: 16px; }
-    .xmas-music .eq i { width: 3px; background: var(--accent); border-radius: 2px; height: 30%; }
-    .xmas-music.playing .eq i { animation: eq 0.9s ease-in-out infinite; }
-    .xmas-music.playing .eq i:nth-child(2) { animation-delay: 0.2s; }
-    .xmas-music.playing .eq i:nth-child(3) { animation-delay: 0.4s; }
-    .xmas-music.playing .eq i:nth-child(4) { animation-delay: 0.1s; }
-    @keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
-    @media (prefers-reduced-motion: reduce) { .snow { display: none; } .xmas-music.playing .eq i { animation: none; height: 70%; } }
-    @media (max-width: 640px) {
-      .xmas-bar { font-size: 0.8rem; }
-      .xmas-bar-inner { padding: 0.55rem 2.5rem 0.55rem 0.9rem; }
-      .xmas-music { padding: 0.6rem 0.75rem; }
-      .xmas-music .label { display: none; }
-    }
-
-    /* ---------- Natal (reforço) ---------- */
-    .brand { position: relative; }
-    .santa-hat { position: absolute; left: 9px; top: -9px; width: 26px; height: 20px; transform: rotate(18deg); pointer-events: none; }
     .dark { position: relative; overflow: hidden; }
     .dark > .wrap { position: relative; z-index: 1; }
-    .snow.white i { background: radial-gradient(circle, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%); }
-    .snow.white i:nth-child(3n) { background: radial-gradient(circle, rgba(0, 199, 165, 0.7), rgba(0, 199, 165, 0) 70%); }
 
-    .gift {
+    .evo-card .ny-ribbon {
+      position: absolute; top: -14px; right: 22px; background: linear-gradient(135deg, #ffe09a, #e9b949); color: var(--ink);
+      font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; box-shadow: 0 8px 20px rgba(233, 185, 73, 0.4);
+    }
+
+    .newyear {
       position: relative; overflow: hidden; border-radius: 26px; padding: 2.6rem;
-      background: radial-gradient(ellipse at 85% 0%, rgba(255, 210, 122, 0.28), transparent 55%), linear-gradient(135deg, var(--navy), #0d3f6e);
+      background: radial-gradient(ellipse at 85% 0%, rgba(255, 210, 122, 0.3), transparent 55%), linear-gradient(135deg, var(--ink), var(--navy) 60%, #0d3f6e);
       color: #c9d6e6; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center;
       box-shadow: 0 30px 70px rgba(5, 38, 74, 0.25);
     }
-    .gift::after {
-      content: ""; position: absolute; top: 0; bottom: 0; left: calc(79% - 13px); width: 26px;
-      background: linear-gradient(90deg, #c8102e, #e23a4f 50%, #c8102e); opacity: 0.9;
-    }
-    .gift::before {
-      content: ""; position: absolute; left: 58%; right: 0; top: calc(50% - 13px); height: 26px;
-      background: linear-gradient(180deg, #c8102e, #e23a4f 50%, #c8102e); opacity: 0.9;
-    }
-    .gift > * { position: relative; z-index: 1; }
-    .gift .eyebrow { color: #ffd27a; }
-    .gift h2 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 0.9rem; }
-    .gift ul { list-style: none; display: grid; gap: 0.6rem; margin: 1.3rem 0 1.8rem; }
-    .gift li::before { content: "✦ "; color: #ffd27a; }
-    .gift-tag {
+    .newyear > :not(canvas) { position: relative; z-index: 1; }
+    .newyear .eyebrow { color: #ffd27a; }
+    .newyear h2 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 0.9rem; }
+    .newyear ul { list-style: none; display: grid; gap: 0.6rem; margin: 1.3rem 0 1.8rem; }
+    .newyear li::before { content: "✦ "; color: #ffd27a; }
+    .ny-card {
       justify-self: center; background: #fffaf0; color: var(--ink); border-radius: 18px; padding: 1.6rem 1.8rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); transform: rotate(-3deg); max-width: 300px; text-align: center;
-      border: 2px dashed rgba(200, 16, 46, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); max-width: 300px; text-align: center; border: 2px solid #e9b949;
     }
-    .gift-tag .bow { font-size: 2.4rem; line-height: 1; display: block; margin-bottom: 0.5rem; }
-    .gift-tag b { display: block; font-family: var(--display); font-size: 1.35rem; color: var(--navy); margin-bottom: 0.3rem; }
-    .gift-tag small { color: var(--muted); }
-    .gift-tag .val { display: block; margin-top: 0.8rem; font-family: var(--display); font-weight: 700; font-size: 1.8rem; color: #c8102e; }
-    @media (max-width: 1000px) {
-      .gift { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
-      .gift::after { left: calc(50% - 13px); top: auto; height: 13rem; bottom: 0; }
-      .gift::before { left: 0; top: auto; bottom: 6.2rem; }
+    .ny-card .year { display: block; font-family: var(--display); font-weight: 700; font-size: 4.2rem; line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.6rem; background: linear-gradient(135deg, #b9831a, #e9b949 45%, #9a6a0c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ny-card b { display: block; font-family: var(--display); font-size: 1.3rem; color: var(--navy); margin-bottom: 0.3rem; }
+    .ny-card small { color: var(--muted); }
+    .ny-card .val { display: block; margin-top: 0.8rem; font-family: var(--display); font-weight: 700; font-size: 1.8rem; color: var(--accent-dark); }
+
+    @media (prefers-reduced-motion: reduce) { canvas.fireworks { display: none; } }
+    @media (max-width: 1000px) { .newyear { grid-template-columns: 1fr; padding: 2rem 1.5rem; } }
+    @media (max-width: 640px) {
+      .ny-bar { font-size: 0.8rem; }
+      .ny-bar-inner { padding: 0.55rem 2.5rem 0.55rem 0.9rem; }
     }
 
     /* Reveal */
@@ -473,26 +430,26 @@
 </head>
 <body>
 
-<div class="xmas-bar" data-xmas data-until="2026-12-31" role="region" aria-label="Mensagem de fim de ano">
-  <div class="xmas-bar-inner">
-    <span><span class="star">✦</span> <strong>Boas Festas da Impact Force</strong> · Dezembro é o mês ideal para planear a evolução de 2027.</span>
+<div class="ny-bar" data-ny data-until="2027-01-31" role="region" aria-label="Mensagem de Ano Novo">
+  <div class="ny-bar-inner">
+    <span><span class="star">✦</span> <strong>Feliz 2027 da Impact Force</strong> · Ano novo, processos novos.</span>
+    <span class="ny-count" id="nyCount" hidden></span>
     <a href="#contacto">Marcar conversa de planeamento →</a>
   </div>
-  <button class="xmas-bar-close" type="button" aria-label="Fechar mensagem">&times;</button>
+  <button class="ny-bar-close" type="button" aria-label="Fechar mensagem">&times;</button>
 </div>
 
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Impact Force — início">
       <img src="assets/if-mark.png" alt="" width="26" height="37">
-      <svg class="santa-hat" data-xmas data-until="2026-12-31" viewBox="0 0 40 30" aria-hidden="true"><path d="M4 24 C10 6 24 0 34 10 C30 12 28 16 30 22 Z" fill="#c8102e"/><rect x="2" y="21" width="30" height="7" rx="3.5" fill="#fff"/><circle cx="34" cy="10" r="4" fill="#fff"/></svg>
       <span>Impact Force</span>
     </a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
-      <a href="#presente" data-xmas data-until="2026-12-31">🎁 Natal</a>
+      <a href="#ano-novo" data-ny data-until="2027-01-31">✨ 2027</a>
       <a href="#produtos">Produtos</a>
       <a href="#servicos">Serviços</a>
       <a href="#metodo">Método</a>
@@ -507,7 +464,7 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero">
-    <div class="snow" data-xmas data-until="2026-12-31" aria-hidden="true"><i style="left:0%;animation-duration:9s;animation-delay:-0s;--drift:-30px"></i><i style="left:37%;animation-duration:16s;animation-delay:-13s;--drift:-1px"></i><i style="left:74%;animation-duration:14s;animation-delay:-9s;--drift:28px"></i><i style="left:11%;animation-duration:12s;animation-delay:-5s;--drift:-3px"></i><i style="left:48%;animation-duration:10s;animation-delay:-1s;--drift:26px"></i><i style="left:85%;animation-duration:17s;animation-delay:-14s;--drift:-5px"></i><i style="left:22%;animation-duration:15s;animation-delay:-10s;--drift:24px"></i><i style="left:59%;animation-duration:13s;animation-delay:-6s;--drift:-7px"></i><i style="left:96%;animation-duration:11s;animation-delay:-2s;--drift:22px"></i><i style="left:33%;animation-duration:9s;animation-delay:-15s;--drift:-9px"></i><i style="left:70%;animation-duration:16s;animation-delay:-11s;--drift:20px"></i><i style="left:7%;animation-duration:14s;animation-delay:-7s;--drift:-11px"></i><i style="left:44%;animation-duration:12s;animation-delay:-3s;--drift:18px"></i><i style="left:81%;animation-duration:10s;animation-delay:-16s;--drift:-13px"></i><i style="left:18%;animation-duration:17s;animation-delay:-12s;--drift:16px"></i><i style="left:55%;animation-duration:15s;animation-delay:-8s;--drift:-15px"></i><i style="left:92%;animation-duration:13s;animation-delay:-4s;--drift:14px"></i><i style="left:29%;animation-duration:11s;animation-delay:-0s;--drift:-17px"></i><i style="left:66%;animation-duration:9s;animation-delay:-13s;--drift:12px"></i><i style="left:3%;animation-duration:16s;animation-delay:-9s;--drift:-19px"></i><i style="left:40%;animation-duration:14s;animation-delay:-5s;--drift:10px"></i><i style="left:77%;animation-duration:12s;animation-delay:-1s;--drift:-21px"></i><i style="left:14%;animation-duration:10s;animation-delay:-14s;--drift:8px"></i><i style="left:51%;animation-duration:17s;animation-delay:-10s;--drift:-23px"></i><i style="left:88%;animation-duration:15s;animation-delay:-6s;--drift:6px"></i><i style="left:25%;animation-duration:13s;animation-delay:-2s;--drift:-25px"></i></div>
+    <canvas class="fireworks" data-tone="light" data-ny data-until="2027-01-31" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
         <span class="kicker">Consultoria de tecnologia · Otimização de processos</span>
@@ -527,7 +484,7 @@
       </div>
 
       <div class="evo-card" aria-label="Exemplo de evolução tecnológica">
-        <span class="xmas-ribbon" data-xmas data-until="2026-12-31">🎁 Objetivo 2027</span>
+        <span class="ny-ribbon" data-ny data-until="2027-01-31">✨ Objetivo 2027</span>
         <div class="evo-tabs" role="tablist">
           <button role="tab" aria-selected="false" data-tab="before">Hoje</button>
           <button role="tab" aria-selected="true" data-tab="after">Com a Impact Force</button>
@@ -656,7 +613,7 @@
 
   <!-- ===== Signals ===== -->
   <section class="dark" id="sinais">
-    <div class="snow white" data-xmas data-until="2026-12-31" aria-hidden="true"><i style="left:3%;animation-duration:11s;animation-delay:-3s;--drift:-22px"></i><i style="left:44%;animation-duration:16s;animation-delay:-14s;--drift:1px"></i><i style="left:85%;animation-duration:12s;animation-delay:-10s;--drift:24px"></i><i style="left:26%;animation-duration:8s;animation-delay:-6s;--drift:-3px"></i><i style="left:67%;animation-duration:13s;animation-delay:-2s;--drift:20px"></i><i style="left:8%;animation-duration:9s;animation-delay:-13s;--drift:-7px"></i><i style="left:49%;animation-duration:14s;animation-delay:-9s;--drift:16px"></i><i style="left:90%;animation-duration:10s;animation-delay:-5s;--drift:-11px"></i><i style="left:31%;animation-duration:15s;animation-delay:-1s;--drift:12px"></i><i style="left:72%;animation-duration:11s;animation-delay:-12s;--drift:-15px"></i><i style="left:13%;animation-duration:16s;animation-delay:-8s;--drift:8px"></i><i style="left:54%;animation-duration:12s;animation-delay:-4s;--drift:-19px"></i><i style="left:95%;animation-duration:8s;animation-delay:-0s;--drift:4px"></i><i style="left:36%;animation-duration:13s;animation-delay:-11s;--drift:-23px"></i><i style="left:77%;animation-duration:9s;animation-delay:-7s;--drift:0px"></i><i style="left:18%;animation-duration:14s;animation-delay:-3s;--drift:23px"></i><i style="left:59%;animation-duration:10s;animation-delay:-14s;--drift:-4px"></i><i style="left:0%;animation-duration:15s;animation-delay:-10s;--drift:19px"></i><i style="left:41%;animation-duration:11s;animation-delay:-6s;--drift:-8px"></i><i style="left:82%;animation-duration:16s;animation-delay:-2s;--drift:15px"></i><i style="left:23%;animation-duration:12s;animation-delay:-13s;--drift:-12px"></i><i style="left:64%;animation-duration:8s;animation-delay:-9s;--drift:11px"></i><i style="left:5%;animation-duration:13s;animation-delay:-5s;--drift:-16px"></i><i style="left:46%;animation-duration:9s;animation-delay:-1s;--drift:7px"></i></div>
+    <canvas class="fireworks" data-ny data-until="2027-01-31" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">Sinais de que está na hora</div>
@@ -738,24 +695,25 @@
     </div>
   </section>
 
-  <!-- ===== Natal: presente ===== -->
-  <section id="presente" data-xmas data-until="2026-12-31" style="padding-bottom:0">
+  <!-- ===== Ano Novo 2027 ===== -->
+  <section id="ano-novo" data-ny data-until="2027-01-31" style="padding-bottom:0">
     <div class="wrap">
-      <div class="gift reveal">
+      <div class="newyear reveal">
+        <canvas class="fireworks" aria-hidden="true"></canvas>
         <div>
-          <div class="eyebrow">🎄 O nosso presente de Natal</div>
+          <div class="eyebrow">🥂 Ano novo, plano novo</div>
           <h2>Uma sessão de planeamento 2027 para a tua empresa.</h2>
-          <p>Fecha o ano com clareza. Em 30 minutos olhamos juntos para a tua operação e saímos com prioridades para o próximo ano.</p>
+          <p>Começa o ano com clareza. Em 30 minutos olhamos juntos para a tua operação e saímos com prioridades para 2027.</p>
           <ul>
             <li>O que funcionou — e o que travou — em 2026</li>
             <li>As 3 melhorias tecnológicas com mais impacto</li>
             <li>Um primeiro plano para o 1.º trimestre de 2027</li>
           </ul>
-          <a href="#contacto" class="btn btn-accent">Quero o meu presente <span class="arrow">→</span></a>
+          <a href="#contacto" class="btn btn-accent">Quero planear 2027 <span class="arrow">→</span></a>
         </div>
-        <div class="gift-tag">
-          <span class="bow" aria-hidden="true">🎁</span>
-          <b>Sessão de planeamento 2027</b>
+        <div class="ny-card">
+          <span class="year" aria-hidden="true">2027</span>
+          <b>Sessão de planeamento</b>
           <small>30 minutos · sem compromisso</small>
           <span class="val">Gratuita</span>
         </div>
@@ -877,7 +835,7 @@
 
   <!-- ===== Contact ===== -->
   <section class="dark" id="contacto">
-    <div class="snow white" data-xmas data-until="2026-12-31" aria-hidden="true"><i style="left:7%;animation-duration:15s;animation-delay:-7s;--drift:-18px"></i><i style="left:48%;animation-duration:11s;animation-delay:-3s;--drift:5px"></i><i style="left:89%;animation-duration:16s;animation-delay:-14s;--drift:-22px"></i><i style="left:30%;animation-duration:12s;animation-delay:-10s;--drift:1px"></i><i style="left:71%;animation-duration:8s;animation-delay:-6s;--drift:24px"></i><i style="left:12%;animation-duration:13s;animation-delay:-2s;--drift:-3px"></i><i style="left:53%;animation-duration:9s;animation-delay:-13s;--drift:20px"></i><i style="left:94%;animation-duration:14s;animation-delay:-9s;--drift:-7px"></i><i style="left:35%;animation-duration:10s;animation-delay:-5s;--drift:16px"></i><i style="left:76%;animation-duration:15s;animation-delay:-1s;--drift:-11px"></i><i style="left:17%;animation-duration:11s;animation-delay:-12s;--drift:12px"></i><i style="left:58%;animation-duration:16s;animation-delay:-8s;--drift:-15px"></i><i style="left:99%;animation-duration:12s;animation-delay:-4s;--drift:8px"></i><i style="left:40%;animation-duration:8s;animation-delay:-0s;--drift:-19px"></i><i style="left:81%;animation-duration:13s;animation-delay:-11s;--drift:4px"></i><i style="left:22%;animation-duration:9s;animation-delay:-7s;--drift:-23px"></i><i style="left:63%;animation-duration:14s;animation-delay:-3s;--drift:0px"></i><i style="left:4%;animation-duration:10s;animation-delay:-14s;--drift:23px"></i><i style="left:45%;animation-duration:15s;animation-delay:-10s;--drift:-4px"></i><i style="left:86%;animation-duration:11s;animation-delay:-6s;--drift:19px"></i><i style="left:27%;animation-duration:16s;animation-delay:-2s;--drift:-8px"></i><i style="left:68%;animation-duration:12s;animation-delay:-13s;--drift:15px"></i><i style="left:9%;animation-duration:8s;animation-delay:-9s;--drift:-12px"></i><i style="left:50%;animation-duration:13s;animation-delay:-5s;--drift:11px"></i></div>
+    <canvas class="fireworks" data-ny data-until="2027-01-31" aria-hidden="true"></canvas>
     <div class="wrap contact">
       <div class="reveal">
         <div class="eyebrow">Contacto</div>
@@ -950,12 +908,6 @@
     </div>
   </div>
 </footer>
-
-<button type="button" class="xmas-music" id="xmasMusic" data-xmas data-until="2026-12-31" aria-pressed="false" aria-label="Tocar música de Natal (Jingle Bells em jazz)">
-  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <span class="label">Jingle Bells (jazz)</span>
-</button>
-<audio id="xmasAudio" src="audio/jingle-bells-jazz.mp3" preload="none" loop></audio>
 
 <script>
   (function () {
@@ -1030,37 +982,86 @@
       render("after");
     }
 
-    // Natal: esconder depois da data, fechar barra, música
+    // Ano Novo: esconder depois da data, fechar barra, contagem decrescente
     var hoje = new Date();
-    document.querySelectorAll("[data-xmas]").forEach(function (el) {
-      if (hoje > new Date(el.getAttribute("data-until") + "T23:59:59")) el.classList.add("xmas-hidden");
+    document.querySelectorAll("[data-ny]").forEach(function (el) {
+      if (hoje > new Date(el.getAttribute("data-until") + "T23:59:59")) el.classList.add("ny-hidden");
     });
-    var xbar = document.querySelector(".xmas-bar");
-    if (xbar) {
-      try { if (sessionStorage.getItem("if-xmas-closed") === "1") xbar.classList.add("xmas-hidden"); } catch (e) {}
-      xbar.querySelector(".xmas-bar-close").addEventListener("click", function () {
-        xbar.classList.add("xmas-hidden");
-        try { sessionStorage.setItem("if-xmas-closed", "1"); } catch (e) {}
+    var nyBar = document.querySelector(".ny-bar");
+    if (nyBar) {
+      try { if (sessionStorage.getItem("if-ny-closed") === "1") nyBar.classList.add("ny-hidden"); } catch (e) {}
+      nyBar.querySelector(".ny-bar-close").addEventListener("click", function () {
+        nyBar.classList.add("ny-hidden");
+        try { sessionStorage.setItem("if-ny-closed", "1"); } catch (e) {}
       });
     }
-    var mBtn = document.getElementById("xmasMusic");
-    var mAudio = document.getElementById("xmasAudio");
-    if (mBtn && mAudio) {
-      mAudio.volume = 0.4;
-      var setM = function (on) {
-        mBtn.classList.toggle("playing", on);
-        mBtn.setAttribute("aria-pressed", String(on));
-        mBtn.querySelector(".label").textContent = on ? "A tocar · pausar" : "Jingle Bells (jazz)";
+    var nyCount = document.getElementById("nyCount");
+    if (nyCount) {
+      var meiaNoite = new Date(2027, 0, 1);
+      var tick = function () {
+        var min = Math.ceil((meiaNoite - new Date()) / 60000);
+        if (min <= 0) nyCount.textContent = "2027 já começou 🎉";
+        else if (min >= 1440) {
+          var d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
+          nyCount.textContent = (d === 1 ? "Falta 1 dia" : "Faltam " + d + " dias") + " e " + h + " h";
+        } else nyCount.textContent = "Faltam " + Math.floor(min / 60) + " h " + (min % 60) + " min";
+        nyCount.hidden = false;
       };
-      mBtn.addEventListener("click", function () {
-        if (mAudio.paused) { var p = mAudio.play(); if (p && p.catch) p.catch(function () { setM(false); }); setM(true); }
-        else { mAudio.pause(); setM(false); }
-      });
-      mAudio.addEventListener("pause", function () { setM(false); });
-      mAudio.addEventListener("play", function () { setM(true); });
+      tick();
+      setInterval(tick, 30000);
     }
 
-    // Vídeos dos produtos: abrem numa janela e a música de Natal pausa
+    // Fogos de artifício (só animam quando visíveis)
+    if (!reduce) {
+      document.querySelectorAll("canvas.fireworks").forEach(function (cv) {
+        var ctx = cv.getContext("2d");
+        var cores = cv.dataset.tone === "light" ? ["#d99a1b", "#00a589", "#0b3563"] : ["#ffd27a", "#00c7a5", "#ffffff"];
+        var parts = [], raf = 0, last = 0, next = 0, w = 0, h = 0;
+        function burst() {
+          var x = w * (0.06 + Math.random() * 0.88), y = h * (0.06 + Math.random() * 0.45);
+          var cor = cores[Math.floor(Math.random() * cores.length)];
+          var n = w < 640 ? 22 : 34, força = 60 + Math.random() * 70;
+          for (var i = 0; i < n; i++) {
+            var a = i / n * Math.PI * 2, v = força * (0.75 + Math.random() * 0.25);
+            parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, dur: 1.2 + Math.random() * 0.6, cor: cor });
+          }
+        }
+        function frame(now) {
+          var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+          if (cv.clientWidth !== w || cv.clientHeight !== h) {
+            w = cv.clientWidth; h = cv.clientHeight;
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          // apaga aos poucos, para deixar rasto
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.globalAlpha = 1; ctx.fillStyle = "rgba(0,0,0," + Math.min(1, dt * 7) + ")";
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "source-over";
+          next -= dt;
+          if (next <= 0) { burst(); next = 0.7 + Math.random() * 0.9; }
+          ctx.lineCap = "round"; ctx.lineWidth = 2.6;
+          parts = parts.filter(function (p) { return (p.t += dt) < p.dur; });
+          parts.forEach(function (p) {
+            p.vx *= 1 - 1.4 * dt; p.vy = p.vy * (1 - 1.4 * dt) + 45 * dt;
+            p.x += p.vx * dt; p.y += p.vy * dt;
+            ctx.globalAlpha = 1 - p.t / p.dur;
+            ctx.strokeStyle = p.cor;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.07, p.y - p.vy * 0.07); ctx.stroke();
+          });
+          raf = requestAnimationFrame(frame);
+        }
+        function play(on) {
+          if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+          if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+        }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) { play(es[es.length - 1].isIntersecting); }).observe(cv);
+        } else play(true);
+      });
+    }
+
+    // Vídeos dos produtos: abrem numa janela
     var pDlg = document.getElementById("pVideo");
     if (pDlg && pDlg.showModal) {
       var pVid = pDlg.querySelector("video");
@@ -1071,8 +1072,6 @@
           pVid.setAttribute("aria-label", "Vídeo: " + (btn.dataset.title || ""));
           pDlg.style.width = btn.dataset.ratio && btn.dataset.ratio.split("/")[0] / btn.dataset.ratio.split("/")[1] < 1 ? "min(92vw, 340px)" : "min(92vw, 860px)";
           pDlg.showModal();
-          var a = document.getElementById("xmasAudio");
-          if (a && !a.paused) a.pause();
           pVid.play().catch(function () {});
         });
       });
